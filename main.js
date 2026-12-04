@@ -34,7 +34,17 @@ const DEFAULT_GLOB_EXCLUSIONS = [
     '*.map', '*.pyc', '*.dll', '*.pdb', '*.obj',
 ];
 
+// python-zipper's playlists, a sibling repo: the Debrids tab's folder when none is set.
+// Derived on every load (never trusted from the file), so it follows the machine and account.
+const DEBRIDS_FALLBACK_FOLDER = path.resolve(__dirname, '..', 'python-zipper', 'playlists');
+
 function loadSettings() {
+    const settings = readSettingsFile();
+    settings.debridsFallbackFolder = DEBRIDS_FALLBACK_FOLDER;
+    return settings;
+}
+
+function readSettingsFile() {
     const settingsPath = getSettingsPath();
     try {
         if (fs.existsSync(settingsPath)) {
@@ -73,7 +83,8 @@ async function writeSettings(settings) {
                 await fs.promises.copyFile(settingsPath, settingsPath + '.bak');
             } catch (_) { }
         }
-        const json = JSON.stringify(settings, null, 2);
+        const { debridsFallbackFolder, ...stored } = settings || {}; // derived on load, never stored
+        const json = JSON.stringify(stored, null, 2);
         for (let attempt = 1; ; attempt++) {
             try {
                 await fs.promises.writeFile(settingsPath, json, 'utf8');

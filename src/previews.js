@@ -586,7 +586,7 @@ function registerPreviewHandlers(ipcMain) {
         }
         const ext = isHttp ? (videoPath.match(/\.([a-z0-9]+)(\?|$)/i) ? `.${videoPath.match(/\.([a-z0-9]+)(\?|$)/i)[1]}` : '.mp4') : path.extname(videoPath);
         const base = isHttp ? getCleanPreviewBase(customFilename || videoPath) : path.basename(videoPath, ext);
-        const baseDir = isHttp ? (vaultRoot || path.resolve('C:/Users/Administrator/Desktop/Github Repos/python-zipper/playlists')) : path.dirname(videoPath);
+        const baseDir = isHttp ? (vaultRoot || path.resolve(__dirname, '..', '..', 'python-zipper', 'playlists')) : path.dirname(videoPath);
         const thumbsDir = path.join(baseDir, '.thumbs');
         if (!fs.existsSync(thumbsDir)) {
             fs.mkdirSync(thumbsDir, { recursive: true });

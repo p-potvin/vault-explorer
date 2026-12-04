@@ -458,7 +458,6 @@ function getRobustPythonExe() {
     // 1. Current workspace / repo venv
     searchBases.push(path.join(__dirname, '..', '.venv'));
     searchBases.push(path.join(__dirname, '..', 'venv'));
-    searchBases.push('C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer\\.venv');
 
     // 2. Relative to process.resourcesPath or execPath in packaged apps
     if (process.resourcesPath) {

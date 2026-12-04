@@ -18,7 +18,7 @@ param(
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ProjectRoot = Split-Path -Parent (Split-Path -Parent $ScriptDir)
-$CanonicalProjectRoot = "C:\Users\Administrator\Desktop\Github Repos\vault-explorer"
+$CanonicalProjectRoot = Join-Path $env:USERPROFILE 'Desktop\Github Repos\vault-explorer'
 $PythonScript = Join-Path (Join-Path $ProjectRoot 'python-scripts') 'rtx_vsr_stream.py'
 
 if (-not (Test-Path $PythonScript)) {
@@ -34,7 +34,7 @@ if (-not (Test-Path $Folder)) {
 
 $VenvCandidates = @(
     (Join-Path $ProjectRoot '.venv\Scripts\python.exe'),
-    "C:\Users\Administrator\Desktop\Github Repos\vault-explorer\.venv\Scripts\python.exe"
+    (Join-Path $env:USERPROFILE 'Desktop\Github Repos\vault-explorer\.venv\Scripts\python.exe')
 )
 
 $PythonExe = "python"

@@ -2,7 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 const SOURCE_ICONS_DIR = path.resolve(__dirname, '..', 'vaultwares-themes', 'vaultsqware', 'icons');
-const ALT_SOURCE_DIR = 'C:/Users/Administrator/Desktop/Github Repos/vaultwares-themes/vaultsqware/icons';
+// The sibling vaultwares-themes checkout (Github Repos/vaultwares-themes), when the nested copy is absent.
+const ALT_SOURCE_DIR = path.resolve(__dirname, '..', '..', 'vaultwares-themes', 'vaultsqware', 'icons');
 
 const sourceDir = fs.existsSync(SOURCE_ICONS_DIR) ? SOURCE_ICONS_DIR : ALT_SOURCE_DIR;
 if (!fs.existsSync(sourceDir)) {
