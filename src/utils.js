@@ -458,7 +458,6 @@ function getRobustPythonExe() {
     // 1. Current workspace / repo venv
     searchBases.push(path.join(__dirname, '..', '.venv'));
     searchBases.push(path.join(__dirname, '..', 'venv'));
-    searchBases.push('C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer\\.venv');
 
     // 2. Relative to process.resourcesPath or execPath in packaged apps
     if (process.resourcesPath) {
@@ -621,7 +620,22 @@ function promoteTempFile(tempPath, finalPath) {
     }
 }
 
+/**
+ * python-zipper's playlists folder (the Debrids tab's default), or null when none exists.
+ * Development runs find the sibling checkout from this file's place; installed builds (code inside
+ * app.asar, no sibling repo) look in the user's checkout at ~/Desktop/Github Repos. A folder set in
+ * Settings always wins over this (callers check it first).
+ */
+function resolveDebridsFolder() {
+    const candidates = [
+        path.resolve(__dirname, '..', '..', 'python-zipper', 'playlists'),
+        path.join(os.homedir(), 'Desktop', 'Github Repos', 'python-zipper', 'playlists'),
+    ];
+    return candidates.find(dir => !dir.includes('app.asar') && fs.existsSync(dir)) || null;
+}
+
 module.exports = {
+    resolveDebridsFolder,
     activeSubprocesses,
     killAllActiveSubprocesses,
     runLowPriorityProcess,

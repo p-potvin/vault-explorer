@@ -34,7 +34,16 @@ const DEFAULT_GLOB_EXCLUSIONS = [
     '*.map', '*.pyc', '*.dll', '*.pdb', '*.obj',
 ];
 
+// The Debrids tab's folder when none is set in Settings: python-zipper's playlists (sibling checkout
+// in development, ~/Desktop/Github Repos in installed builds; null when neither exists). Derived on
+// every load (never trusted from the file), so it follows the machine and account.
 function loadSettings() {
+    const settings = readSettingsFile();
+    settings.debridsFallbackFolder = require('./src/utils').resolveDebridsFolder();
+    return settings;
+}
+
+function readSettingsFile() {
     const settingsPath = getSettingsPath();
     try {
         if (fs.existsSync(settingsPath)) {
@@ -73,7 +82,8 @@ async function writeSettings(settings) {
                 await fs.promises.copyFile(settingsPath, settingsPath + '.bak');
             } catch (_) { }
         }
-        const json = JSON.stringify(settings, null, 2);
+        const { debridsFallbackFolder, ...stored } = settings || {}; // derived on load, never stored
+        const json = JSON.stringify(stored, null, 2);
         for (let attempt = 1; ; attempt++) {
             try {
                 await fs.promises.writeFile(settingsPath, json, 'utf8');

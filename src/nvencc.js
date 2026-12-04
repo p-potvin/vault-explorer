@@ -8,11 +8,12 @@
 
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const { spawn, execFile } = require('child_process');
 const utils = require('./utils');
 
 const DEFAULT_NVENCC_PATHS = [
-    'C:\\Users\\Administrator\\Desktop\\Executables\\nvencc64\\NVEncC64.exe',
+    path.join(os.homedir(), 'Desktop', 'Executables', 'nvencc64', 'NVEncC64.exe'),
     'C:\\Tools\\nvencc64\\NVEncC64.exe',
     'C:\\Program Files\\nvencc64\\NVEncC64.exe'
 ];

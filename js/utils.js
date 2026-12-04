@@ -417,7 +417,7 @@ function getTabDefaultFolder(tabName) {
   const key = keyMap[tabName] || ('defaultFolder' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
   if (tabName === 'debrids') {
     return (window.appSettings && window.appSettings.defaultFolderDebrids) ||
-           'C:\\Users\\Administrator\\Desktop\\Github Repos\\python-zipper\\playlists';
+           (window.appSettings && window.appSettings.debridsFallbackFolder) || null;
   }
   return (window.appSettings && window.appSettings[key]) || (window.appSettings && window.appSettings.defaultFolder) || null;
 }

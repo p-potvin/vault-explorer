@@ -28,7 +28,7 @@ if (-not (Test-Path $Folder)) {
 
 $VenvCandidates = @(
     (Join-Path $ProjectRoot '.venv\Scripts\python.exe'),
-    "C:\Users\Administrator\Desktop\Github Repos\vault-explorer\.venv\Scripts\python.exe"
+    (Join-Path $env:USERPROFILE 'Desktop\Github Repos\vault-explorer\.venv\Scripts\python.exe')
 )
 
 $PythonExe = "python"
