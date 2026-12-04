@@ -34,13 +34,12 @@ const DEFAULT_GLOB_EXCLUSIONS = [
     '*.map', '*.pyc', '*.dll', '*.pdb', '*.obj',
 ];
 
-// python-zipper's playlists, a sibling repo: the Debrids tab's folder when none is set.
-// Derived on every load (never trusted from the file), so it follows the machine and account.
-const DEBRIDS_FALLBACK_FOLDER = path.resolve(__dirname, '..', 'python-zipper', 'playlists');
-
+// The Debrids tab's folder when none is set in Settings: python-zipper's playlists (sibling checkout
+// in development, ~/Desktop/Github Repos in installed builds; null when neither exists). Derived on
+// every load (never trusted from the file), so it follows the machine and account.
 function loadSettings() {
     const settings = readSettingsFile();
-    settings.debridsFallbackFolder = DEBRIDS_FALLBACK_FOLDER;
+    settings.debridsFallbackFolder = require('./src/utils').resolveDebridsFolder();
     return settings;
 }
 

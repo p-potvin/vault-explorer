@@ -586,9 +586,18 @@ function registerPreviewHandlers(ipcMain) {
         }
         const ext = isHttp ? (videoPath.match(/\.([a-z0-9]+)(\?|$)/i) ? `.${videoPath.match(/\.([a-z0-9]+)(\?|$)/i)[1]}` : '.mp4') : path.extname(videoPath);
         const base = isHttp ? getCleanPreviewBase(customFilename || videoPath) : path.basename(videoPath, ext);
-        const baseDir = isHttp ? (vaultRoot || path.resolve(__dirname, '..', '..', 'python-zipper', 'playlists')) : path.dirname(videoPath);
-        const thumbsDir = path.join(baseDir, '.thumbs');
-        if (!fs.existsSync(thumbsDir)) {
+        let baseDir = isHttp ? (vaultRoot || utils.resolveDebridsFolder()) : path.dirname(videoPath);
+        let thumbsDir = baseDir ? path.join(baseDir, '.thumbs') : null;
+        try {
+            if (!thumbsDir) throw new Error('no playlists folder');
+            if (!fs.existsSync(thumbsDir)) {
+                fs.mkdirSync(thumbsDir, { recursive: true });
+            }
+        } catch (e) {
+            // Http previews only: no playlists folder, or one we cannot write to → a temp folder.
+            if (!isHttp) throw e;
+            baseDir = path.join(require('os').tmpdir(), 'vault-explorer-previews');
+            thumbsDir = path.join(baseDir, '.thumbs');
             fs.mkdirSync(thumbsDir, { recursive: true });
         }
         const thumbPath = path.join(thumbsDir, `${base}.jpg`);
