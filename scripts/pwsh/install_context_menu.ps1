@@ -13,7 +13,7 @@ if (Test-Path $UnpackedExe) {
     Write-Warning "Target executable not found at '$UnpackedExe'. Context menu will be registered, but please run 'npm run dist' to build it."
 }
 
-$IconPath = if (Test-Path $UnpackedExe) { $UnpackedExe } elseif (Test-Path "$RepoPath\build\icon.ico") { "$RepoPath\build\icon.ico" } else { $null }
+$IconPath = if (Test-Path $UnpackedExe) { $UnpackedExe } elseif (Test-Path "$RepoPath\build\icon-drawn.ico") { "$RepoPath\build\icon-drawn.ico" } else { $null }
 
 # 1. Video Files Context Menu
 $VideoFileRegPath = "HKCU:\Software\Classes\SystemFileAssociations\video\shell\VaultExplorer"

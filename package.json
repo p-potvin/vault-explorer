@@ -1,6 +1,6 @@
 {
   "name": "vault-explorer",
-  "version": "4.1.36",
+  "version": "4.1.37",
   "description": "Re-discover the joys of browsing your files on a christmas morning or a rainy tuesday at work.",
   "main": "main.js",
   "scripts": {
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "com.vaultwares.vaultexplorer",
-    "icon": "build/icon.ico",
+    "icon": "build/icon-drawn.ico",
     "files": [
       "main.js",
       "build-info.json",

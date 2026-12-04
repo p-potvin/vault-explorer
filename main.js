@@ -314,7 +314,7 @@ async function cleanupAllVaultTempFiles() {
 
 function createTray() {
     if (tray) return;
-    const trayIconPath = path.join(__dirname, 'build', 'icon.ico');
+    const trayIconPath = path.join(__dirname, 'build', 'icon-drawn.ico');
     if (fs.existsSync(trayIconPath)) {
         tray = new Tray(trayIconPath);
         const contextMenu = Menu.buildFromTemplate([
@@ -336,7 +336,7 @@ function createTray() {
 function createWindow() {
     mainWindow = new BrowserWindow({
         width: 1200, height: 800,
-        icon: path.join(__dirname, 'build', 'icon.ico'),
+        icon: path.join(__dirname, 'build', 'icon-drawn.ico'),
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
             nodeIntegration: false,
