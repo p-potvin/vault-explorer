@@ -16,9 +16,13 @@
         if (!itm || !itm.path) return null;
         const stream = Boolean(itm.isStreaming || itm.isDebrid || /^https?:/i.test(itm.path));
         if (stream) {
-            const id = itm.tmdbId ? `${itm.mediaType === 'tv' ? 'tv' : 'movie'}:${itm.tmdbId}` : `stream:${itm.name || itm.path}`;
-            return { item_id: id, kind: itm.mediaType === 'tv' ? 'episode' : 'movie', title: itm.name || itm.title || null,
-                ext_ids: itm.tmdbId ? { tmdb: itm.tmdbId } : null, attrs: { source: 'stream', year: itm.year || null },
+            // the template's ids: movie:<tmdb>, tv:<tmdb>:<season>:<episode> (as vault-streaming and the legacy import)
+            const tv = itm.mediaType === 'tv';
+            const id = !itm.tmdbId ? `stream:${itm.name || itm.path}`
+                : tv ? `tv:${itm.tmdbId}:${itm.season || 1}:${itm.episode || 1}` : `movie:${itm.tmdbId}`;
+            return { item_id: id, kind: tv ? 'episode' : 'movie', title: itm.name || itm.title || null,
+                ext_ids: itm.tmdbId ? { tmdb: itm.tmdbId } : null,
+                attrs: { source: 'stream', year: itm.year || null, series: tv && itm.tmdbId ? `tv:${itm.tmdbId}` : null },
                 context: context || 'stream' };
         }
         return {
