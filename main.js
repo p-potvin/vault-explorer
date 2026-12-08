@@ -146,6 +146,7 @@ const normalizationHandlers = require('./src/normalization');
 const scannerHandlers = require('./src/scanner');
 const aiSubtitlesHandlers = require('./src/ai-subtitles');
 const watchHistoryHandlers = require('./src/watch-history');
+const tasteHistory = require('./src/taste-history');
 
 
 let mainWindow;
@@ -820,6 +821,10 @@ normalizationHandlers.registerNormalizationHandlers(ipcMain);
 scannerHandlers.registerScannerHandlers(ipcMain);
 aiSubtitlesHandlers.registerAiSubtitlesHandlers(ipcMain);
 watchHistoryHandlers.registerWatchHistoryHandlers(ipcMain, app);
+// taste history (VaultWares Taste Profile template): vault-explorer-taste.db in userData; the older JSON history is
+// imported once, then kept as it is (continue watching still reads it)
+tasteHistory.registerTasteHandlers(ipcMain, app, 'vault-explorer');
+tasteHistory.importWatchHistory(watchHistoryHandlers.loadHistory);
 
 // Register Clip Handler
 registerClipHandler(ipcMain);
