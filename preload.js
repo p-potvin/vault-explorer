@@ -29,6 +29,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   pasteFiles: (data) => ipcRenderer.invoke('paste-files', data),
   zipSelection: (data) => ipcRenderer.invoke('zip-selection', data),
   getFileProperties: (p) => ipcRenderer.invoke('get-file-properties', p),
+  getTitleInfo: (p) => ipcRenderer.invoke('get-title-info', p),
   musicTracks: (folder) => ipcRenderer.invoke('music-tracks', folder),
   musicListening: (paths) => ipcRenderer.invoke('music-listening', paths),
   musicRecordPlay: (p) => ipcRenderer.invoke('music-record-play', p),

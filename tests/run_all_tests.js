@@ -7,6 +7,7 @@ const rootDir = path.resolve(__dirname, '..');
 const testSuites = [
     { name: 'Renderer Script Syntax', script: 'tests/renderer_scripts_syntax_test.js' },
     { name: 'Taste History (template v1)', script: 'tests/taste_history_test.js' },
+    { name: 'Catalog Title In Properties', script: 'tests/title_info_test.js' },
     { name: 'Music & Photos Full Feature Suite', script: 'tests/music_photos_suite_test.js' },
     { name: 'Favorites & Virtual Folders Persistence', script: 'tests/favorites_and_virtual_folders_persistence_test.js' },
     { name: 'AI Action Paths Regression', script: 'tests/ai_paths_regression_test.js' },
