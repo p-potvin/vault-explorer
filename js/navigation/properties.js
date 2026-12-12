@@ -13,7 +13,7 @@ async function showPropertiesDialog(item) {
         modal.innerHTML = `
             <div style="background:var(--vt-surface); border:1px solid var(--vault-border); border-radius:6px; width:420px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,0.3); color:var(--vault-text);">
                 <h3 style="font-family:var(--font-display); font-size:12px; font-weight:700; color:var(--vault-gold); text-transform:uppercase; margin:0 0 16px 0; border-bottom:1px solid var(--vault-border); padding-bottom:8px; letter-spacing:0.08em;">File Properties</h3>
-                <div id="properties-details" style="font-size:12px; display:flex; flex-direction:column; gap:8px; font-family:var(--font-body);"></div>
+                <div id="properties-details" style="font-size:12px; display:flex; flex-direction:column; gap:8px; font-family:var(--font-body); max-height:70vh; overflow-y:auto; overflow-wrap:anywhere; padding-right:8px;"></div>
                 <div style="display:flex; justify-content:flex-end; margin-top:20px;">
                     <button id="close-properties" style="background:var(--vt-surface-alt); border:1px solid var(--vault-border); color:var(--vault-text); padding:6px 12px; border-radius:4px; font-size:11px; font-weight:600; cursor:pointer; text-transform:uppercase;">Close</button>
                 </div>
@@ -61,7 +61,34 @@ async function showPropertiesDialog(item) {
     }
 
     details.innerHTML = rows;
+    details.scrollTop = 0;
     modal.style.display = 'flex';
+    showTitleInfo(item, details, rg);
+}
+
+// The film or series the file is, from vault-raggae's catalog (src/title-info.js), put on top once it answers.
+// `details.dataset.path` names the file on show: a slow answer for a file closed meanwhile is dropped.
+async function showTitleInfo(item, details, rg) {
+    details.dataset.path = item.path;
+    if (!window.electronAPI.getTitleInfo || (rg && rg.scene)) return;
+    const t = await window.electronAPI.getTitleInfo(item.path).catch(() => null);
+    if (!t || details.dataset.path !== item.path) return;
+    const esc = window.escapeHtml;
+    const episode = t.season != null ? ` · S${String(t.season).padStart(2, '0')}E${String(t.episode).padStart(2, '0')}` : '';
+    const facts = [t.runtime ? `${t.runtime} min` : '', t.rating ? `★ ${t.rating}` : '', t.genres.join(', ')].filter(Boolean);
+    const box = document.createElement('div');
+    box.id = 'properties-title';
+    box.style.cssText = 'display:flex; gap:12px; padding-bottom:12px; margin-bottom:4px; border-bottom:1px solid var(--vault-border);';
+    box.innerHTML = `${t.poster ? `<img src="${esc(t.poster)}" alt="" style="width:92px; height:138px; object-fit:cover; border-radius:4px; flex:none;">` : ''}
+        <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
+            <div style="font-size:14px; font-weight:700;">${esc(t.title)}${t.year ? ` (${t.year})` : ''}${episode}</div>
+            ${facts.length ? `<div style="opacity:0.8;">${esc(facts.join(' · '))}</div>` : ''}
+            ${t.overview ? `<div style="display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;" title="${esc(t.overview)}">${esc(t.overview)}</div>` : ''}
+            ${t.cast.length ? `<div><strong>Cast:</strong> ${esc(t.cast.map(p => (p.character ? `${p.name} (${p.character})` : p.name)).join(', '))}</div>` : ''}
+        </div>`;
+    const img = box.querySelector('img');
+    if (img) img.addEventListener('error', () => img.remove());
+    details.prepend(box);
 }
 
 window.showLanguageModal = function (title, allowMultiple = true, selectedLanguages = []) {
