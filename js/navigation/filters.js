@@ -62,8 +62,7 @@ function applyFilters() {
     const currentFolderType = currentFolder ? currentFolder.type : null;
     const subtabType = activeSubtab === 'collections' ? 'collection'
         : activeSubtab === 'albums' ? 'album'
-            : activeSubtab === 'playlists' ? 'playlist'
-                : null;
+            : null;
 
     // True if a file's item-type is admissible in the current context.
     const matchesCategoryType = (itemType) => {
@@ -260,9 +259,7 @@ function applyFilters() {
     }
 
     // Re-render the active media tab if the user is on a non-Files tab
-    if (window.currentTab === 'music' && typeof window.renderAudio === 'function') window.renderAudio();
     if (window.currentTab === 'photoalbums' && typeof window.renderAlbums === 'function') window.renderAlbums();
-    if (window.currentTab === 'misc' && typeof window.renderMisc === 'function') window.renderMisc();
 }
 
 window.applyFilters = applyFilters;

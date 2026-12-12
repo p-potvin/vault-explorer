@@ -322,18 +322,6 @@ select option {
   position: relative;
 }
 
-/* Streaming tab: edge-to-edge container. The Catalog browser owns its own
-   internal padding/scroll; main-area padding would just create an inset. */
-body.tab-streaming-active .main-area {
-  padding: 0;
-  overflow: hidden;
-}
-
-body.tab-streaming-active #catalog-container {
-  height: 100%;
-  width: 100%;
-}
-
 .file-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -2107,117 +2095,6 @@ body.clip-mode-active #btn-clip {
 }
 
 /* ==========================================================================
-   Audio View — Sidebar + Tracklist
-   ========================================================================== */
-.audio-sidebar-item {
-  padding: 8px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 12px;
-  font-family: var(--font-mono);
-  color: var(--vault-text);
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.audio-sidebar-item:hover {
-  background: var(--vault-hover);
-}
-
-.audio-sidebar-item.active {
-  background: var(--vault-accent);
-  color: var(--vt-primary);
-}
-
-.audio-track-row {
-  display: grid;
-  grid-template-columns: 40px 1fr 120px 60px;
-  align-items: center;
-  padding: 8px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--vault-text);
-  transition: background 0.1s ease;
-}
-
-.audio-track-row:hover {
-  background: var(--vault-hover);
-}
-
-.audio-track-row .track-num {
-  color: var(--vault-slate);
-  text-align: center;
-}
-
-.audio-track-row .track-title {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.audio-track-row .track-artist {
-  color: var(--vault-slate);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.audio-track-row .track-duration {
-  color: var(--vault-slate);
-  text-align: right;
-}
-
-/* ==========================================================================
-   Audio Bottom Bar
-   ========================================================================== */
-#audio-bottom-bar {
-  display: none;
-  width: 100%;
-  height: 48px;
-  border-top: 1px solid var(--vault-border);
-  background: var(--vault-console-surface);
-  align-items: center;
-  padding: 0 24px;
-  gap: 16px;
-  flex-shrink: 0;
-  z-index: 100;
-  box-sizing: border-box;
-}
-
-#audio-bottom-bar button {
-  background: transparent;
-  border: none;
-  color: var(--vault-text);
-  cursor: pointer;
-  padding: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#audio-bottom-bar button:hover {
-  color: var(--vault-accent);
-}
-
-#audio-bar-progress-track {
-  flex: 1;
-  height: 3px;
-  background: var(--vault-border);
-  border-radius: 2px;
-  cursor: pointer;
-  position: relative;
-}
-
-#audio-bar-progress-fill {
-  width: 0%;
-  height: 100%;
-  background: var(--vault-accent);
-  border-radius: 2px;
-  pointer-events: none;
-}
-
-/* ==========================================================================
    Photo Editor Modal
    ========================================================================== */
 #photo-editor-modal {
@@ -2242,7 +2119,7 @@ body.clip-mode-active #btn-clip {
   flex-shrink: 0;
 }
 
-/* Custom Added Keyframes for Streaming UI */
+/* Shared keyframes */
 @keyframes spin {
   from {
     transform: rotate(0deg);
@@ -2293,7 +2170,7 @@ body.clip-mode-active #btn-clip {
 }
 
 /* ==========================================================================
-   Music Tab & Photo Albums Tab Refined Styles
+   Photo Albums Tab Refined Styles
    ========================================================================== */
 
 /* Photos River Layout */
@@ -2344,45 +2221,9 @@ body.clip-mode-active #btn-clip {
   }
 }
 
-/* Audio Tracklist & Sidebar */
-.audio-sidebar-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 12px;
-  transition: all 0.15s ease;
-  user-select: none;
-  color: var(--vault-text);
-}
-
-.audio-sidebar-item:hover:not(.active) {
-  background: var(--vault-hover, rgba(255, 255, 255, 0.06));
-}
-
-.audio-track-row:hover {
-  background: var(--vault-hover, rgba(255, 255, 255, 0.04));
-}
-
-.audio-track-row:active {
-  background: var(--vault-selected, rgba(176, 124, 255, 0.12));
-}
-
-/* Audio Progress Track hover */
-#audio-bar-progress-track:hover {
-  height: 6px !important;
-}
-
-#audio-bar-play:hover {
-  transform: scale(1.08);
-  filter: brightness(1.1);
-}
-
 /* ── Global Scrollbar Styles (All Tabs & Subtabs) ──────────────────── */
 html, body, .main-layout, .content-container, .file-grid,
-#files-container, #debrids-container, #music-container, #photos-container,
+#debrids-container,
 #favorites-grid, #debrids-grid, #debrids-streams-grid, .modal-content, .subtabs-container {
   overflow-x: hidden !important;
 }

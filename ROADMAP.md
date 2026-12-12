@@ -1,8 +1,9 @@
 # Vault Explorer Roadmap
 
 > [!NOTE]
-> **Strategic Pivot: Transitioning towards a Unified Home Media Server**
-> We are expanding Vault Explorer from a desktop media vault and local AI workstation into a hybrid, decentralized Home Media Server. Our objective is to bridge powerful local hardware AI workflows (Parakeet transcription, ESRGAN upscaling, custom search indexing) with frictionless, cross-platform streaming access across phones, TVs, and web browsers.
+> **Scope (Sat, 12 Dec 2026):** Vault Explorer is the desktop file manager and video player for the local vault.
+> Music lives in **vault-music**, streaming in **vault-streaming** and the photo library in **vault-photos**; the Music
+> tab and the old Streaming tab were removed from this app. The earlier "home media server" plan moved with them.
 
 ## 1. Vault Tab (Windows File Explorer)
 
@@ -20,20 +21,20 @@
 - [x] Clipboard notification pill (green upward fade)
 - [x] Add the ability to rename a video while it is playing. Also re-add the rename function in the context menu.
 - [x] Add a way to generate subtitles while watching a video.
-- [ ] Add an image viewer with zoom, crop, pan, resize, basic photo manipulation, gallery view, slideshow view.
-- [ ] Add a minimal audio player (could fit in the bottom bar),a playlist system, a queue system with random shuffle, and loop.
-- [ ] It should have a "playlist" view mode with 1 song per line showing name, artist, album, duration, etc. At the top left is top name of the playlist with an image (taken from an open API or local files),on the right we could toggle the audio visualizer. Think very much like apple music on windows.
-- [ ] Add an "editing" view mode, for images only. Picture in the middle, toolbars at the top and bottom and other pictures on each side to allow quick switching between images or batch editing. Something different than the millions of photo viewer but still usable i suppose.
-- [ ] Add ML-KEM PQC Encryption for any file type with the ability to decrypt in the video player, the photo viewer and the music player. Low priority for now.
+- [x] Add an image viewer with zoom, crop, pan, resize, basic photo manipulation, gallery view, slideshow view. (Photos tab; the photo library itself is now vault-photos.)
+- [x] ~~Add a minimal audio player, playlists, queue, shuffle and loop.~~ Built, then moved to vault-music; the Music tab was removed Sat, 12 Dec 2026.
+- [x] ~~Add a "playlist" view mode with one song per line.~~ Moved to vault-music with the Music tab.
+- [x] Add an "editing" view mode, for images only. (Photo editor.)
+- [ ] Add ML-KEM PQC Encryption for any file type with the ability to decrypt in the video player and the photo viewer. Low priority for now. The old AES-256-CBC "Encrypt File" action was removed Sat, 12 Dec 2026 (no integrity check, weak key derivation, deleted the original); "Decrypt File" stays for old `.enc` files.
 
 ## 1.5 Virtual Folders Transformation
 
-- [x] Instead of having virtual folders, we should have 3 categories; Collections for videos, Playlists for music and Albums for photos. They cannot be mix and matched. We can still browse the Vault as usual but we also have the option of browsing our own custom "Folders"
+- [x] Instead of having virtual folders, we should have 3 categories; Collections for videos, Playlists for music and Albums for photos. They cannot be mix and matched. We can still browse the Vault as usual but we also have the option of browsing our own custom "Folders". (Playlists are no longer shown since the Music tab was removed; stored playlists are kept untouched in settings.)
 
 ## 2. Favorites Tab
 
 - [x] Fix virtual folder interaction bugs (path-based favorite toggling)
-- [x] Separate Tab Architecture: Decouple Library and Favorites into distinct tabs (favorites migrated to sub-nav capsule pill, library migrated under Streaming)
+- [x] Separate Tab Architecture: Decouple Library and Favorites into distinct tabs (favorites migrated to sub-nav capsule pill; the library later moved to vault-streaming)
 - [x] Ensure resumed media maintains exact state (stream, position, subs, language)
 - [x] Add ability to remove movies and tv shows from Library
 - [x] Add ability to download movies and tv shows to a Collection from the Library. With a dialog to choose which collection.

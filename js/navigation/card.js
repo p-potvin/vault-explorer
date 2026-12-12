@@ -130,11 +130,11 @@ function createCardElement(item, index) {
     const t = window.translations[window.currentLang === 'fr' ? 'fr' : 'en'] || {};
 
     let plusBtnHtml = '';
-    if (item.type !== 'fakeFolder') {
+    // Audio gets no "+": playlists were the removed Music tab's (vault-music owns music now).
+    if (item.type !== 'fakeFolder' && item.type !== 'audio') {
         let plusBtnTitle = "Add to Virtual Folder";
         if (item.type === 'video' || item.type === 'encrypted') plusBtnTitle = window.currentLang === 'fr' ? "Ajouter à la Collection" : "Add to Collection";
         else if (item.type === 'image') plusBtnTitle = window.currentLang === 'fr' ? "Ajouter à l'Album" : "Add to Album";
-        else if (item.type === 'audio') plusBtnTitle = window.currentLang === 'fr' ? "Ajouter à la Playlist" : "Add to Playlist";
 
         plusBtnHtml = `
            <button class="add-to-folder-btn" style="position: absolute; top: 6px; right: 6px; border: none; background: rgba(0,0,0,0.65); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999 !important; pointer-events: auto !important; padding: 0; margin: 0; outline: none; box-shadow: none; transition: background 0.2s; color: #ffffff;" title="${plusBtnTitle}" aria-label="Add to Virtual Folder">

@@ -47,9 +47,7 @@ window.initKeybindingsAndFolderListeners = function() {
             const typeEl = el('fake-folder-type');
             if (typeEl) {
                 const sub = window.currentFilesSubtab || 'all';
-                if (sub === 'albums') typeEl.value = 'album';
-                else if (sub === 'playlists') typeEl.value = 'playlist';
-                else typeEl.value = 'collection';
+                typeEl.value = (sub === 'albums') ? 'album' : 'collection';
             }
             inputFolderName.focus();
         });

@@ -3,8 +3,8 @@
 ## Source of truth
 
 - **Status:** Active
-- **Last refreshed:** 2026-06-18
-- **Primary product surfaces:** Desktop Electron app (Windows primary). Top-level tabs: **Files** | **Photos** | **Audio** | **Albums** | **Playlists** | **Streaming** | **Livestream** | **Misc**.
+- **Last refreshed:** 2026-12-12 (tabs and goals updated after the Music tab and Streaming leftovers were removed)
+- **Primary product surfaces:** Desktop Electron app (Windows primary). Top-level tabs: **Files** | **Photos** | **Debrids**. Music, streaming and the photo library have their own apps (vault-music, vault-streaming, vault-photos).
 - **Evidence reviewed:**
   - `README.md` — product goals, feature set, FFmpeg docs
   - `index.html` — DOM structure, navigation hierarchy, player modal, empty states
@@ -24,26 +24,24 @@
 ## Product goals
 
 - **Goals:**
-  1. Be the definitive local media vault + home media server hybrid.
-  2. Bridge powerful local AI workflows (Whisper/NeMo, ESRGAN) with frictionless cross-platform streaming.
+  1. Be the desktop file manager and video player for the local media vault.
+  2. Put local AI workflows (Whisper/NeMo, ESRGAN) one right-click away.
   3. Maintain file-explorer-grade power while remaining visually approachable.
 - **Non-goals:**
   1. Not a generic video player — file management and metadata richness are first-class.
   2. Not a streaming-only app — local files are the primary source of truth.
   3. Not a social/sharing platform — no user accounts, no cloud upload. **The clip function will eventually integrate sharing clips**
-- **Success signals:** Users can browse, play, clip, upscale, translate, and stream without leaving the app. The UI feels fast on directories with thousands of items.
+- **Success signals:** Users can browse, play, clip, upscale and translate without leaving the app. The UI feels fast on directories with thousands of items.
 
 ## Personas and jobs
 
 - **Primary personas:**
   1. **The Media Hoarder** — Large local libraries, values metadata, cover art, and organization. Wants Plex/Jellyfin compatibility without a server setup.
-  2. **The Privacy-First Streamer** — Uses Real-Debrid for cloud streams but wants a local, trackable UI instead of web portals.
-  3. **The Hardware Power User** — Wants GPU-accelerated upscaling, audio normalization, and AI transcription without CLI knowledge.
+  2. **The Hardware Power User** — Wants GPU-accelerated upscaling, audio normalization, and AI transcription without CLI knowledge.
 - **User jobs:**
   - Browse and manage files (cut/copy/paste/zip/rename/properties).
   - Watch local videos with clipping, subtitle generation, and upscaling.
-  - Discover movies/series and stream them via cloud or local sources.
-  - Organize favorites, collections, playlists, and albums.
+  - Organize favorites, collections and albums.
 - **Key contexts of use:**
   - Full-screen desktop usage (keyboard-heavy).
   - Background streaming while doing other work (PiP mode).
@@ -51,20 +49,15 @@
 
 ## Information architecture
 
-- **Primary navigation:** Horizontal top tabs in the draggable titlebar: Files | Photos | Audio | Albums | Playlists | Streaming | Livestream | Misc.
+- **Primary navigation:** Horizontal top tabs in the draggable titlebar: Files | Photos | Debrids.
 - **Core routes/screens:**
   1. **Files Tab** — File grid, toolbar (browse/refresh/search/filter/sort), sub-nav pills (All Files / Collections). Favorites is a default collection (heart icon, colored like all other collections).
   2. **Photos Tab** — Masonry/river layout (variable-height columns, Pinterest-style). Double-click opens the Photo Editor modal.
-  3. **Audio Tab** — Apple Music–style layout: left sidebar (Playlists only at first; Artists/Albums when music API is available), main area shows selected playlist with album art + artist picture header, tracklist below. Visualizer mode available but not default.
-  4. **Albums Tab** — Album art grid / browsing surface.
-  5. **Playlists Tab** — Playlist management and browsing.
-  6. **Streaming Tab** — TMDB browser with provider filters, search, sub-nav pills (Discover / Library).
-  7. **Livestream Tab** — Stream URL input, translation telemetry console.
-  8. **Misc Tab** — Uncategorized files and catch-all content.
-  9. **Video Player Modal** — Full-screen overlay with custom controls, seek bar, speed/subtitle/quality menus, PiP toggle, clip export.
-  10. **Photo Editor Modal** — Fullscreen modal with tools on bottom and left, large canvas on the right. Filmstrip for folder navigation.
+  3. **Debrids Tab** — Browses the M3U playlists that the debrid pipeline writes; opening an entry plays it in the video player.
+  4. **Video Player Modal** — Full-screen overlay with custom controls, seek bar, speed/subtitle/quality menus, PiP toggle, clip export.
+  5. **Photo Editor Modal** — Fullscreen modal with tools on bottom and left, large canvas on the right. Filmstrip for folder navigation.
 - **Content hierarchy:**
-  - Titlebar (drag region) > Top Tabs > Toolbar / Sub-Nav > Main Grid / Content > Audio Bar (if open) > Status Bar.
+  - Titlebar (drag region) > Top Tabs > Toolbar / Sub-Nav > Main Grid / Content > Status Bar.
   - Player modal is a fixed overlay above everything (`z-index: 10000`).
   - Photo Editor modal overlays at `z-index: 10001`.
   - Settings/Theme panels float above all (`z-index: 100002`).
@@ -73,7 +66,7 @@
 
 - **Warm / Console duality:** Console mode is the dominant default. Warm mode is a per-session alternative. Future VaultWares apps will diversify beyond deep purple to avoid palette fatigue. Every theme must resolve both text and background contrast in either mode.
 - **Cards are the atomic unit:** File cards, streaming cards, and album art all share the same 28px radius, border, and hover-lift treatment. Consistency here reduces cognitive load across tabs.
-- **Hover effects are tab-specific:** The Streaming tab's hover treatment (scale + glow) is unique to that surface. Files, Photos, and Audio each have their own distinct hover affordance — do not replicate the Streaming effect elsewhere.
+- **Hover effects are tab-specific:** Files and Photos each have their own distinct hover affordance.
 - **Progressive disclosure for power:** Basic users see a clean grid. Power users discover keyboard shortcuts, context menus, clip export, and hardware AI workflows.
 - **Performance is a design feature:** The grid must remain responsive with thousands of items. Lazy previews, idle FFmpeg pipelines, and virtualized scrolling are expected.
 
@@ -118,11 +111,8 @@
   - `.empty-state` — centered icon + heading + description + CTA button pattern.
   - Video player modal with `#custom-controls`, `#player-topbar`, seek bar, PiP overlay.
 - **New/changed components (per ROADMAP):**
-  - **Audio Bottom Bar** — Thin, full-width persistent bar (closeable). Shows track info + play/pause + progress + volume. Appears once user opens it; video player closes it; photo fullscreen hides it; photo edit mode leaves space for it.
-  - **Audio View** — Left sidebar (Playlists tree) + main area (selected playlist tracklist or visualizer). Visualizer always occupies main space but building a compelling interactive one is low priority.
   - **Photo Editor Modal** — Fullscreen. Tools dock bottom and left. Canvas is spacious on the right. Filmstrip of folder photos at bottom.
   - Image viewer with zoom, crop, pan, gallery/slideshow modes.
-  - Minimal audio player + playlist queue system with shuffle/loop.
 - **Variants and states:**
   - Card: default, hover, selected, `.in-library` (gold border + glow), `.fake-folder` (dashed border).
   - Button: default, hover (`translateY(-1px)`), focus-visible (2px solid `#4173d6` outline, `outline-offset: 2px`), disabled (opacity 0.5).
@@ -180,7 +170,7 @@
 - **Terminology:**
   - "Vault" = local file storage.
   - "Streaming" = TMDB discovery + cloud streams.
-  - "Collections" = video groupings. "Playlists" = music groupings. "Albums" = photo groupings.
+  - "Collections" = video groupings. "Playlists" = music groupings (no longer shown here; music lives in vault-music). "Albums" = photo groupings.
   - "Clipping" = exporting a video segment (not "cutting" or "trimming" to avoid editor confusion).
 - **Microcopy rules:**
   - Use sentence case for descriptions, title case for buttons and labels.
@@ -209,13 +199,9 @@
 
 ## Open questions
 
-- [ ] **Mobile/TV viewport target** — The README mentions cross-platform streaming access across phones and TVs. Is there a planned web-based media server UI (separate from the Electron app), and if so, should it share this DESIGN.md or have its own? / Owner: Product / Impact: Responsive breakpoint and touch strategy.
 - [ ] **Custom icon set integration** — User has commissioned icons with a "gap on the longer edge" style. Need to convert React components to inline SVG and integrate into the vanilla JS stack. / Owner: Design / Impact: Icon system and component library.
-- [ ] **Music API for Artists/Albums** — Audio sidebar is playlists-only until a music metadata API (MusicBrainz, Last.fm, etc.) is integrated. / Owner: Product / Impact: Audio view sidebar content.
 - [ ] **Photo editor toolset** — "New Windows Photos and more" — need to define exact tool list (crop, rotate, filters, adjustments, markup, etc.). / Owner: UX / Impact: Photo editor toolbar design.
 
 ## Future features (backlog)
-- **Segmented settings** — Break the monolithic settings panel into tabbed sections (General, Playback, Appearance, Shortcuts, Network).
 - **Keyboard shortcuts mapper** — Allow users to remap shortcuts inside the settings panel.
 - **Subtitles editor** — Inline subtitle timing and text editing, synced with the video player.
-- **Video player context menu** — Right-click on video canvas for quick actions (speed, subtitles, audio track, PiP, clip start/end).

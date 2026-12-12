@@ -1,4 +1,4 @@
-// crypto.ipc.js — routes AES-256 virtual filesystem crypto operations to core workers.
+// crypto.ipc.js — registers the decrypt handler for old `.enc` files (src/crypto.js).
 
 const cryptoHandlers = require('../crypto');
 
