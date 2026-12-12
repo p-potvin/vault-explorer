@@ -388,7 +388,6 @@ function browseTabFolder(tabName) {
   window.electronAPI.openDirectory().then(folderPath => {
     if (!folderPath) return;
     const keyMap = {
-      'music': 'defaultFolderAudio',
       'photoalbums': 'defaultFolderAlbums'
     };
     const key = keyMap[tabName] || ('defaultFolder' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
@@ -400,8 +399,7 @@ function browseTabFolder(tabName) {
     if (window.loadDirectory) {
       // Render the tab's view after the scan resolves so it reads the populated item list.
       Promise.resolve(window.loadDirectory('root/' + navName, folderPath, true)).then(() => {
-        if (tabName === 'music' && typeof window.renderAudio === 'function') window.renderAudio();
-        else if (tabName === 'photoalbums' && typeof window.renderAlbums === 'function') window.renderAlbums();
+        if (tabName === 'photoalbums' && typeof window.renderAlbums === 'function') window.renderAlbums();
 
       });
     }
@@ -410,7 +408,6 @@ function browseTabFolder(tabName) {
 
 function getTabDefaultFolder(tabName) {
   const keyMap = {
-    'music': 'defaultFolderAudio',
     'photoalbums': 'defaultFolderAlbums',
     'debrids': 'defaultFolderDebrids',
   };

@@ -67,7 +67,7 @@ async function runContextMenuTests() {
     console.log('[Test Step 1] Injecting custom IPC show-context-menu mock in Electron Main Process...');
     await electronApp.evaluate(async (electron) => {
         const { ipcMain } = electron;
-        global.mockContextMenuAction = 'encrypt-prompt';
+        global.mockContextMenuAction = 'decrypt-prompt';
 
         ipcMain.removeHandler('show-context-menu');
         ipcMain.handle('show-context-menu', async (_event, item) => {
@@ -112,14 +112,14 @@ async function runContextMenuTests() {
     await firstCard.waitFor({ state: 'visible', timeout: 5000 });
     assert.ok(await firstCard.isVisible(), 'No file card available to right-click');
 
-    // 1. Test Encrypt Prompt
-    console.log('[Test Step 2] Simulating Right-Click context menu action: "encrypt-prompt"...');
+    // 1. Test Decrypt Prompt
+    console.log('[Test Step 2] Simulating Right-Click context menu action: "decrypt-prompt"...');
     await firstCard.click({ button: 'right' });
     await window.waitForTimeout(500);
 
     const isCryptoDialogVisible = await window.locator('#crypto-dialog').isVisible();
     console.log(`  -> Crypto Password Dialog visible: ${isCryptoDialogVisible}`);
-    assert.ok(isCryptoDialogVisible, 'Encryption password dialog failed to display upon context action');
+    assert.ok(isCryptoDialogVisible, 'Decryption password dialog failed to display upon context action');
 
     await window.locator('#btn-cancel-crypto').click();
     await window.waitForTimeout(300);

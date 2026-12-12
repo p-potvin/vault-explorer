@@ -30,7 +30,7 @@ async function run() {
     console.log('✓ [PASS] Volume defaults to 100%');
 
     // 2. Verify window.showPromptDialog and Playlist/Album creation without throwing
-    console.log('\n[Test 2] Testing showPromptDialog modal and Playlist/Album creation...');
+    console.log('\n[Test 2] Testing showPromptDialog modal and Album creation...');
     const promptResult = await win.evaluate(async () => {
         // Trigger showPromptDialog asynchronously
         const promptPromise = window.showPromptDialog('Test Prompt Title', 'DefaultVal', 'Placeholder');
@@ -46,14 +46,6 @@ async function run() {
 
         const resolvedVal = await promptPromise;
 
-        // Test createPlaylist using the prompt
-        let createdPl = null;
-        const testPlName = 'Direct Named Playlist ' + Date.now();
-        const createPlFn = window.createAudioPlaylist || window.createPlaylist;
-        if (typeof createPlFn === 'function') {
-            createdPl = await createPlFn(testPlName);
-        }
-
         let createdAlbum = null;
         const testAlbumName = 'Direct Named Album ' + Date.now();
         const createAlbumFn = window.createCustomPhotoAlbum || window.createCustomAlbum;
@@ -64,7 +56,6 @@ async function run() {
         return {
             isVisible,
             resolvedVal,
-            playlistCreated: !!createdPl,
             albumCreated: !!createdAlbum
         };
     });
@@ -72,9 +63,8 @@ async function run() {
     console.log('Prompt result:', promptResult);
     assert.ok(promptResult.isVisible, 'Prompt dialog should be displayed');
     assert.equal(promptResult.resolvedVal, 'My New Test Playlist');
-    assert.ok(promptResult.playlistCreated, 'Playlist must be created without throwing');
     assert.ok(promptResult.albumCreated, 'Album must be created without throwing');
-    console.log('✓ [PASS] showPromptDialog and Playlist/Album creation verified');
+    console.log('✓ [PASS] showPromptDialog and Album creation verified');
 
     // 3. Verify zero-delay playItem opening
     console.log('\n[Test 3] Testing instantaneous playItem video opening...');

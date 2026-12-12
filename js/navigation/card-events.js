@@ -1,4 +1,4 @@
-// card-events.js — handles card context menu triggers, file copy/cut/paste/delete pipelines, subtitles, VSR upscaling, and crypto prompts.
+// card-events.js — handles card context menu triggers, file copy/cut/paste/delete pipelines, subtitles, VSR upscaling, and the decrypt prompt.
 
 const normCardPath = (p) => (p || '').replace(/\\/g, '/').toLowerCase();
 
@@ -221,8 +221,6 @@ async function handleCardContextMenu(card, item, index) {
                     if (cb) cb.checked = isSel;
                 });
                 window.updateStatusBar();
-            } else if (window.currentTab === 'music' && typeof window.renderAudio === 'function') {
-                window.renderAudio();
             } else if (window.currentTab === 'photoalbums' && typeof window.renderAlbums === 'function') {
                 window.renderAlbums();
             }
@@ -493,7 +491,7 @@ async function handleCardContextMenu(card, item, index) {
         } else {
             window.showToast('Image enhancement failed', 'error');
         }
-    } else if (action === 'encrypt-prompt' || action === 'decrypt-prompt') {
+    } else if (action === 'decrypt-prompt') {
         window.triggerCryptoPrompt(action);
     } else if (action === 'open-folder') {
         window.navigateTo(item.id, window.currentRealPath);
@@ -627,7 +625,9 @@ async function handleCardContextMenu(card, item, index) {
     }
 }
 
+// Decrypt only: encrypting was removed on Sat 12 Dec 2026 (weak, no integrity check; see src/crypto.js).
 async function triggerCryptoPrompt(action) {
+    if (action !== 'decrypt-prompt') return;
     const pathsToProcess = [];
     window.selectedIndices.forEach(idx => {
         const si = window.displayedItems[idx];
@@ -643,9 +643,7 @@ async function triggerCryptoPrompt(action) {
     const passwordInput = el('crypto-password');
     const labelEl = el('crypto-dialog-label');
 
-    labelEl.innerText = action === 'encrypt-prompt'
-        ? `Encrypt ${pathsToProcess.length} file(s) with AES-256:`
-        : `Decrypt ${pathsToProcess.length} file(s) with AES-256:`;
+    labelEl.innerText = `Decrypt ${pathsToProcess.length} file(s):`;
     passwordInput.value = '';
     dialogEl.style.display = 'block';
     passwordInput.focus();
@@ -664,31 +662,20 @@ async function triggerCryptoPrompt(action) {
         dialogEl.style.display = 'none';
         cleanup();
 
-        el('loading-text').innerText = action === 'encrypt-prompt' ? 'Encrypting files...' : 'Decrypting files...';
+        el('loading-text').innerText = 'Decrypting files...';
         el('loading').style.display = 'flex';
 
-        if (action === 'encrypt-prompt') {
-            const res = await window.electronAPI.encryptFiles({ paths: pathsToProcess, password });
-            el('loading').style.display = 'none';
-            el('loading-text').innerText = window.translations[window.currentLang].scanning;
-            if (res.success) {
-                window.showToast('Files encrypted successfully', 'success');
-                window.loadDirectory(window.currentNavPath, window.currentRealPath, true);
-            } else {
-                window.showToast('Encryption failed: ' + res.error, 'error');
-            }
+        const res = await window.electronAPI.decryptFiles({ paths: pathsToProcess, password });
+        el('loading').style.display = 'none';
+        el('loading-text').innerText = window.translations[window.currentLang].scanning;
+        if (res.success) {
+            window.showToast('Files decrypted. The .enc copies were kept.', 'success');
+        } else if (res.error) {
+            window.showToast('Decryption failed: ' + res.error, 'error');
         } else {
-            const res = await window.electronAPI.decryptFiles({ paths: pathsToProcess, password });
-            el('loading').style.display = 'none';
-            el('loading-text').innerText = window.translations[window.currentLang].scanning;
-            if (res.success) {
-                window.showToast('Files decrypted successfully', 'success');
-                window.loadDirectory(window.currentNavPath, window.currentRealPath, true);
-            } else {
-                window.showToast(`Decrypted ${res.count || 0}/${pathsToProcess.length} files successfully. Some passwords may be incorrect.`, 'error');
-                window.loadDirectory(window.currentNavPath, window.currentRealPath, true);
-            }
+            window.showToast(`Decrypted ${res.count || 0}/${pathsToProcess.length} files. A wrong password, or a file already at the same name, skips a file.`, 'error');
         }
+        window.loadDirectory(window.currentNavPath, window.currentRealPath, true);
     };
 
     const onKeydown = (e) => {

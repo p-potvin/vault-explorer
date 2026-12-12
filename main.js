@@ -140,7 +140,6 @@ const utils = require('./src/utils');
 
 const child_process = require('child_process');
 const { execFile } = child_process;
-const cryptoHandlers = require('./src/crypto');
 const previewHandlers = require('./src/previews');
 const normalizationHandlers = require('./src/normalization');
 const scannerHandlers = require('./src/scanner');
@@ -802,7 +801,6 @@ const { registerSystemIpc } = require('./src/ipc/system.ipc');
 const { registerMediaIpc } = require('./src/ipc/media.ipc');
 const { registerCryptoIpc } = require('./src/ipc/crypto.ipc');
 const { registerSubtitlesIpc } = require('./src/ipc/subtitles.ipc');
-const { registerMusicIpc } = require('./src/ipc/music.ipc');
 const { registerPhotosIpc } = require('./src/ipc/photos.ipc');
 
 registerFilesIpc(ipcMain, mainWindow);
@@ -811,7 +809,6 @@ registerSystemIpc(ipcMain, getSettingsPath(), loadSettings, saveSettings);
 registerMediaIpc(ipcMain);
 registerCryptoIpc(ipcMain);
 registerSubtitlesIpc(ipcMain, loadSettings);
-registerMusicIpc(ipcMain);
 registerPhotosIpc(ipcMain);
 
 // Register Modular Handlers

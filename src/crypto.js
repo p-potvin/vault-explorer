@@ -1,42 +1,28 @@
+// crypto.js — opens `.enc` files made by the old "Encrypt File" action.
+//
+// Encrypting was removed on Sat 12 Dec 2026: it used AES-256-CBC with no integrity check, a weak key derivation
+// (scrypt N=1024), read whole files into memory and deleted the original. Its replacement is the ML-KEM work on the
+// roadmap. Decrypting stays so files encrypted before then can still be opened.
+//
+// File layout: salt (16 bytes) | IV (16 bytes) | AES-256-CBC ciphertext. CBC has no integrity check, so a wrong
+// password can, rarely, pass the padding check and produce garbage. The `.enc` file is therefore kept after
+// decrypting, and an existing file at the output path is never overwritten.
 const fs = require('fs');
 const crypto = require('crypto');
 
 function registerCryptoHandlers(ipcMain) {
-    ipcMain.handle('encrypt-files', async (event, { paths, password }) => {
-        console.log(`[main:crypto] Encrypting ${paths.length} files`);
-        try {
-            for (const filePath of paths) {
-                if (!fs.existsSync(filePath)) continue;
-                const stat = fs.statSync(filePath);
-                if (stat.isDirectory()) continue;
-
-                const fileData = fs.readFileSync(filePath);
-                const salt = crypto.randomBytes(16);
-                const key = crypto.scryptSync(password, salt, 32, { N: 1024, r: 8, p: 1 });
-                const iv = crypto.randomBytes(16);
-
-                const cipher = crypto.createCipheriv('aes-256-cbc', key, iv);
-                const encrypted = Buffer.concat([cipher.update(fileData), cipher.final()]);
-
-                const outputData = Buffer.concat([salt, iv, encrypted]);
-                const outputEncPath = filePath + '.enc';
-
-                fs.writeFileSync(outputEncPath, outputData);
-                fs.unlinkSync(filePath);
-            }
-            return { success: true };
-        } catch (e) {
-            console.error(`[main:crypto] Encryption failed: ${e.message}`);
-            return { success: false, error: e.message };
-        }
-    });
-
     ipcMain.handle('decrypt-files', async (event, { paths, password }) => {
         console.log(`[main:crypto] Decrypting ${paths.length} files`);
         try {
             let successCount = 0;
             for (const filePath of paths) {
                 if (!fs.existsSync(filePath) || !filePath.endsWith('.enc')) continue;
+
+                const outputDecPath = filePath.substring(0, filePath.length - 4);
+                if (fs.existsSync(outputDecPath)) {
+                    console.warn(`[main:crypto] Skipped, a file is already at ${outputDecPath}`);
+                    continue;
+                }
 
                 const fileData = fs.readFileSync(filePath);
                 if (fileData.length < 32) continue;
@@ -55,10 +41,13 @@ function registerCryptoHandlers(ipcMain) {
                     continue;
                 }
 
-                const outputDecPath = filePath.substring(0, filePath.length - 4);
-                fs.writeFileSync(outputDecPath, decrypted);
-                fs.unlinkSync(filePath);
-                successCount++;
+                // One file that can't be written (permissions, disk full) must not stop the rest of the batch.
+                try {
+                    fs.writeFileSync(outputDecPath, decrypted, { flag: 'wx' });
+                    successCount++;
+                } catch (err) {
+                    console.warn(`[main:crypto] Could not write ${outputDecPath}: ${err.message}`);
+                }
             }
             return { success: successCount === paths.length, count: successCount };
         } catch (e) {

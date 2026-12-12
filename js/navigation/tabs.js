@@ -49,27 +49,14 @@ window.switchTab = function (tabName, options = {}) {
         if (mainImg) mainImg.style.display = 'block';
     });
 
-    // --- AUDIO BOTTOM BAR VISIBILITY ---
-    const audioBar = el('audio-bottom-bar');
-    if (audioBar) {
-        // Audio bar stays open unless video player is active
-        const videoModal = el('video-modal');
-        const isVideoOpen = videoModal && videoModal.style.display !== 'none' && !videoModal.classList.contains('minimized');
-        if (isVideoOpen) {
-            audioBar.style.display = 'none';
-        }
-        // Otherwise it keeps its current open/closed state
-    }
-
     // Mark the active tab on <body> so CSS can scope tab-specific layout
     document.body.classList.remove(
-        'tab-files-active', 'tab-music-active',
-        'tab-photoalbums-active', 'tab-debrids-active'
+        'tab-files-active', 'tab-photoalbums-active', 'tab-debrids-active'
     );
     document.body.classList.add(`tab-${tabName}-active`);
 
     // Toggle active state on tabs
-    const tabIds = ['files', 'music', 'photoalbums', 'debrids'];
+    const tabIds = ['files', 'photoalbums', 'debrids'];
     tabIds.forEach(name => {
         const btn = el(`tab-${name}`);
         if (!btn) return;
@@ -91,15 +78,13 @@ window.switchTab = function (tabName, options = {}) {
     // --- SHOW/HIDE CONTAINERS ---
     const containers = {
         'files': ['file-grid', 'favorites-grid'],
-        'music': ['audio-container'],
         'photoalbums': ['albums-container'],
         'debrids': ['debrids-container'],
     };
 
     // Hide all known content containers first
     const allContainerIds = [
-        'file-grid', 'favorites-grid', 'playlist-view-container',
-        'audio-container', 'albums-container', 'debrids-container',
+        'file-grid', 'favorites-grid', 'albums-container', 'debrids-container',
     ];
     allContainerIds.forEach(id => {
         const el_ = el(id);
@@ -140,6 +125,7 @@ window.switchTab = function (tabName, options = {}) {
                 // Ignore a lastPath that points at another tab's default folder —
                 // older builds saved lastPath from Music/Photos loads, which
                 // booted the Videos tab into e.g. the music folder (looked empty).
+                // defaultFolderAudio is the removed Music tab's folder, still in older settings.
                 const s = window.appSettings || {};
                 const otherTabFolders = [s.defaultFolderAudio, s.defaultFolderAlbums, s.defaultFolderDebrids].filter(Boolean);
                 const lp = s.lastPath && s.lastPath.realPath && !otherTabFolders.includes(s.lastPath.realPath)
@@ -164,13 +150,12 @@ window.switchTab = function (tabName, options = {}) {
         });
 
         const renderTabContent = () => {
-            if (tabName === 'music' && typeof window.renderAudio === 'function') window.renderAudio();
             if (tabName === 'photoalbums' && typeof window.renderAlbums === 'function') window.renderAlbums();
             if (tabName === 'debrids' && typeof window.renderDebrids === 'function') window.renderDebrids();
         };
 
         // Load this tab's default folder on switch, THEN render.
-        const folder = (['music', 'photoalbums'].includes(tabName) && typeof window.getTabDefaultFolder === 'function')
+        const folder = (tabName === 'photoalbums' && typeof window.getTabDefaultFolder === 'function')
             ? window.getTabDefaultFolder(tabName) : null;
         if (folder && window.loadDirectory && window.currentRealPath !== folder) {
             const navName = folder.split(/[\\/]/).pop() || 'root';
@@ -245,11 +230,11 @@ window.switchFilesSubtab = function (subtab) {
 window.initTabListeners = function () {
     console.log('[tabs] Initializing top navigation tab click listeners...');
 
-    // IDs must match the actual tab buttons in index.html (tab-files, tab-music,
-    // tab-photoalbums). This list previously used legacy names
-    // ('photos','audio','albums','playlists'), so the Music and Photos buttons
-    // never received click listeners — the "tabs don't work" bug.
-    const tabIds = ['files', 'music', 'photoalbums', 'debrids'];
+    // IDs must match the actual tab buttons in index.html (tab-files,
+    // tab-photoalbums, tab-debrids). This list once used legacy names
+    // ('photos','audio','albums','playlists'), so those buttons never
+    // received click listeners — the "tabs don't work" bug.
+    const tabIds = ['files', 'photoalbums', 'debrids'];
     tabIds.forEach(name => {
         const btn = el(`tab-${name}`);
         if (btn) btn.addEventListener('click', () => window.switchTab(name));
@@ -262,13 +247,4 @@ window.initTabListeners = function () {
     if (subtabAll) subtabAll.addEventListener('click', () => window.switchFilesSubtab('all'));
     if (subtabColls) subtabColls.addEventListener('click', () => window.switchFilesSubtab('collections'));
     if (subtabFavs) subtabFavs.addEventListener('click', () => window.switchFilesSubtab('favorites'));
-
-    // Audio bottom bar close
-    const audioBarClose = el('audio-bar-close');
-    if (audioBarClose) {
-        audioBarClose.addEventListener('click', () => {
-            const bar = el('audio-bottom-bar');
-            if (bar) bar.style.display = 'none';
-        });
-    }
 };

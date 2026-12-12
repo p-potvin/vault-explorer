@@ -1,17 +1,20 @@
 # 📂 Vault Explorer
 
-Vault Explorer is a hybrid desktop media vault and decentralized Home Media Server. It bridges powerful local hardware AI workflows (Whisper/NeMo transcription, ESRGAN upscaling, custom search indexing) with frictionless, cross-platform streaming access across phones, TVs, and web browsers.
+Vault Explorer is a Windows desktop media vault: a file manager for a large local media library, with a video player and local GPU tools (preview generation, subtitles, upscaling). It is built with Electron and uses local FFmpeg, Python and PowerShell scripts for the heavy work.
 
+Music, streaming and the photo library have their own VaultWares apps now: **vault-music**, **vault-streaming** and **vault-photos**. The Music tab and the old Streaming tab were removed from Vault Explorer (Sat, 12 Dec 2026).
 
 ## Features
 
-- **Windows File Explorer Capabilities**: Fully-featured file management directly within the app, supporting Cut, Copy, Paste, Zip, and comprehensive file properties.
-- **Home Media Server**: Lightweight embedded HLS/DASH streaming server for cross-platform access without native apps.
-- **Livestream Translation**: Real-time AI transcription and translation for live video feeds.
-- **Advanced Metadata**: Scrapes TMDB/TVDB for rich cover art, backdrops, and cast info. Compatible with Plex/Jellyfin NFOs.
-- **Hybrid Streaming**: Seamlessly integrates local files with Real-Debrid unrestricted cloud streams.
-- **Hardware AI Workflows**: Leverage your local GPU for video upscaling and audio processing.
-- **Video Clipping**: Create and export video clips with custom start/end times, multiple format options, and quality settings.
+- **File manager**: cut, copy, paste, zip, rename, delete and a properties panel, with Windows Explorer integration.
+- **Virtual folders**: collections for videos and albums for photos, kept apart; favorites.
+- **Video player**: hover previews (WebM), seek-bar frame preview, picture-in-picture, persistent volume.
+- **Subtitles**: local subtitle detection, OpenSubtitles search, and Generate Subtitles through the local transcription pipeline.
+- **Local AI tools**: video and audio enhancement, Real-ESRGAN image upscaling, live upscaling in the player.
+- **Video clipping**: export a clip as WebM, MP4 or GIF (see below).
+- **Photos tab**: albums, image viewer and photo editor.
+- **Debrids tab**: browses the M3U playlists that the debrid pipeline writes.
+- **Old `.enc` files**: "Decrypt File" still opens files made by the removed "Encrypt File" action; the `.enc` copy is kept.
 
 ## Development
 
@@ -28,9 +31,7 @@ Use this form in the Windows Explorer file-association command when direct
 playback should take priority. Without the flag, regular CLI launches preserve
 the normal home-tab startup behavior.
 
-Currently transitioning to a robust web-based media server while maintaining the rich desktop client functionality. The app is built with Electron and utilizes local FFmpeg and PowerShell scripts for backend processing.
-
-Check the `ROADMAP.md` for our current implementation status across all application tabs.
+Check `ROADMAP.md` for what is planned and `docs/STATE.md` for where the project stands.
 
 ---
 
@@ -40,7 +41,7 @@ The video clipping feature allows users to create custom clips from videos with 
 
 ### Usage
 
-1. Play any video in the Vault tab
+1. Play any video in the Files tab
 2. Click the ⚡ (lightning bolt) clip button or press `C`
 3. The video pauses and two markers appear on the seek bar:
    - **Start marker**: Positioned at `currentTime - 30s` (or 0 if < 30s)

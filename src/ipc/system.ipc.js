@@ -56,7 +56,6 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
                 const hasVideo = selected.some(s => s.type === 'video');
                 const hasImage = selected.some(s => s.type === 'image');
                 const hasEncrypted = selected.some(s => s.path && s.path.toLowerCase().endsWith('.enc'));
-                const hasNonEncrypted = selected.some(s => s.path && !s.path.toLowerCase().endsWith('.enc'));
                 const hasEnhanced = selected.some(s => s.enhancedPath || (s.enhancements && (s.enhancements.audio || s.enhancements.video || s.enhancements.subtitles || s.enhancements.translation)));
 
                 const aiSubmenu = [];
@@ -97,9 +96,6 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
 
                 templ.push({ type: 'separator' });
 
-                if (hasNonEncrypted) {
-                    templ.push({ label: 'Encrypt Selection', click: () => once('encrypt-prompt') });
-                }
                 if (hasEncrypted) {
                     templ.push({ label: 'Decrypt Selection', click: () => once('decrypt-prompt') });
                 }
@@ -152,14 +148,10 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
                     aiSubmenu.push(
                         { label: 'Enhance Image (Real-ESRGAN x4) 🪄', click: () => once('enhance-image-realesrgan') }
                     );
-                } else if (item.type === 'audio') {
-                    aiSubmenu.push(
-                        { label: 'Normalize Audio 🪄', click: () => once('normalize-audio') }
-                    );
                 }
 
-                const openActionLabel = item.type === 'image' ? 'Open in Image Viewer' : (item.type === 'audio' ? 'Play Audio' : 'Open File');
-                const virtualFolderLabel = item.type === 'image' ? 'Add to Photo Album' : (item.type === 'audio' ? 'Add to Playlist' : 'Add to Virtual Folder');
+                const openActionLabel = item.type === 'image' ? 'Open in Image Viewer' : 'Open File';
+                const virtualFolderLabel = item.type === 'image' ? 'Add to Photo Album' : 'Add to Virtual Folder';
 
                 templ = [
                     {
@@ -178,7 +170,8 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
                 templ.push(
                     { label: 'Show in Windows Explorer', click: () => { shell.showItemInFolder(item.path); once('show'); } },
                     { label: item.isFavorite ? 'Remove from Favorites' : 'Add to Favorites', click: () => once('toggle-favorite') },
-                    { label: virtualFolderLabel, submenu: folderSubmenu },
+                    // Audio files have no virtual folder since the Music tab (and its playlists) left this app.
+                    ...(item.type === 'audio' ? [] : [{ label: virtualFolderLabel, submenu: folderSubmenu }]),
                     { type: 'separator' },
                     { label: 'Copy Path', click: () => { clipboard.writeText(item.path); once('copied'); } },
                     { label: 'Cut', click: () => once('cut') },
@@ -200,8 +193,7 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
 
                 templ.push(
                     { type: 'separator' },
-                    isEnc ? { label: 'Decrypt File', click: () => once('decrypt-prompt') }
-                        : { label: 'Encrypt File', click: () => once('encrypt-prompt') },
+                    ...(isEnc ? [{ label: 'Decrypt File', click: () => once('decrypt-prompt') }] : []),
                     { label: 'Zip Selection', click: () => once('zip-selection') },
                     { label: 'Delete', click: () => once('delete-item') },
                     { type: 'separator' },
