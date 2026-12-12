@@ -2,6 +2,7 @@
 
 const path = require('path');
 const sidecarRecord = require('../sidecar-record');
+const { titleInfo } = require('../title-info');
 const fs = require('fs');
 const child_process = require('child_process');
 const utils = require('../utils');
@@ -143,6 +144,17 @@ function registerMediaIpc(ipcMain) {
             out.properties = { ...out.properties, raggae: await raggaeByPath(filePath) };
         }
         return out;
+    });
+
+    // The film or series the file is (poster, plot, cast), asked for once Properties is open so it never delays it.
+    ipcMain.handle('get-title-info', async (_event, filePath) => {
+        if (typeof filePath !== 'string' || !filePath || Date.now() < raggaeOfflineUntil) return null;
+        try {
+            return await titleInfo(filePath, { base: RAGGAE_URL });
+        } catch (_) {
+            raggaeOfflineUntil = Date.now() + 30000;
+            return null;
+        }
     });
 
     async function readFileProperties(filePath) {
