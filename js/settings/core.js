@@ -5,7 +5,7 @@ window.initSettingsListeners = function initSettingsListeners() {
     const sectionForControl = {
         general: ['pill-tag-input-glob', 'settings-default-folder', 'settings-default-theme', 'settings-default-lang', 'settings-minimize-to-tray', 'settings-single-instance', 'settings-dev-mode'],
         playback: ['settings-default-sub-lang', 'settings-sub-font-size', 'settings-playback-sort', 'settings-remember-position', 'settings-mute-previews'],
-        library: ['settings-default-home-tab', 'settings-default-folder-photoalbums', 'settings-default-folder-music', 'settings-default-folder-debrids', 'settings-default-folder-misc'],
+        library: ['settings-default-home-tab', 'settings-default-folder-photoalbums', 'settings-default-folder-debrids'],
         ai: ['settings-vsr-quality', 'settings-vsr-scale', 'settings-vsr-bitrate', 'settings-vsr-chroma', 'settings-ai-separator'],
     };
     let activeSettingsSection = 'general';
@@ -94,13 +94,11 @@ window.initSettingsListeners = function initSettingsListeners() {
                 el('settings-single-instance').checked = window.appSettings.singleInstance === true;
                 if (el('settings-dev-mode')) el('settings-dev-mode').checked = window.appSettings.devMode === true;
                 if (el('settings-default-home-tab')) {
-                    el('settings-default-home-tab').value = window.appSettings.defaultHomeTab || 'files';
+                    const home = window.appSettings.defaultHomeTab;
+                    el('settings-default-home-tab').value = ['files', 'photoalbums'].includes(home) ? home : 'files';
                 }
                 if (el('settings-default-folder-photoalbums')) {
                     el('settings-default-folder-photoalbums').value = window.appSettings.defaultFolderAlbums || '';
-                }
-                if (el('settings-default-folder-music')) {
-                    el('settings-default-folder-music').value = window.appSettings.defaultFolderAudio || '';
                 }
                 if (el('settings-default-folder-debrids')) {
                     el('settings-default-folder-debrids').value = window.appSettings.defaultFolderDebrids || '';
@@ -209,9 +207,6 @@ window.initSettingsListeners = function initSettingsListeners() {
             }
             if (el('settings-default-folder-photoalbums')) {
                 draft.defaultFolderAlbums = el('settings-default-folder-photoalbums').value.trim() || undefined;
-            }
-            if (el('settings-default-folder-music')) {
-                draft.defaultFolderAudio = el('settings-default-folder-music').value.trim() || undefined;
             }
             if (el('settings-default-folder-debrids')) {
                 draft.defaultFolderDebrids = el('settings-default-folder-debrids').value.trim() || undefined;

@@ -93,26 +93,26 @@ Replaced old `vault` tab references with `files`, added backward-compat redirect
 - Photos tab: masonry river layout for images, double-click opens editor.
 - Photo Editor: modal with canvas, zoom, filmstrip, rotate, flip, brightness/contrast/saturation, grayscale/sepia/invert, reset, save-to-download.
 
-### 2.3 [x] Audio tab + Audio Bottom Bar
+### 2.3 [x] Audio tab + Audio Bottom Bar (removed Sat, 12 Dec 2026, see 2.26)
 <!-- TASK_TYPE: LOCAL -->
 <!-- FILE_SCOPE: js/audio.js, js/audio-bar.js, index.html -->
 - Audio tab: sidebar playlists, tracklist, double-click to play.
 - Audio Bottom Bar: play/pause, prev/next, seek, volume, real HTML5 audio playback.
 
-### 2.4 [x] Albums, Playlists, and Misc tabs
+### 2.4 [x] Albums, Playlists, and Misc tabs (Playlists and Misc removed later, see 2.17 and 2.26)
 <!-- TASK_TYPE: LOCAL -->
 <!-- FILE_SCOPE: js/albums.js, js/playlists.js, js/misc.js, index.html -->
 - Albums: image groups by folder, clickable cards that jump to Photos filtered by album.
 - Playlists: audio groups by folder, clickable cards that jump to Audio filtered by playlist.
 - Misc: non-media/uncategorized files grid with document icons.
 
-### 2.5 [ ] Next: Video player context menu
+### 2.5 [x] Video player context menu (done as 2.24)
 <!-- TASK_TYPE: LOCAL -->
 <!-- FILE_SCOPE: js/player/player.js, index.html -->
 <!-- ESTIMATE: 45min -->
 Right-click menu on the video canvas for speed, audio track, subtitles, PiP, clip start/end markers.
 
-### 2.6 [ ] Settings panel segmentation
+### 2.6 [x] Settings panel segmentation (sections: General, Playback, Library, AI, ...)
 <!-- TASK_TYPE: LOCAL -->
 <!-- FILE_SCOPE: js/settings/core.js, index.html -->
 <!-- ESTIMATE: 45min -->
@@ -233,3 +233,8 @@ Made every enhancement path crash-safe by writing to `.tmp` files first and only
 Added a native right-click context menu inside the video player. It includes playback controls (Play/Pause, Mute, Playback Speed, Picture-in-Picture, Fullscreen), local file operations (Show in Explorer, Copy Path, Properties), and AI Enhancements (Enhance Audio, Generate Subtitles, Translate, Enhance Video) plus Generate Preview. Streaming sources get only playback controls and Copy Stream URL. The `handlePlayerContextMenu` helper in `js/player/player.js` dispatches the selected action, reusing existing language/enhancement dialogs and IPC endpoints.
 
 **Note (2026-06-19):** Smoke tests passed. All redesigned tabs have real content renderers. Ledger events recorded.
+
+### 2.26 [x] Remove dead code: Music tab, Streaming leftovers, weak encryption (Sat, 12 Dec 2026)
+<!-- TASK_TYPE: CLOUD -->
+<!-- FILE_SCOPE: index.html, index.css, main.js, preload.js, js/app.js, js/utils.js, js/settings/core.js, js/navigation/*, src/crypto.js, src/ipc/*, src/sidecar-record.js, tests/* -->
+Approved by the operator on Sat, 12 Dec 2026. Removed the Music tab (music lives in vault-music), its audio bar, playlist view and music IPC; the old Streaming tab's CSS; unused stub scripts (`js/misc.js`, `js/navigation.js`, `js/player.js`, `js/photos.js`, `js/playlists.js`); the "Encrypt File" action (AES-256-CBC without an integrity check, weak scrypt settings, deleted the original). "Decrypt File" stays for old `.enc` files, now keeps the `.enc` copy and never overwrites a file. Stored playlists stay in settings untouched. Music tests were removed or cut down to their photo parts; `tests/legacy_decrypt_test.js` covers the decrypt path.

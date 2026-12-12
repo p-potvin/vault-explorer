@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 console.log('===========================================================');
-console.log(' VAULT EXPLORER: MUSIC & PHOTOS FULL FEATURE TEST SUITE     ');
+console.log(' VAULT EXPLORER: PHOTOS & VIRTUAL FOLDERS FEATURE SUITE     ');
 console.log('===========================================================\n');
 
 // ── Mock window & appSettings & localStorage ────────────────────────────────
@@ -205,20 +205,6 @@ assert.equal(activeEffect, null);
 console.log('✓ [PASS] AI Action toggle & revert verified.\n');
 
 
-// ── TEST 6: Audio Bar State Machine ─────────────────────────────────────────
-console.log('[Test 6] Audio Bar State Machine (Shuffle, Repeat)...');
-
-function nextRepeatMode(current) {
-    if (current === 'off') return 'all';
-    if (current === 'all') return 'one';
-    return 'off';
-}
-assert.equal(nextRepeatMode('off'), 'all');
-assert.equal(nextRepeatMode('all'), 'one');
-assert.equal(nextRepeatMode('one'), 'off');
-
-console.log('✓ [PASS] Audio Bar state machine verified.\n');
-
 console.log('===========================================================');
-console.log(' ALL MUSIC & PHOTOS & EDITOR TESTS PASSED SUCCESSFULLY!    ');
+console.log(' ALL PHOTOS, ALBUMS & EDITOR TESTS PASSED SUCCESSFULLY!     ');
 console.log('===========================================================\n');

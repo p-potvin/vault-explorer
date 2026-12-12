@@ -260,7 +260,6 @@ async function initApp() {
             onUpscaleChunk: (cb) => { },
             startUpscaleStream: async () => ({ success: true }),
             stopUpscaleStream: () => { },
-            encryptFiles: async () => ({ success: true }),
             decryptFiles: async () => ({ success: true }),
             pasteFiles: async () => ({ success: true }),
             zipSelection: async () => ({ success: true }),
@@ -492,13 +491,12 @@ async function initApp() {
 
     // Default boot tab setup, deferred to run after full init
     window.vaultLoaded = false;
-    const validTabs = ['files', 'music', 'photoalbums'];
+    // Anything else ('music', 'audio', 'playlists': the Music tab, removed Sat 12 Dec 2026) boots into Files.
+    const validTabs = ['files', 'photoalbums'];
     let homeTab = window.appSettings?.defaultHomeTab || 'files';
     if (homeTab === 'vault') homeTab = 'files';
     if (homeTab === 'photos') homeTab = 'photoalbums';
-    if (homeTab === 'audio') homeTab = 'music';
     if (homeTab === 'albums') homeTab = 'photoalbums';
-    if (homeTab === 'playlists') homeTab = 'music';
     if (!validTabs.includes(homeTab)) homeTab = 'files';
     const initialPriorityLaunch = normalizeLaunchIntent(initialLaunchIntent);
     if (initialPriorityLaunch && initialPriorityLaunch.prioritizePlayer) {
