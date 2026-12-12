@@ -170,7 +170,8 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
                 templ.push(
                     { label: 'Show in Windows Explorer', click: () => { shell.showItemInFolder(item.path); once('show'); } },
                     { label: item.isFavorite ? 'Remove from Favorites' : 'Add to Favorites', click: () => once('toggle-favorite') },
-                    { label: virtualFolderLabel, submenu: folderSubmenu },
+                    // Audio files have no virtual folder since the Music tab (and its playlists) left this app.
+                    ...(item.type === 'audio' ? [] : [{ label: virtualFolderLabel, submenu: folderSubmenu }]),
                     { type: 'separator' },
                     { label: 'Copy Path', click: () => { clipboard.writeText(item.path); once('copied'); } },
                     { label: 'Cut', click: () => once('cut') },

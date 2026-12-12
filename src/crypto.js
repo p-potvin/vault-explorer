@@ -41,8 +41,13 @@ function registerCryptoHandlers(ipcMain) {
                     continue;
                 }
 
-                fs.writeFileSync(outputDecPath, decrypted, { flag: 'wx' });
-                successCount++;
+                // One file that can't be written (permissions, disk full) must not stop the rest of the batch.
+                try {
+                    fs.writeFileSync(outputDecPath, decrypted, { flag: 'wx' });
+                    successCount++;
+                } catch (err) {
+                    console.warn(`[main:crypto] Could not write ${outputDecPath}: ${err.message}`);
+                }
             }
             return { success: successCount === paths.length, count: successCount };
         } catch (e) {
