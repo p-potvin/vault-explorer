@@ -491,12 +491,11 @@ async function initApp() {
 
     // Default boot tab setup, deferred to run after full init
     window.vaultLoaded = false;
-    // Anything else ('music', 'audio', 'playlists': the Music tab, removed Sat 12 Dec 2026) boots into Files.
-    const validTabs = ['files', 'photoalbums'];
+    // Anything else boots into Files: 'music', 'audio', 'playlists' (the Music tab, removed Sat 12 Dec 2026) and
+    // 'photoalbums', 'photos', 'albums' (the Photos tab, removed Tue 15 Dec 2026; the library is vault-photos).
+    const validTabs = ['files'];
     let homeTab = window.appSettings?.defaultHomeTab || 'files';
     if (homeTab === 'vault') homeTab = 'files';
-    if (homeTab === 'photos') homeTab = 'photoalbums';
-    if (homeTab === 'albums') homeTab = 'photoalbums';
     if (!validTabs.includes(homeTab)) homeTab = 'files';
     const initialPriorityLaunch = normalizeLaunchIntent(initialLaunchIntent);
     if (initialPriorityLaunch && initialPriorityLaunch.prioritizePlayer) {

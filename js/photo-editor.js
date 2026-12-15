@@ -723,9 +723,7 @@
             });
             if (res && res.success) {
                 if (window.showToast) window.showToast(`Saved copy: ${res.outputPath}`, 'success');
-                if (typeof window.renderAlbums === 'function' && window.currentTab === 'photoalbums') {
-                    window.renderAlbums();
-                } else if (typeof window.applyFilters === 'function') {
+                if (typeof window.applyFilters === 'function') {
                     window.applyFilters();
                 }
             } else {

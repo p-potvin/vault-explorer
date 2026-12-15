@@ -43,12 +43,9 @@ window.initKeybindingsAndFolderListeners = function() {
             inputFolderName.value = '';
             btnCreateFolder.disabled = true;
             btnCreateFolder.title = "Folder name cannot be empty";
-            // Pre-select folder type based on the active subtab
+            // Video collections only: photo albums left with the Photos tab (Tue 15 Dec 2026)
             const typeEl = el('fake-folder-type');
-            if (typeEl) {
-                const sub = window.currentFilesSubtab || 'all';
-                typeEl.value = (sub === 'albums') ? 'album' : 'collection';
-            }
+            if (typeEl) typeEl.value = 'collection';
             inputFolderName.focus();
         });
 

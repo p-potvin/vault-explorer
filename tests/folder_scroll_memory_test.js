@@ -42,15 +42,10 @@ async function run() {
     const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 've-scroll-test-'));
     const dirA = path.join(tmpBase, 'FolderA');
     const dirB = path.join(tmpBase, 'FolderB');
-    const photoRoot = path.join(tmpBase, 'PhotosRoot');
-    const photoDir1 = path.join(photoRoot, 'Photos1');
-    const photoDir2 = path.join(photoRoot, 'Photos2');
     const userDataDir = path.join(tmpBase, 'userData');
 
     const filesA = makeMediaFiles(dirA, 'clipA', 75, '.mp4');
     const filesB = makeMediaFiles(dirB, 'clipB', 75, '.mp4');
-    const photos1 = makeMediaFiles(photoDir1, 'pic1', 60, '.jpg');
-    const photos2 = makeMediaFiles(photoDir2, 'pic2', 60, '.jpg');
 
     let colAId = null;
     let colBId = null;
@@ -201,80 +196,7 @@ async function run() {
         );
         console.log(`  -> Switched back to dirB -> restored ${restoredDirB}px [PASS]`);
 
-        // 10. Photos tab sidebar folders session scroll memory
-        await app1.evaluate(({ ipcMain }, { pDir2, p1List, p2List }) => {
-            ipcMain.removeHandler('photos-get');
-            ipcMain.handle('photos-get', (_e, route, params) => {
-                if (route === '/v1/photos/library') {
-                    const r = (params && params.roots) || '';
-                    const src = r.toLowerCase() === pDir2.toLowerCase() ? p2List : p1List;
-                    return {
-                        items: src.map((p, idx) => ({
-                            path: p,
-                            taken: `2026-10-${String((idx % 28) + 1).padStart(2, '0')}T12:00:00`,
-                            width: 800,
-                            height: 600,
-                        })),
-                        next: null,
-                    };
-                }
-                return null;
-            });
-        }, { pDir2: photoDir2, p1List: photos1, p2List: photos2 });
-
-        await win.evaluate((pRoot) => {
-            window.appSettings.photoRoots = [pRoot];
-            window.photosLibraryState.folders = null;
-            window.switchTab('photoalbums');
-        }, photoRoot);
-
-        const photo1Item = win.locator('.pl-side__item').filter({ hasText: 'Photos1' });
-        const photo2Item = win.locator('.pl-side__item').filter({ hasText: 'Photos2' });
-        await photo1Item.waitFor({ state: 'visible', timeout: 10000 });
-
-        await photo1Item.click();
-        await win.waitForFunction(() => document.querySelectorAll('#pl-content .pl-tile').length === 60, null, { timeout: 10000 });
-        const photo1Scroll = await win.evaluate(() => {
-            const s = document.getElementById('pl-scroll');
-            s.scrollTop = 320;
-            s.dispatchEvent(new Event('scroll'));
-            return s.scrollTop;
-        });
-        assert.ok(photo1Scroll >= 200, `Photos folder 1 should scroll (got ${photo1Scroll})`);
-
-        await photo2Item.click();
-        await win.waitForFunction((dir2) => (window.photosLibraryState.folder || '').toLowerCase() === dir2.toLowerCase() && document.querySelectorAll('#pl-content .pl-tile').length === 60, photoDir2, { timeout: 10000 });
-        await win.waitForTimeout(100);
-        assert.equal(await win.evaluate(() => document.getElementById('pl-scroll').scrollTop), 0, 'Photos folder 2 starts at 0');
-
-        const photo2Scroll = await win.evaluate(() => {
-            const s = document.getElementById('pl-scroll');
-            s.scrollTop = 180;
-            s.dispatchEvent(new Event('scroll'));
-            return s.scrollTop;
-        });
-        assert.ok(photo2Scroll >= 120, `Photos folder 2 should scroll (got ${photo2Scroll})`);
-
-        await photo1Item.click();
-        await win.waitForFunction((dir1) => (window.photosLibraryState.folder || '').toLowerCase() === dir1.toLowerCase() && document.querySelectorAll('#pl-content .pl-tile').length === 60, photoDir1, { timeout: 10000 });
-        await win.waitForTimeout(150);
-        const restoredPhoto1 = await win.evaluate(() => document.getElementById('pl-scroll').scrollTop);
-        assert.ok(
-            Math.abs(restoredPhoto1 - photo1Scroll) <= 5,
-            `Expected Photos folder 1 scroll ~${photo1Scroll}, got ${restoredPhoto1}`
-        );
-
-        await photo2Item.click();
-        await win.waitForFunction((dir2) => (window.photosLibraryState.folder || '').toLowerCase() === dir2.toLowerCase() && document.querySelectorAll('#pl-content .pl-tile').length === 60, photoDir2, { timeout: 10000 });
-        await win.waitForTimeout(150);
-        const restoredPhoto2 = await win.evaluate(() => document.getElementById('pl-scroll').scrollTop);
-        assert.ok(
-            Math.abs(restoredPhoto2 - photo2Scroll) <= 5,
-            `Expected Photos folder 2 scroll ~${photo2Scroll}, got ${restoredPhoto2}`
-        );
-        console.log(`  -> Photos sidebar folders restored (${restoredPhoto1}px / ${restoredPhoto2}px) [PASS]`);
-
-        // 11. Verify vault-settings.json never persisted scrollPositions
+        // 10. Verify vault-settings.json never persisted scrollPositions
         const settingsPath = path.join(userDataDir, 'vault-settings.json');
         if (fs.existsSync(settingsPath)) {
             const diskSettings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));

@@ -4,7 +4,7 @@
 
 - **Status:** Active
 - **Last refreshed:** 2026-12-12 (tabs and goals updated after the Music tab and Streaming leftovers were removed)
-- **Primary product surfaces:** Desktop Electron app (Windows primary). Top-level tabs: **Files** | **Photos** | **Debrids**. Music, streaming and the photo library have their own apps (vault-music, vault-streaming, vault-photos).
+- **Primary product surfaces:** Desktop Electron app (Windows primary). Top-level tabs: **Files** | **Debrids** (the Photos tab moved to vault-photos, Tue 15 Dec 2026). Music, streaming and the photo library have their own apps (vault-music, vault-streaming, vault-photos).
 - **Evidence reviewed:**
   - `README.md` — product goals, feature set, FFmpeg docs
   - `index.html` — DOM structure, navigation hierarchy, player modal, empty states
@@ -49,10 +49,9 @@
 
 ## Information architecture
 
-- **Primary navigation:** Horizontal top tabs in the draggable titlebar: Files | Photos | Debrids.
+- **Primary navigation:** Horizontal top tabs in the draggable titlebar: Files | Debrids.
 - **Core routes/screens:**
   1. **Files Tab** — File grid, toolbar (browse/refresh/search/filter/sort), sub-nav pills (All Files / Collections). Favorites is a default collection (heart icon, colored like all other collections).
-  2. **Photos Tab** — Masonry/river layout (variable-height columns, Pinterest-style). Double-click opens the Photo Editor modal.
   3. **Debrids Tab** — Browses the M3U playlists that the debrid pipeline writes; opening an entry plays it in the video player.
   4. **Video Player Modal** — Full-screen overlay with custom controls, seek bar, speed/subtitle/quality menus, PiP toggle, clip export.
   5. **Photo Editor Modal** — Fullscreen modal with tools on bottom and left, large canvas on the right. Filmstrip for folder navigation.
@@ -66,7 +65,7 @@
 
 - **Warm / Console duality:** Console mode is the dominant default. Warm mode is a per-session alternative. Future VaultWares apps will diversify beyond deep purple to avoid palette fatigue. Every theme must resolve both text and background contrast in either mode.
 - **Cards are the atomic unit:** File cards, streaming cards, and album art all share the same 28px radius, border, and hover-lift treatment. Consistency here reduces cognitive load across tabs.
-- **Hover effects are tab-specific:** Files and Photos each have their own distinct hover affordance.
+- **Hover effects are tab-specific:** Files and Debrids each have their own hover affordance.
 - **Progressive disclosure for power:** Basic users see a clean grid. Power users discover keyboard shortcuts, context menus, clip export, and hardware AI workflows.
 - **Performance is a design feature:** The grid must remain responsive with thousands of items. Lazy previews, idle FFmpeg pipelines, and virtualized scrolling are expected.
 

@@ -24,7 +24,6 @@ const testSuites = [
     { name: 'Category Isolation & Self-Containment', script: 'tests/category_isolation_test.js' },
     { name: 'Seek Preview & Frame Scrubbing E2E', script: 'tests/seek_preview_verification_test.js' },
     { name: 'NVEnc AI Video Studio & Subtitles -Separate E2E', script: 'tests/nvencc_studio_and_separate_test.js' },
-    { name: 'Photos Button-By-Button E2E Suite', script: 'tests/photos_buttons_e2e_test.js' },
     { name: 'Refactor Smoke & DOM E2E Suite', script: 'tests/refactor_smoke_test.js' },
     { name: 'Context Menu Registry Command Regression', script: 'tests/context_menu_registry_command_test.js' },
     { name: 'Virtual Folders Hydration & Launch Intent Suite', script: 'tests/virtual_folders_hydration_and_launch_intent_test.js' },

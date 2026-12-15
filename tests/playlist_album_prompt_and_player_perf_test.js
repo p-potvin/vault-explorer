@@ -29,8 +29,8 @@ async function run() {
     assert.equal(vol.sliderVal, 1.0, 'Volume slider value must default to 1.0');
     console.log('✓ [PASS] Volume defaults to 100%');
 
-    // 2. Verify window.showPromptDialog and Playlist/Album creation without throwing
-    console.log('\n[Test 2] Testing showPromptDialog modal and Album creation...');
+    // 2. Verify window.showPromptDialog without throwing
+    console.log('\n[Test 2] Testing showPromptDialog modal...');
     const promptResult = await win.evaluate(async () => {
         // Trigger showPromptDialog asynchronously
         const promptPromise = window.showPromptDialog('Test Prompt Title', 'DefaultVal', 'Placeholder');
@@ -46,25 +46,16 @@ async function run() {
 
         const resolvedVal = await promptPromise;
 
-        let createdAlbum = null;
-        const testAlbumName = 'Direct Named Album ' + Date.now();
-        const createAlbumFn = window.createCustomPhotoAlbum || window.createCustomAlbum;
-        if (typeof createAlbumFn === 'function') {
-            createdAlbum = await createAlbumFn(testAlbumName);
-        }
-
         return {
             isVisible,
             resolvedVal,
-            albumCreated: !!createdAlbum
         };
     });
 
     console.log('Prompt result:', promptResult);
     assert.ok(promptResult.isVisible, 'Prompt dialog should be displayed');
     assert.equal(promptResult.resolvedVal, 'My New Test Playlist');
-    assert.ok(promptResult.albumCreated, 'Album must be created without throwing');
-    console.log('✓ [PASS] showPromptDialog and Album creation verified');
+    console.log('✓ [PASS] showPromptDialog verified');
 
     // 3. Verify zero-delay playItem opening
     console.log('\n[Test 3] Testing instantaneous playItem video opening...');

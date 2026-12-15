@@ -21,7 +21,7 @@
 - [x] Clipboard notification pill (green upward fade)
 - [x] Add the ability to rename a video while it is playing. Also re-add the rename function in the context menu.
 - [x] Add a way to generate subtitles while watching a video.
-- [x] Add an image viewer with zoom, crop, pan, resize, basic photo manipulation, gallery view, slideshow view. (Photos tab; the photo library itself is now vault-photos.)
+- [x] Add an image viewer with zoom, crop, pan, resize, basic photo manipulation, gallery view, slideshow view. (Opened from the Files tab; the photo library is vault-photos.)
 - [x] ~~Add a minimal audio player, playlists, queue, shuffle and loop.~~ Built, then moved to vault-music; the Music tab was removed Sat, 12 Dec 2026.
 - [x] ~~Add a "playlist" view mode with one song per line.~~ Moved to vault-music with the Music tab.
 - [x] Add an "editing" view mode, for images only. (Photo editor.)

@@ -257,9 +257,6 @@ function applyFilters() {
             });
         }
     }
-
-    // Re-render the active media tab if the user is on a non-Files tab
-    if (window.currentTab === 'photoalbums' && typeof window.renderAlbums === 'function') window.renderAlbums();
 }
 
 window.applyFilters = applyFilters;
