@@ -238,3 +238,8 @@ Added a native right-click context menu inside the video player. It includes pla
 <!-- TASK_TYPE: CLOUD -->
 <!-- FILE_SCOPE: index.html, index.css, main.js, preload.js, js/app.js, js/utils.js, js/settings/core.js, js/navigation/*, src/crypto.js, src/ipc/*, src/sidecar-record.js, tests/* -->
 Approved by the operator on Sat, 12 Dec 2026. Removed the Music tab (music lives in vault-music), its audio bar, playlist view and music IPC; the old Streaming tab's CSS; unused stub scripts (`js/misc.js`, `js/navigation.js`, `js/player.js`, `js/photos.js`, `js/playlists.js`); the "Encrypt File" action (AES-256-CBC without an integrity check, weak scrypt settings, deleted the original). "Decrypt File" stays for old `.enc` files, now keeps the `.enc` copy and never overwrites a file. Stored playlists stay in settings untouched. Music tests were removed or cut down to their photo parts; `tests/legacy_decrypt_test.js` covers the decrypt path.
+
+### 2.27 [x] Remove the Photos tab (Tue, 15 Dec 2026)
+<!-- TASK_TYPE: CLOUD -->
+<!-- FILE_SCOPE: index.html, index.css, main.js, js/app.js, js/utils.js, js/settings/core.js, js/navigation/*, js/photo-editor.js, src/ipc/photos.ipc.js, tests/* -->
+Approved by the operator on Tue, 15 Dec 2026, after a feature comparison with vault-photos 0.5.0. Removed the Photos tab, `js/photos-library.js`, `js/albums.js`, `src/ipc/photos.ipc.js`, the Photos home-tab and default-folder settings, the river CSS and the Photos tests. Kept the image viewer and photo editor (the Files tab opens them) and the Files tab's photo albums (virtual folders). Settings are untouched, so stored albums, covers and `defaultFolderAlbums` stay; a saved Photos home tab boots into Files.

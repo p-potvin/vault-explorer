@@ -221,8 +221,6 @@ async function handleCardContextMenu(card, item, index) {
                     if (cb) cb.checked = isSel;
                 });
                 window.updateStatusBar();
-            } else if (window.currentTab === 'photoalbums' && typeof window.renderAlbums === 'function') {
-                window.renderAlbums();
             }
         } else if (res.rejected > 0) {
             const want = folder.type === 'album' ? 'images' : folder.type === 'playlist' ? 'audio files' : 'videos';

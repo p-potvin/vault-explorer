@@ -2,7 +2,7 @@
 
 Vault Explorer is a Windows desktop media vault: a file manager for a large local media library, with a video player and local GPU tools (preview generation, subtitles, upscaling). It is built with Electron and uses local FFmpeg, Python and PowerShell scripts for the heavy work.
 
-Music, streaming and the photo library have their own VaultWares apps now: **vault-music**, **vault-streaming** and **vault-photos**. The Music tab and the old Streaming tab were removed from Vault Explorer (Sat, 12 Dec 2026).
+Music, streaming and the photo library have their own VaultWares apps now: **vault-music**, **vault-streaming** and **vault-photos**. The Music tab and the old Streaming tab were removed from Vault Explorer (Sat, 12 Dec 2026), and the Photos tab (Tue, 15 Dec 2026). The image viewer and photo editor stay: the Files tab opens them.
 
 ## Features
 
@@ -12,7 +12,7 @@ Music, streaming and the photo library have their own VaultWares apps now: **vau
 - **Subtitles**: local subtitle detection, OpenSubtitles search, and Generate Subtitles through the local transcription pipeline.
 - **Local AI tools**: video and audio enhancement, Real-ESRGAN image upscaling, live upscaling in the player.
 - **Video clipping**: export a clip as WebM, MP4 or GIF (see below).
-- **Photos tab**: albums, image viewer and photo editor.
+- **Image viewer and photo editor**: opened from the Files tab (zoom, pan, slideshow, crop, adjustments, markup, AI upscale and denoise).
 - **Debrids tab**: browses the M3U playlists that the debrid pipeline writes.
 - **Old `.enc` files**: "Decrypt File" still opens files made by the removed "Encrypt File" action; the `.enc` copy is kept.
 

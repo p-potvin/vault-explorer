@@ -2055,46 +2055,6 @@ body.clip-mode-active #btn-clip {
 }
 
 /* ==========================================================================
-   Photos River / Masonry Layout
-   ========================================================================== */
-.photos-river {
-  column-count: 4;
-  column-gap: 16px;
-}
-
-.photos-river .photo-item {
-  break-inside: avoid;
-  margin-bottom: 16px;
-  border-radius: 8px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.photos-river .photo-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-}
-
-.photos-river .photo-item img {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-}
-
-@media (max-width: 1200px) {
-  .photos-river {
-    column-count: 3;
-  }
-}
-
-@media (max-width: 800px) {
-  .photos-river {
-    column-count: 2;
-  }
-}
-
-/* ==========================================================================
    Photo Editor Modal
    ========================================================================== */
 #photo-editor-modal {
@@ -2167,58 +2127,6 @@ body.clip-mode-active #btn-clip {
 .subtitle-option:focus-visible {
   background: rgba(255, 255, 255, 0.08);
   outline: none;
-}
-
-/* ==========================================================================
-   Photo Albums Tab Refined Styles
-   ========================================================================== */
-
-/* Photos River Layout */
-.photos-river {
-  column-count: 4;
-  column-gap: 16px;
-  width: 100%;
-}
-
-@media (max-width: 1200px) {
-  .photos-river {
-    column-count: 3;
-  }
-}
-
-@media (max-width: 800px) {
-  .photos-river {
-    column-count: 2;
-  }
-}
-
-@media (max-width: 500px) {
-  .photos-river {
-    column-count: 1;
-  }
-}
-
-.photo-item {
-  position: relative;
-  margin-bottom: 16px;
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--vault-card-bg);
-  border: 1px solid var(--vault-border);
-  cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
-  break-inside: avoid;
-}
-
-.photo-item:hover .photo-overlay-actions,
-.photo-item:focus-within .photo-overlay-actions {
-  opacity: 1 !important;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .photo-item .photo-overlay-actions {
-    opacity: 1 !important;
-  }
 }
 
 /* ── Global Scrollbar Styles (All Tabs & Subtabs) ──────────────────── */

@@ -387,28 +387,20 @@ function browseTabFolder(tabName) {
   }
   window.electronAPI.openDirectory().then(folderPath => {
     if (!folderPath) return;
-    const keyMap = {
-      'photoalbums': 'defaultFolderAlbums'
-    };
-    const key = keyMap[tabName] || ('defaultFolder' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
+    const key = 'defaultFolder' + tabName.charAt(0).toUpperCase() + tabName.slice(1);
     window.appSettings[key] = folderPath;
     if (window.electronAPI.saveSettings) {
       window.electronAPI.saveSettings(window.appSettings);
     }
     const navName = folderPath.split(/[\\/]/).pop() || 'root';
     if (window.loadDirectory) {
-      // Render the tab's view after the scan resolves so it reads the populated item list.
-      Promise.resolve(window.loadDirectory('root/' + navName, folderPath, true)).then(() => {
-        if (tabName === 'photoalbums' && typeof window.renderAlbums === 'function') window.renderAlbums();
-
-      });
+      window.loadDirectory('root/' + navName, folderPath, true);
     }
   });
 }
 
 function getTabDefaultFolder(tabName) {
   const keyMap = {
-    'photoalbums': 'defaultFolderAlbums',
     'debrids': 'defaultFolderDebrids',
   };
   const key = keyMap[tabName] || ('defaultFolder' + tabName.charAt(0).toUpperCase() + tabName.slice(1));

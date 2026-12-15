@@ -51,12 +51,12 @@ window.switchTab = function (tabName, options = {}) {
 
     // Mark the active tab on <body> so CSS can scope tab-specific layout
     document.body.classList.remove(
-        'tab-files-active', 'tab-photoalbums-active', 'tab-debrids-active'
+        'tab-files-active', 'tab-debrids-active'
     );
     document.body.classList.add(`tab-${tabName}-active`);
 
     // Toggle active state on tabs
-    const tabIds = ['files', 'photoalbums', 'debrids'];
+    const tabIds = ['files', 'debrids'];
     tabIds.forEach(name => {
         const btn = el(`tab-${name}`);
         if (!btn) return;
@@ -78,13 +78,12 @@ window.switchTab = function (tabName, options = {}) {
     // --- SHOW/HIDE CONTAINERS ---
     const containers = {
         'files': ['file-grid', 'favorites-grid'],
-        'photoalbums': ['albums-container'],
         'debrids': ['debrids-container'],
     };
 
     // Hide all known content containers first
     const allContainerIds = [
-        'file-grid', 'favorites-grid', 'albums-container', 'debrids-container',
+        'file-grid', 'favorites-grid', 'debrids-container',
     ];
     allContainerIds.forEach(id => {
         const el_ = el(id);
@@ -149,20 +148,7 @@ window.switchTab = function (tabName, options = {}) {
             if (el_) el_.style.display = 'block';
         });
 
-        const renderTabContent = () => {
-            if (tabName === 'photoalbums' && typeof window.renderAlbums === 'function') window.renderAlbums();
-            if (tabName === 'debrids' && typeof window.renderDebrids === 'function') window.renderDebrids();
-        };
-
-        // Load this tab's default folder on switch, THEN render.
-        const folder = (tabName === 'photoalbums' && typeof window.getTabDefaultFolder === 'function')
-            ? window.getTabDefaultFolder(tabName) : null;
-        if (folder && window.loadDirectory && window.currentRealPath !== folder) {
-            const navName = folder.split(/[\\/]/).pop() || 'root';
-            Promise.resolve(window.loadDirectory('root/' + navName, folder, true)).then(renderTabContent);
-        } else {
-            renderTabContent();
-        }
+        if (tabName === 'debrids' && typeof window.renderDebrids === 'function') window.renderDebrids();
     }
 };
 
@@ -230,11 +216,8 @@ window.switchFilesSubtab = function (subtab) {
 window.initTabListeners = function () {
     console.log('[tabs] Initializing top navigation tab click listeners...');
 
-    // IDs must match the actual tab buttons in index.html (tab-files,
-    // tab-photoalbums, tab-debrids). This list once used legacy names
-    // ('photos','audio','albums','playlists'), so those buttons never
-    // received click listeners — the "tabs don't work" bug.
-    const tabIds = ['files', 'photoalbums', 'debrids'];
+    // IDs must match the actual tab buttons in index.html (tab-files, tab-debrids).
+    const tabIds = ['files', 'debrids'];
     tabIds.forEach(name => {
         const btn = el(`tab-${name}`);
         if (btn) btn.addEventListener('click', () => window.switchTab(name));
