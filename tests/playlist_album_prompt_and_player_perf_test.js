@@ -29,7 +29,7 @@ async function run() {
     assert.equal(vol.sliderVal, 1.0, 'Volume slider value must default to 1.0');
     console.log('✓ [PASS] Volume defaults to 100%');
 
-    // 2. Verify window.showPromptDialog and Playlist/Album creation without throwing
+    // 2. Verify window.showPromptDialog without throwing
     console.log('\n[Test 2] Testing showPromptDialog modal...');
     const promptResult = await win.evaluate(async () => {
         // Trigger showPromptDialog asynchronously

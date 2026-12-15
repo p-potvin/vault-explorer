@@ -21,17 +21,19 @@ dead code: that also includes the old music tab and what is now vault-streaming,
 
 ## Next actions
 1. After the Photos tab removal merges: pull `main` on Clopeux-Desktop (owed; the cloud session can't reach it).
-2. Make `settings_and_error_handling_test.js` and `refactor_smoke_test.js` launch from the repo folder instead of a
+2. Images' "Add to folder" (card.js, card-events.js, keybindings.js) still lists photo albums, which have no view now:
+   hide it for images or point it at vault-photos.
+3. Make `settings_and_error_handling_test.js` and `refactor_smoke_test.js` launch from the repo folder instead of a
    hardcoded `C:\Users\Administrator\...` path.
-3. `js/navigation/card.js` still calls `window.showMediaDetails` for `isStreaming` items; nothing defines it since the
+4. `js/navigation/card.js` still calls `window.showMediaDetails` for `isStreaming` items; nothing defines it since the
    Streaming tab left. Debrids items set `isStreaming`, so check what a Debrids click should do before removing it.
-4. Issue #37: the tooltip hides on mouse-out and never takes focus; check and close or finish.
-5. Favorites shows only the favorited videos, and locks them (moving becomes copying) (ROADMAP 2).
-6. Keyboard shortcut mapper (TASKS 2.8).
-7. Manual GUI check of the subtitles/AI cleanup (`.codex/subtitles-ai-cleanup/plan.md` phase 5).
-8. Semantic features (Ask bar over transcripts, identity search) per PLAN-20261122-SEMANTIC §5; large, needs
+5. Issue #37: the tooltip hides on mouse-out and never takes focus; check and close or finish.
+6. Favorites shows only the favorited videos, and locks them (moving becomes copying) (ROADMAP 2).
+7. Keyboard shortcut mapper (TASKS 2.8).
+8. Manual GUI check of the subtitles/AI cleanup (`.codex/subtitles-ai-cleanup/plan.md` phase 5).
+9. Semantic features (Ask bar over transcripts, identity search) per PLAN-20261122-SEMANTIC §5; large, needs
    vault-raggae.
-9. ML-KEM file encryption (ROADMAP, low priority) if michael still wants encryption here.
+10. ML-KEM file encryption (ROADMAP, low priority) if michael still wants encryption here.
 
 ## Operator asks
 - Debrids tab: an M3U browser for the debrid pipeline's playlists. vault-streaming has no M3U browser, so it stayed.
@@ -40,8 +42,9 @@ dead code: that also includes the old music tab and what is now vault-streaming,
 ## Decisions on record
 - Tue 15 Dec 2026, michael: "you can get rid of the tab in vault-explorer". Done in v4.3.0 after a feature comparison
   with vault-photos 0.5.0: Photos tab, photos-library.js, albums.js, photos IPC, Photos settings and tests removed.
-  Kept the image viewer, photo editor and the Files tab's photo albums (virtual folders). Settings untouched (stored
-  albums, covers and `defaultFolderAlbums` stay). The removed tab could not reach vault-raggae: preload.js never
+  Kept the image viewer and photo editor. Photo albums (vf type `album`) had no view outside the Photos tab, so they
+  are no longer shown and the new-folder dialog offers collections only; settings untouched (stored albums, covers and
+  `defaultFolderAlbums` stay, ready for an import into vault-photos if michael wants one). The removed tab could not reach vault-raggae: preload.js never
   exposed its photos IPC, so it always ran on the folder scan (file dates, no People).
 - Sat 12 Dec 2026, michael: remove vault-explorer's dead code, including the old Music tab and what is now
   vault-streaming. Done in v4.2.0: Music tab, audio bar, playlist view and music IPC removed; Streaming tab CSS

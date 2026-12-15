@@ -7,7 +7,7 @@ Music, streaming and the photo library have their own VaultWares apps now: **vau
 ## Features
 
 - **File manager**: cut, copy, paste, zip, rename, delete and a properties panel, with Windows Explorer integration.
-- **Virtual folders**: collections for videos and albums for photos, kept apart; favorites.
+- **Virtual folders**: collections for videos; favorites. Photo albums made before Tue 15 Dec 2026 stay in the settings file but are no longer shown here (vault-photos keeps its own albums).
 - **Video player**: hover previews (WebM), seek-bar frame preview, picture-in-picture, persistent volume.
 - **Subtitles**: local subtitle detection, OpenSubtitles search, and Generate Subtitles through the local transcription pipeline.
 - **Local AI tools**: video and audio enhancement, Real-ESRGAN image upscaling, live upscaling in the player.
