@@ -299,7 +299,8 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
                         { label: 'Generate Preview', click: () => once('generate-webm') },
                         { type: 'separator' },
                         { label: 'Show in Windows Explorer', click: () => { shell.showItemInFolder(item.path); once('show'); } },
-                        { label: 'Copy Path', click: () => { clipboard.writeText(item.path); once('copied'); } }
+                        { label: 'Copy Path', click: () => { clipboard.writeText(item.path); once('copied'); } },
+                        { label: 'Rename…', click: () => once('rename') }
                     );
                 } else {
                     templ.push(

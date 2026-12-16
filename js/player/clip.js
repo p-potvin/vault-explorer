@@ -759,7 +759,7 @@ function showClipEditingDialog(clipData) {
     
     const dialogContent = document.createElement('div');
     dialogContent.style.cssText = `
-        background: var(--vault-warm-bg, #1a1a24);
+        background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
         color: #161320;
         border: 1px solid var(--vault-border);
         border-radius: 8px;
@@ -1208,7 +1208,7 @@ function showClipExportDialog(clipData) {
     
     const dialogContent = document.createElement('div');
     dialogContent.style.cssText = `
-        background: var(--vault-warm-bg, #1a1a24);
+        background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
         color: #161320;
         border: 1px solid var(--vault-border);
         border-radius: 8px;
@@ -1300,10 +1300,13 @@ function showClipExportDialog(clipData) {
         outline: none;
     `;
     formatSelect.innerHTML = `
-        <option value="webm">WebM (VP9) - Smallest, Good Quality</option>
         <option value="mp4">MP4 (H.264) - Universal Compatibility</option>
+        <option value="webm">WebM (VP9) - Smallest, Good Quality</option>
         <option value="gif">GIF - Animated Image (No Audio)</option>
     `;
+    const lastChoice = getLastClipExportChoice();
+    formatSelect.value = lastChoice.format;
+    formatSelect.addEventListener('change', () => rememberClipExportChoice({ format: formatSelect.value }));
     
     formatSection.appendChild(formatLabel);
     formatSection.appendChild(formatSelect);
@@ -1335,6 +1338,8 @@ function showClipExportDialog(clipData) {
         <option value="720p">720p</option>
         <option value="480p">480p</option>
     `;
+    qualitySelect.value = lastChoice.quality;
+    qualitySelect.addEventListener('change', () => rememberClipExportChoice({ quality: qualitySelect.value }));
     
     qualitySection.appendChild(qualityLabel);
     qualitySection.appendChild(qualitySelect);
@@ -1350,7 +1355,8 @@ function showClipExportDialog(clipData) {
     
     const exportBtn = document.createElement('button');
     exportBtn.id = 'clip-export-btn';
-    exportBtn.textContent = 'Save to Desktop';
+    exportBtn.textContent = 'Save Clip';
+    exportBtn.title = `Saves to ${getClipsFolder()} (Settings › Default Folders)`;
     exportBtn.style.cssText = `
         flex: 1;
         background: var(--vault-accent);
@@ -1431,6 +1437,40 @@ function showClipExportDialog(clipData) {
 }
 
 // ============================================================================
+// EXPORT CHOICES (format / quality remembered, save folder from Settings)
+// ============================================================================
+
+window.DEFAULT_CLIPS_FOLDER = window.DEFAULT_CLIPS_FOLDER || 'D:\\VaultExplorer-Clips';
+const CLIP_FORMATS = ['mp4', 'webm', 'gif'];
+const CLIP_QUALITIES = ['original', '1080p', '720p', '480p'];
+const CLIP_CHOICE_KEY = 'vault-explorer.clipExport';
+
+/** The format and quality used last; MP4 at source quality the first time. */
+function getLastClipExportChoice() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(CLIP_CHOICE_KEY) || '{}') || {}; } catch (_) { saved = {}; }
+    return {
+        format: CLIP_FORMATS.includes(saved.format) ? saved.format : 'mp4',
+        quality: CLIP_QUALITIES.includes(saved.quality) ? saved.quality : 'original',
+    };
+}
+
+function rememberClipExportChoice(change) {
+    const next = { ...getLastClipExportChoice(), ...change };
+    try { localStorage.setItem(CLIP_CHOICE_KEY, JSON.stringify(next)); } catch (_) { /* storage full or off: not worth an error */ }
+}
+
+/** Where clips are saved: Settings › Default Folders › Exported Clips. */
+function getClipsFolder() {
+    const s = window.appSettings || {};
+    return (s.clipsFolder && String(s.clipsFolder).trim()) || window.DEFAULT_CLIPS_FOLDER;
+}
+
+window.getLastClipExportChoice = getLastClipExportChoice;
+window.rememberClipExportChoice = rememberClipExportChoice;
+window.getClipsFolder = getClipsFolder;
+
+// ============================================================================
 // SAVE TO DESKTOP
 // ============================================================================
 
@@ -1452,6 +1492,7 @@ function exportClipToDesktop(clipData, format, quality) {
     const startTime = clipData.startTime;
     const duration = clipData.duration;
     
+    rememberClipExportChoice({ format: outputFormat, quality });
     console.log('[Clip] Exporting clip:', { videoPath, outputFormat, startTime, duration, quality });
 
     // Visible export progress indicator (VP9/webm can take a while — without
@@ -1486,6 +1527,7 @@ function exportClipToDesktop(clipData, format, quality) {
             startTime: startTime,
             duration: duration,
             quality: quality,
+            outputDir: getClipsFolder(),
             edits: clipData.edits || (window.clipState.edits || {})
         }).then(result => {
             // Cleanup progress listener + overlay
@@ -1557,7 +1599,7 @@ function showShareDialogUI(clipData, format, quality) {
     
     const dialogContent = document.createElement('div');
     dialogContent.style.cssText = `
-        background: var(--vault-warm-bg, #1a1a24);
+        background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
         color: #161320;
         border: 1px solid var(--vault-border);
         border-radius: 8px;
@@ -1791,7 +1833,7 @@ function showPublishDialogUI(clipData, format, quality) {
     
     const dialogContent = document.createElement('div');
     dialogContent.style.cssText = `
-        background: var(--vault-warm-bg, #1a1a24);
+        background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
         color: #161320;
         border: 1px solid var(--vault-border);
         border-radius: 8px;

@@ -2,6 +2,16 @@
 
 window._vfItemCache = window._vfItemCache || new Map();
 
+/** Items just added to a virtual folder are already known: cache them so opening the folder does not re-scan
+ *  them one by one (scanSpecificFiles). Every "add to folder" path calls this (+ button, menu, keyboard). */
+window.cacheVirtualFolderItems = function cacheVirtualFolderItems(items) {
+    for (const it of (Array.isArray(items) ? items : [items])) {
+        if (it && typeof it === 'object' && it.path) {
+            window._vfItemCache.set(it.path.replace(/\\/g, '/').toLowerCase(), it);
+        }
+    }
+};
+
 window.hydrateVirtualFolderItems = async function(folderIdOrPaths) {
     if (!folderIdOrPaths) return [];
     let paths = [];

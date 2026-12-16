@@ -100,6 +100,7 @@ window.initSettingsListeners = function initSettingsListeners() {
                 if (el('settings-default-folder-debrids')) {
                     el('settings-default-folder-debrids').value = window.appSettings.defaultFolderDebrids || '';
                 }
+                if (el('settings-clips-folder')) el('settings-clips-folder').value = window.appSettings.clipsFolder || window.DEFAULT_CLIPS_FOLDER;
                 if (el('settings-vsr-algo')) el('settings-vsr-algo').value = window.appSettings.vsrAlgo || 'ngx-vsr';
                 if (el('settings-vsr-quality')) el('settings-vsr-quality').value = window.appSettings.vsrQuality || '3';
                 if (el('settings-vsr-scale')) el('settings-vsr-scale').value = window.appSettings.vsrScale || '2';
@@ -204,6 +205,9 @@ window.initSettingsListeners = function initSettingsListeners() {
             }
             if (el('settings-default-folder-debrids')) {
                 draft.defaultFolderDebrids = el('settings-default-folder-debrids').value.trim() || undefined;
+            }
+            if (el('settings-clips-folder')) {
+                draft.clipsFolder = el('settings-clips-folder').value.trim() || window.DEFAULT_CLIPS_FOLDER;
             }
             if (el('settings-vsr-algo')) draft.vsrAlgo = el('settings-vsr-algo').value;
             if (el('settings-vsr-quality')) draft.vsrQuality = el('settings-vsr-quality').value;

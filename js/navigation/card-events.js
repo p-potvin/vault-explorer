@@ -94,9 +94,9 @@ async function runEnhancementBatch(targetItems, { prefix, initialLabel, invoke, 
         window.electronAPI.offNormalizeProgress();
     }
 
-    // The sidecar changed, so the menu's applied-enhancement checkboxes need
-    // the refreshed scan to stay truthful.
-    refreshDirectoryWithScrollPreservation();
+    // The sidecars changed, so the menu's applied-enhancement checkboxes need
+    // a fresh scan of these files (not of the whole folder) to stay truthful.
+    await refreshItems(targetItems.map(t => t.path));
     return succeeded;
 }
 
@@ -145,6 +145,50 @@ async function updateSingleVideoCard(videoPath) {
         // Card not found, fallback to full refresh
         refreshDirectoryWithScrollPreservation();
     }
+}
+
+/**
+ * Re-read only the given files and redraw their cards, instead of reloading the whole folder.
+ * For actions that change files in place (enhancements, subtitles, translations, reverts):
+ * one scanSpecificFiles call for all of them; a file no longer shown only re-runs the filters;
+ * the full folder reload is kept for when the scan itself fails.
+ */
+async function refreshItems(paths) {
+    const list = (Array.isArray(paths) ? paths : [paths]).filter(p => typeof p === 'string' && p);
+    if (!list.length) return;
+    const norm = (p) => (p || '').replace(/\\/g, '/').toLowerCase();
+    let scanned;
+    try {
+        scanned = await window.electronAPI.scanSpecificFiles(list);
+    } catch (e) {
+        console.error('[refreshItems] scan failed, reloading the folder:', e);
+        refreshDirectoryWithScrollPreservation();
+        return;
+    }
+    if (!Array.isArray(scanned)) { refreshDirectoryWithScrollPreservation(); return; }
+    let needFilters = false;
+    for (const newItem of scanned) {
+        if (!newItem || !newItem.path) continue;
+        const n = norm(newItem.path);
+        const ai = (window.allItems || []).findIndex(i => norm(i.path) === n);
+        if (ai !== -1) window.allItems[ai] = newItem;
+        if (window._vfItemCache && window._vfItemCache.has(n)) window._vfItemCache.set(n, newItem);
+        const di = (window.displayedItems || []).findIndex(i => norm(i.path) === n);
+        const card = di !== -1 ? document.querySelector(`.file-card[data-index="${di}"]`) : null;
+        if (di !== -1 && card) {
+            window.displayedItems[di] = newItem;
+            const fresh = window.createCardElement(newItem, di);
+            if (card.classList.contains('selected')) {
+                fresh.classList.add('selected');
+                const cb = fresh.querySelector('.file-checkbox');
+                if (cb) cb.checked = true;
+            }
+            card.replaceWith(fresh);
+        } else {
+            needFilters = true;
+        }
+    }
+    if (needFilters) window.applyFilters();
 }
 
 // Helper to save and restore scroll position during directory refresh
@@ -207,6 +251,7 @@ async function handleCardContextMenu(card, item, index) {
         if (!folder) { window.showToast('Folder not found', 'error'); return; }
         const res = window.vf.addItems(folderId, selectedItems);
         if (res.added > 0) {
+            if (typeof window.cacheVirtualFolderItems === 'function') window.cacheVirtualFolderItems(selectedItems);
             window.showToast(`Added ${res.added} item(s) to "${folder.name}"`, 'success');
             const viewing = typeof window.getTargetFolder === 'function' ? window.getTargetFolder() : null;
             if (viewing && viewing.id === folderId) {
@@ -369,7 +414,7 @@ async function handleCardContextMenu(card, item, index) {
                 if (res && res.success) count++;
             }
             window.showToast(`Reverted ${subject} for ${count}/${targetItems.length} video(s)`, 'success');
-            refreshDirectoryWithScrollPreservation();
+            await refreshItems(targetItems.map(t => t.path));
         }
     } else if (action === 'generate-subtitles-prompt') {
         const targetItems = isMulti ? selectedItems.filter(s => s.type === 'video') : [item];
@@ -485,7 +530,7 @@ async function handleCardContextMenu(card, item, index) {
         }
         if (count > 0) {
             window.showToast(`Enhanced ${count}/${targetItems.length} image(s)`, 'success');
-            refreshDirectoryWithScrollPreservation();
+            await refreshItems(targetItems.map(t => t.path));
         } else {
             window.showToast('Image enhancement failed', 'error');
         }
@@ -694,4 +739,5 @@ async function triggerCryptoPrompt(action) {
 
 // Bind to globals
 window.handleCardContextMenu = handleCardContextMenu;
+window.refreshItems = refreshItems;
 window.triggerCryptoPrompt = triggerCryptoPrompt;
