@@ -173,8 +173,8 @@ async function handlePlayerContextMenu(action, menuItem) {
         window.electronAPI.enhanceAudio(itemPath, itemFolder, { volumeBoost: audioBoost }).then(res => {
             if (res.success || res.status === 'SUCCESS' || res.status === 'EXISTS') {
                 window.showToast(`${menuItem.name || 'Video'}: Audio enhanced`, 'success');
-                if (typeof refreshDirectoryWithScrollPreservation === 'function') {
-                    refreshDirectoryWithScrollPreservation();
+                if (typeof window.refreshItems === 'function') {
+                    window.refreshItems([itemPath]);
                 }
             } else {
                 window.showToast(`${menuItem.name || 'Video'}: Audio enhancement failed: ` + (res.error || 'Unknown'), 'error');
@@ -204,8 +204,8 @@ async function handlePlayerContextMenu(action, menuItem) {
             }).then(res => {
                 if (res.success || res.status === 'SUCCESS' || res.status === 'EXISTS') {
                     window.showToast(`${menuItem.name || 'Video'}: Subtitles generated`, 'success');
-                    if (typeof refreshDirectoryWithScrollPreservation === 'function') {
-                        refreshDirectoryWithScrollPreservation();
+                    if (typeof window.refreshItems === 'function') {
+                        window.refreshItems([itemPath]);
                     }
                     if (typeof window.loadActiveSubtitles === 'function') {
                         window.loadActiveSubtitles(itemPath);
@@ -228,8 +228,8 @@ async function handlePlayerContextMenu(action, menuItem) {
             window.electronAPI.translateVideo(itemPath, itemFolder, lang[0], { sourceLanguage }).then(res => {
                 if (res.success || res.status === 'SUCCESS' || res.status === 'EXISTS') {
                     window.showToast(`${menuItem.name || 'Video'}: Translation complete`, 'success');
-                    if (typeof refreshDirectoryWithScrollPreservation === 'function') {
-                        refreshDirectoryWithScrollPreservation();
+                    if (typeof window.refreshItems === 'function') {
+                        window.refreshItems([itemPath]);
                     }
                     if (typeof window.loadActiveSubtitles === 'function') {
                         window.loadActiveSubtitles(itemPath);
@@ -258,8 +258,8 @@ async function handlePlayerContextMenu(action, menuItem) {
             });
             if (res && res.success) {
                 window.showToast(`${menuItem.name || 'Video'}: enhancement complete`, 'success');
-                if (typeof window.refreshDirectoryWithScrollPreservation === 'function') {
-                    window.refreshDirectoryWithScrollPreservation();
+                if (typeof window.refreshItems === 'function') {
+                    window.refreshItems([itemPath]);
                 }
             } else {
                 window.showToast(`${menuItem.name || 'Video'}: enhancement failed: ` + ((res && res.error) || 'Unknown'), 'error');
@@ -287,8 +287,8 @@ async function handlePlayerContextMenu(action, menuItem) {
             const res = await window.electronAPI.revertEnhancements(itemPath, which);
             if (res && res.success) {
                 window.showToast(`Reverted ${subject}`, 'success');
-                if (typeof window.refreshDirectoryWithScrollPreservation === 'function') {
-                    window.refreshDirectoryWithScrollPreservation();
+                if (typeof window.refreshItems === 'function') {
+                    window.refreshItems([itemPath]);
                 }
                 if (typeof window.loadActiveSubtitles === 'function') {
                     window.loadActiveSubtitles(itemPath);
@@ -297,6 +297,10 @@ async function handlePlayerContextMenu(action, menuItem) {
                 window.showToast(`Revert failed: ${(res && res.error) || 'Unknown error'}`, 'error');
             }
         }
+    } else if (action === 'rename') {
+        // Same inline rename as double-clicking the player title.
+        const titleEl = document.getElementById('player-title');
+        if (titleEl) titleEl.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
     } else if (action === 'properties') {
         if (!itemPath) { window.showToast('No video path available', 'error'); return; }
         window.showPropertiesDialog({ path: itemPath, name: menuItem.name, type: 'video' });

@@ -566,7 +566,7 @@ process.on('exit', () => { if (!exitingSecondaryInstance) performFullAppCleanup(
 
 // Clip Handler for video clipping
 function registerClipHandler(ipcMain) {
-    ipcMain.handle('clipVideo', async (event, { inputPath, outputFormat, startTime, duration, quality, edits = {} }) => {
+    ipcMain.handle('clipVideo', async (event, { inputPath, outputFormat, startTime, duration, quality, outputDir: wantedDir, edits = {} }) => {
         try {
             console.log('[main:clip] Clipping video:', { inputPath, outputFormat, startTime, duration, quality });
 
@@ -618,11 +618,13 @@ function registerClipHandler(ipcMain) {
                 }
                 return null;
             };
+            // The clips folder from Settings (default D:\VaultExplorer-Clips, created on first use) comes first.
             const outputDir = pickWritableDir([
+                (typeof wantedDir === 'string' && wantedDir.trim()) ? path.normalize(wantedDir.trim()) : null,
                 safeGetPath('desktop'), safeGetPath('videos'), safeGetPath('downloads'), app.getPath('temp'),
             ]);
             if (!outputDir) {
-                return { success: false, error: 'No writable output folder found (Desktop/Videos/Downloads/Temp all failed).' };
+                return { success: false, error: 'No writable output folder found (clips folder/Desktop/Videos/Downloads/Temp all failed).' };
             }
             const outputPath = path.join(outputDir, outputName);
 

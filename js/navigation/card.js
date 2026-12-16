@@ -447,9 +447,7 @@ function showAddToFolderMenu(item, anchorEl) {
                 const res = window.vf.addItems(folder.id, [item]);
                 menu.remove();
                 if (res.added > 0) {
-                    if (window._vfItemCache && item && item.path) {
-                        window._vfItemCache.set((item.path || '').replace(/\\/g, '/').toLowerCase(), item);
-                    }
+                    if (typeof window.cacheVirtualFolderItems === 'function') window.cacheVirtualFolderItems(item);
                     window.showToast(`${t.addedToFolder || 'Added to'} "${folder.name}"`, 'success');
                     window.applyFilters();
                 } else if (res.rejected > 0) {

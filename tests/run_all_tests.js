@@ -7,6 +7,7 @@ const rootDir = path.resolve(__dirname, '..');
 const testSuites = [
     { name: 'Renderer Script Syntax', script: 'tests/renderer_scripts_syntax_test.js' },
     { name: 'Taste History (template v1)', script: 'tests/taste_history_test.js' },
+    { name: 'Clip Export Choices & Virtual Folder Cache', script: 'tests/clip_export_choices_and_vf_cache_test.js' },
     { name: 'Catalog Title In Properties', script: 'tests/title_info_test.js' },
     { name: 'Favorites & Virtual Folders Persistence', script: 'tests/favorites_and_virtual_folders_persistence_test.js' },
     { name: 'Legacy .enc Decrypt', script: 'tests/legacy_decrypt_test.js' },
