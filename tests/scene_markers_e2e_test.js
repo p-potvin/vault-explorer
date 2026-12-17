@@ -11,12 +11,10 @@ async function run() {
     const dir = fs.mkdtempSync(path.join(__dirname, '_markers_e2e_'));
     const clip = path.join(dir, 'marker_clip.mp4');
     fs.copyFileSync(path.resolve(__dirname, 'test_clip.mp4'), clip);
-    // labels: a copy of the real vocabulary when there is one, so a created label never lands in G:\TubeLab\vocab
+    // labels: a small neutral vocabulary of its own, so a created label never lands in G:\TubeLab\vocab
     const labelsDir = path.join(dir, 'vocab');
     fs.mkdirSync(labelsDir);
-    const realVocab = require('../src/labels').vocabFile();
-    if (realVocab) fs.copyFileSync(realVocab, path.join(labelsDir, path.basename(realVocab)));
-    else fs.writeFileSync(path.join(labelsDir, 'vocab-2.json'), JSON.stringify({ labels: [{ name: 'doggy style', count: 9 }, { name: 'blowjob', count: 8 }] }));
+    fs.writeFileSync(path.join(labelsDir, 'vocab-2.json'), JSON.stringify({ labels: [{ name: 'pose alpha', count: 9 }, { name: 'pose beta', count: 8 }] }));
     const app = await electron.launch({ cwd: path.resolve(__dirname, '..'), args: ['.'], env: { ...process.env, VAULT_EXPLORER_E2E: '1', VW_LABELS_DIR: labelsDir, VAULT_EXPLORER_E2E_USER_DATA: path.join(dir, 'userdata') } });
     try {
         await app.context().waitForEvent('page');
@@ -48,9 +46,9 @@ async function run() {
         // bulk entry: M opens the bar, type part of a label, Enter takes the suggestion and adds the marker
         await win.keyboard.press('m');
         await win.waitForSelector('#marker-bar #mb-label', { timeout: 5000 });
-        await win.type('#mb-label', 'dog');
+        await win.type('#mb-label', 'alp');
         await win.waitForSelector('#mb-suggest .mb-sug.hi', { timeout: 3000 });
-        assert.match(await win.textContent('#mb-suggest .mb-sug.hi'), /doggy style/);
+        assert.match(await win.textContent('#mb-suggest .mb-sug.hi'), /pose alpha/);
         await win.press('#mb-label', 'Enter');
         await win.waitForFunction(() => window.sceneMarkers._state.markers.length === 1, null, { timeout: 5000 });
 
@@ -76,7 +74,7 @@ async function run() {
         await win.fill('#mb-time', 'f10');
         await win.press('#mb-time', 'Enter');
         await new Promise(r => setTimeout(r, 400));
-        await win.type('#mb-label', 'blowjob');
+        await win.type('#mb-label', 'pose beta');
         await win.press('#mb-label', 'Enter');
         await win.waitForFunction(() => window.sceneMarkers._state.markers.length === 3, null, { timeout: 5000 });
 
@@ -90,7 +88,7 @@ async function run() {
         const fps = ms[0].fps;
         assert.ok(fps > 0, 'fps recorded');
         const byFrame = [...ms].sort((a, b) => a.frame - b.frame);
-        assert.deepEqual(byFrame.map(m => m.label), ['blowjob', 'doggy style', 'doggy style']);
+        assert.deepEqual(byFrame.map(m => m.label), ['pose beta', 'pose alpha', 'pose alpha']);
         assert.equal(byFrame[0].frame, 10, 'typed f10 → frame 10');
         assert.equal(byFrame[2].frame - byFrame[1].frame, 2, 'two frames apart');
         assert.equal(Math.floor(byFrame[1].seconds * fps + 1e-6), byFrame[1].frame, 'seconds is the frame start');

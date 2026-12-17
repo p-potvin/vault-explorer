@@ -30,9 +30,11 @@
     const video = () => el('video-player');
 
     function fmtPrecise(sec) {
-        if (!isFinite(sec)) return '0:00.000';
-        const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-        const ss = s.toFixed(3).padStart(6, '0');
+        if (!isFinite(sec) || sec < 0) return '0:00.000';
+        // Whole milliseconds first, so 59.9999 reads 1:00.000 and never 0:60.000.
+        const ms = Math.round(sec * 1000);
+        const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+        const ss = `${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}.${String(ms % 1000).padStart(3, '0')}`;
         return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
     }
     const fmt = (s) => (typeof window.formatDuration === 'function' ? window.formatDuration(s) : fmtPrecise(s));

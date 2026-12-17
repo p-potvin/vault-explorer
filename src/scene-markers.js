@@ -38,8 +38,15 @@ function newId() {
     return `mk_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 }
 
+// Only real numbers or numeric strings: Number(null), Number(''), Number(true) would pass as 0 or 1.
+function numeric(v) {
+    if (typeof v === 'number') return v;
+    if (typeof v === 'string' && v.trim() !== '') return Number(v);
+    return NaN;
+}
+
 function cleanSeconds(v) {
-    const n = Number(v);
+    const n = numeric(v);
     return Number.isFinite(n) && n >= 0 ? Math.round(n * 1000) / 1000 : null;
 }
 
@@ -48,7 +55,7 @@ function cleanTitle(v) {
 }
 
 function cleanFps(v) {
-    const n = Number(v);
+    const n = numeric(v);
     return Number.isFinite(n) && n > 0 && n < 1000 ? Math.round(n * 1000) / 1000 : null;
 }
 
@@ -127,10 +134,13 @@ function edit(mediaPath, id, fields = {}) {
         if (!m) return;
         if ('title' in fields) m.title = cleanTitle(fields.title);
         if ('label' in fields) m.label = cleanLabel(fields.label);
-        if ('fps' in fields && cleanFps(fields.fps)) m.fps = cleanFps(fields.fps);
+        const fps = 'fps' in fields ? cleanFps(fields.fps) : null;
+        const fpsChanged = fps !== null && fps !== m.fps;
+        if (fpsChanged) m.fps = fps;
         if ('tags' in fields) m.tags = cleanTags(fields.tags);
-        if ('seconds' in fields && cleanSeconds(fields.seconds) !== null) {
-            m.seconds = cleanSeconds(fields.seconds);
+        const seconds = 'seconds' in fields ? cleanSeconds(fields.seconds) : null;
+        if (seconds !== null) m.seconds = seconds;
+        if (seconds !== null || fpsChanged) {      // a new fps moves the frame index too
             m.frame = Number.isInteger(fields.frame) && fields.frame >= 0 ? fields.frame : frameOf(m.seconds, m.fps);
         }
         if ('end' in fields) {

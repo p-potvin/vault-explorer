@@ -27,13 +27,15 @@ async function loadClipItems() {
         try { fromFolder = await window.electronAPI.scanDirectory(folder) || []; } catch (_) { fromFolder = []; }
     }
     let saved = Array.isArray(settings.savedClips) ? settings.savedClips.filter(p => typeof p === 'string' && p.trim()) : [];
-    if (saved.length) {
-        const present = new Set(await window.electronAPI.filterExistingPaths(saved));
-        if (present.size !== saved.length) {
-            saved = saved.filter(p => present.has(p));
-            settings.savedClips = saved;
-            window.electronAPI.saveSettings(settings);
-        }
+    if (saved.length && window.electronAPI && typeof window.electronAPI.filterExistingPaths === 'function') {
+        try {
+            const present = new Set(await window.electronAPI.filterExistingPaths(saved));
+            if (present.size !== saved.length) {
+                saved = saved.filter(p => present.has(p));
+                settings.savedClips = saved;
+                if (typeof window.electronAPI.saveSettings === 'function') window.electronAPI.saveSettings(settings);
+            }
+        } catch (_) { /* keep the list as it is; scanSpecificFiles skips missing files */ }
     }
     const seen = new Set(fromFolder.map(i => _normFavPath(i.path)));
     const extra = saved.filter(p => !seen.has(_normFavPath(p)));

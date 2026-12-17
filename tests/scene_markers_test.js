@@ -39,6 +39,16 @@ try {
     assert.deepStrictEqual(e.markers.map(m => m.id), [a.marker.id, 'mk_other', 'mk_catalog'], 'concurrent marker kept');
 
     assert.ok(!markers.add(video, { seconds: -1 }).success, 'negative time refused');
+    for (const bad of [null, '', ' ', true, false, []]) {
+        assert.ok(!markers.add(video, { seconds: bad }).success, `seconds ${JSON.stringify(bad)} refused`);
+    }
+    const f = markers.add(video, { seconds: 2, fps: 25, title: 'fps' }).marker;
+    assert.strictEqual(f.frame, 50);
+    assert.strictEqual(markers.add(video, { seconds: 3, fps: true }).marker.fps, null, 'fps true is not 1');
+    const f2 = markers.edit(video, f.id, { fps: 50 }).marker;
+    assert.strictEqual(f2.frame, 100, 'a new fps moves the frame index');
+    assert.strictEqual(f2.seconds, 2);
+    for (const m of markers.list(video).markers.filter(m => m.seconds === 2 || m.seconds === 3)) markers.remove(video, m.id);
     assert.ok(!markers.edit(video, 'mk_nope', { title: 'x' }).success, 'unknown id refused');
 
     const r = markers.remove(video, a.marker.id);
