@@ -334,7 +334,7 @@ window.initKeybindingsAndFolderListeners = function() {
                 const itemsToDelete = Array.from(window.selectedIndices).map(idx => window.displayedItems[idx]).filter(Boolean);
                 if (itemsToDelete.length > 0) {
                     const names = itemsToDelete.map(i => i.name).join(', ');
-                    const isVirtual = window.currentNavPath !== 'root';
+                    const isVirtual = !!window.currentFolderId; // a real folder loads as 'root/<Name>': only a virtual folder id means "remove from folder"
                     const confirmTitle = isVirtual 
                         ? (window.currentLang === 'fr' ? 'Confirmer le retrait' : 'Confirm Bulk Removal')
                         : (window.currentLang === 'fr' ? 'Confirmer la suppression' : 'Confirm Bulk Deletion');
@@ -366,6 +366,7 @@ window.initKeybindingsAndFolderListeners = function() {
                             }
 
                             if (successCount > 0) {
+                                window.clipLocalItems = null; window.favoriteLocalItems = null; // list tabs re-scan
                                 window.showToast(isVirtual ? `Removed ${successCount} item(s)` : `Deleted ${successCount} item(s)`, 'success');
                                 if (!isVirtual && typeof window.invalidateRootCache === 'function') window.invalidateRootCache();
                                 window.applyFilters();

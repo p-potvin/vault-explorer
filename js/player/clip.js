@@ -11,7 +11,7 @@ window.clipState = {
     previewTime: 0,
     isDraggingStart: false,
     isDraggingEnd: false,
-    markerWidth: 12,
+    markerWidth: 6,
     markerHeight: 20,
     videoDuration: 0,
     videoElement: null
@@ -111,7 +111,7 @@ function createClipUIElements() {
     startMarkerEl.id = 'clip-marker-start';
     startMarkerEl.style.cssText = `
         position: absolute;
-        width: 12px;
+        width: 6px;
         height: 20px;
         background: var(--vault-accent);
         border-radius: 2px;
@@ -119,7 +119,7 @@ function createClipUIElements() {
         left: 0;
         cursor: ew-resize;
         pointer-events: auto;
-        border: 2px solid white;
+        border: 1px solid white;
         box-shadow: 0 0 5px rgba(0,0,0,0.5);
         transition: transform 0.1s;
     `;
@@ -131,7 +131,7 @@ function createClipUIElements() {
     endMarkerEl.id = 'clip-marker-end';
     endMarkerEl.style.cssText = `
         position: absolute;
-        width: 12px;
+        width: 6px;
         height: 20px;
         background: var(--vault-accent);
         border-radius: 2px;
@@ -139,7 +139,7 @@ function createClipUIElements() {
         left: 0;
         cursor: ew-resize;
         pointer-events: auto;
-        border: 2px solid white;
+        border: 1px solid white;
         box-shadow: 0 0 5px rgba(0,0,0,0.5);
         transition: transform 0.1s;
     `;
@@ -188,7 +188,7 @@ function createClipUIElements() {
     clipDurationDisplay.style.cssText = `
         position: absolute;
         bottom: 28px;
-        left: 50%;
+        left: calc(50% + 15px);
         transform: translateX(-50%);
         background: var(--vault-accent);
         color: #0b0813;
@@ -279,7 +279,7 @@ function setupMarkerDragEvents() {
             }
             
             const dx = moveE.clientX - dragStartX;
-            const newLeft = Math.max(0, Math.min(rect.width - 12, initialLeft + dx));
+            const newLeft = Math.max(0, Math.min(rect.width - 6, initialLeft + dx));
             const pct = newLeft / rect.width;
             const time = pct * window.clipState.videoDuration;
             
@@ -758,9 +758,10 @@ function showClipEditingDialog(clipData) {
     `;
     
     const dialogContent = document.createElement('div');
+    dialogContent.className = 'vw-console-shell'; // the player's palette: light-theme text on its dark card was unreadable
     dialogContent.style.cssText = `
         background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
-        color: #161320;
+        color: var(--vault-text);
         border: 1px solid var(--vault-border);
         border-radius: 8px;
         padding: 24px;
@@ -918,8 +919,8 @@ function showClipEditingDialog(clipData) {
     `;
     
     infoSection.innerHTML = `
-        <div><strong>Start:</strong> ${formatClipDuration(clipData.startTime)}</div>
-        <div><strong>End:</strong> ${formatClipDuration(clipData.endTime)}</div>
+        <div><strong>Start:</strong> ${formatClipDuration(clipData.startTime)}</div> ·
+        <div><strong>End:</strong> ${formatClipDuration(clipData.endTime)}</div> ·
         <div><strong>Duration:</strong> ${formatClipDuration(clipData.duration)}</div>
     `;
     
@@ -961,11 +962,11 @@ function showClipEditingDialog(clipData) {
             align-items: center;
             gap: 4px;
             padding: 10px 12px;
-            background: rgba(22, 19, 32, 0.06);
-            border: 1px solid var(--vault-border);
+            background: color-mix(in srgb, var(--vault-text) 6%, transparent);
+            border: 2px solid var(--vault-border);
             border-radius: 6px;
             cursor: pointer;
-            color: #161320;
+            color: var(--vault-text);
             transition: all 0.2s;
             font-family: var(--font-body);
             font-size: 11px;
@@ -973,11 +974,14 @@ function showClipEditingDialog(clipData) {
         `;
         button.innerHTML = `<span style="font-size: 18px;">${btn.icon}</span><span>${btn.name}</span>`;
         button.onclick = () => btn.action(clipData, button);
+        // theme variables only: fixed colours were dark text on the dark theme (or the reverse)
         button.onmouseenter = () => {
-            button.style.background = 'rgba(22, 19, 32, 0.12)';
+            button.style.background = 'color-mix(in srgb, var(--vault-text) 14%, transparent)';
+            button.style.borderColor = 'var(--vault-accent)';
         };
         button.onmouseleave = () => {
-            button.style.background = 'rgba(22, 19, 32, 0.06)';
+            button.style.background = 'color-mix(in srgb, var(--vault-text) 6%, transparent)';
+            button.style.borderColor = 'var(--vault-border)';
         };
         optionsGrid.appendChild(button);
     });
@@ -1023,7 +1027,7 @@ function showClipEditingDialog(clipData) {
             border: 1px solid #F5B92B;
             border-radius: 6px;
             cursor: pointer;
-            color: #161320;
+            color: var(--vault-text);
             transition: all 0.2s;
             font-family: var(--font-body);
             font-size: 11px;
@@ -1056,8 +1060,8 @@ function showClipEditingDialog(clipData) {
     const cancelBtn = document.createElement('button');
     cancelBtn.textContent = 'Cancel';
     cancelBtn.style.cssText = `
-        background: rgba(22, 19, 32, 0.06);
-        color: #161320;
+        background: color-mix(in srgb, var(--vault-text) 6%, transparent);
+        color: var(--vault-text);
         border: 1px solid var(--vault-border);
         padding: 10px 20px;
         border-radius: 4px;
@@ -1207,9 +1211,10 @@ function showClipExportDialog(clipData) {
     `;
     
     const dialogContent = document.createElement('div');
+    dialogContent.className = 'vw-console-shell'; // the player's palette: light-theme text on its dark card was unreadable
     dialogContent.style.cssText = `
         background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
-        color: #161320;
+        color: var(--vault-text);
         border: 1px solid var(--vault-border);
         border-radius: 8px;
         padding: 24px;
@@ -1382,7 +1387,7 @@ function showClipExportDialog(clipData) {
     shareBtn.textContent = 'Share...';
     shareBtn.style.cssText = `
         flex: 1;
-        background: rgba(22, 19, 32, 0.06);
+        background: color-mix(in srgb, var(--vault-text) 6%, transparent);
         color: var(--vault-text);
         border: 1px solid var(--vault-border);
         padding: 10px 16px;
@@ -1402,7 +1407,7 @@ function showClipExportDialog(clipData) {
     publishBtn.textContent = 'Publish...';
     publishBtn.style.cssText = `
         flex: 1;
-        background: rgba(22, 19, 32, 0.06);
+        background: color-mix(in srgb, var(--vault-text) 6%, transparent);
         color: var(--vault-text);
         border: 1px solid var(--vault-border);
         padding: 10px 16px;
@@ -1537,6 +1542,7 @@ function exportClipToDesktop(clipData, format, quality) {
             if (result.success) {
                 const sizeMB = result.outputSize ? (result.outputSize / (1024 * 1024)).toFixed(1) : '?';
                 window._lastClipExportPath = result.outputPath || null;
+                if (result.outputPath && typeof window.rememberSavedClip === 'function') window.rememberSavedClip(result.outputPath);
                 window.showToast(`✓ Clip saved (${sizeMB} MB): ${result.outputPath}`, 'success');
                 return result;
             } else {
@@ -1598,9 +1604,10 @@ function showShareDialogUI(clipData, format, quality) {
     `;
     
     const dialogContent = document.createElement('div');
+    dialogContent.className = 'vw-console-shell'; // the player's palette: light-theme text on its dark card was unreadable
     dialogContent.style.cssText = `
         background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
-        color: #161320;
+        color: var(--vault-text);
         border: 1px solid var(--vault-border);
         border-radius: 8px;
         padding: 24px;
@@ -1722,7 +1729,7 @@ function showShareDialogUI(clipData, format, quality) {
             align-items: center;
             gap: 6px;
             padding: 12px;
-            background: rgba(22, 19, 32, 0.06);
+            background: color-mix(in srgb, var(--vault-text) 6%, transparent);
             border: 1px solid var(--vault-border);
             border-radius: 6px;
             cursor: pointer;
@@ -1739,11 +1746,11 @@ function showShareDialogUI(clipData, format, quality) {
             dialog.remove();
         };
         btn.onmouseenter = () => {
-            btn.style.background = 'rgba(22, 19, 32, 0.12)';
+            btn.style.background = 'color-mix(in srgb, var(--vault-text) 12%, transparent)';
             btn.style.borderColor = platform.color;
         };
         btn.onmouseleave = () => {
-            btn.style.background = 'rgba(22, 19, 32, 0.06)';
+            btn.style.background = 'color-mix(in srgb, var(--vault-text) 6%, transparent)';
             btn.style.borderColor = 'var(--vault-border)';
         };
         platformsGrid.appendChild(btn);
@@ -1832,9 +1839,10 @@ function showPublishDialogUI(clipData, format, quality) {
     `;
     
     const dialogContent = document.createElement('div');
+    dialogContent.className = 'vw-console-shell'; // the player's palette: light-theme text on its dark card was unreadable
     dialogContent.style.cssText = `
         background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
-        color: #161320;
+        color: var(--vault-text);
         border: 1px solid var(--vault-border);
         border-radius: 8px;
         padding: 24px;
@@ -1958,7 +1966,7 @@ function showPublishDialogUI(clipData, format, quality) {
             align-items: center;
             gap: 6px;
             padding: 12px;
-            background: rgba(22, 19, 32, 0.06);
+            background: color-mix(in srgb, var(--vault-text) 6%, transparent);
             border: 1px solid var(--vault-border);
             border-radius: 6px;
             cursor: pointer;
@@ -1975,11 +1983,11 @@ function showPublishDialogUI(clipData, format, quality) {
             dialog.remove();
         };
         btn.onmouseenter = () => {
-            btn.style.background = 'rgba(22, 19, 32, 0.12)';
+            btn.style.background = 'color-mix(in srgb, var(--vault-text) 12%, transparent)';
             btn.style.borderColor = platform.color;
         };
         btn.onmouseleave = () => {
-            btn.style.background = 'rgba(22, 19, 32, 0.06)';
+            btn.style.background = 'color-mix(in srgb, var(--vault-text) 6%, transparent)';
             btn.style.borderColor = 'var(--vault-border)';
         };
         platformsGrid.appendChild(btn);

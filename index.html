@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vault Explorer</title>
-  <!-- v4.3.0 -->
+  <!-- v4.4.4 -->
   <link href="themes.css" rel="stylesheet">
   <link href="index.css" rel="stylesheet">
   <script src="themes.js" defer></script>
@@ -31,6 +31,7 @@
   <script src="js/player/upscale.js" defer></script>
   <script src="js/player/video-enhancer.js" defer></script>
   <script src="js/player/clip.js" defer></script>
+  <script src="js/player/scene-markers.js" defer></script>
   <script src="js/player/player.js" defer></script>
   <script src="js/player/taste-tracker.js" defer></script>
   <script src="js/player/taste-wiring.js" defer></script>
@@ -50,11 +51,8 @@
 
 <body class="vw-console-shell">
   <div class="titlebar">
-    <svg height="14" width="14" viewBox="0 0 110 120" style="margin-right:8px; flex-shrink:0;">
-      <path fill="var(--vault-gold)" d="M10 20 L30 20 L55 85 L80 20 L100 20 L63 108 L47 108 Z" />
-      <circle fill="none" stroke="var(--vault-gold)" stroke-width="3" cx="55" cy="62" r="10" />
-      <circle fill="var(--vault-gold)" cx="55" cy="62" r="4" />
-    </svg>
+    <img id="titlebar-logo" src="build/favicon.png" alt="" width="20" height="20" draggable="false"
+      style="margin-right:8px; flex-shrink:0; border-radius:50%; display:block;" />
     <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.1em; opacity: 0.75; margin-right: 16px;">Vault
       Explorer</span>
 
@@ -226,6 +224,9 @@
       <button id="subtab-files-favorites" class="sub-nav-pill"
         style="font-size: 10.5px; font-weight: 700; color: var(--vault-text); background: transparent; border: 1px solid var(--vault-border); padding: 5px 12px; border-radius: 20px; cursor: pointer; text-transform: uppercase; font-family: var(--font-mono); letter-spacing: 0.05em; transition: all 0.2s; opacity: 0.8;">★
         Favorites</button>
+      <button id="subtab-files-clips" class="sub-nav-pill" title="Clips you exported from the player"
+        style="font-size: 10.5px; font-weight: 700; color: var(--vault-text); background: transparent; border: 1px solid var(--vault-border); padding: 5px 12px; border-radius: 20px; cursor: pointer; text-transform: uppercase; font-family: var(--font-mono); letter-spacing: 0.05em; transition: all 0.2s; opacity: 0.8;">✂
+        Clips</button>
     </div>
   </div>
 

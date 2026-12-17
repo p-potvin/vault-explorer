@@ -20,7 +20,7 @@
         const folderId = ctx.folderId !== undefined ? ctx.folderId : window.currentFolderId;
         const realPath = ctx.realPath !== undefined ? ctx.realPath : window.currentRealPath;
 
-        if (subtab === 'favorites') return 'subtab:favorites';
+        if (subtab === 'favorites' || subtab === 'clips') return `subtab:${subtab}`;
         if (folderId) return `vf:${folderId}`;
         if (subtab === 'collections') return 'subtab:collections';
         return `dir:${normalizeDirKey(realPath)}`;
@@ -48,7 +48,7 @@
         if (window._renderedScrollKey !== key) return;
 
         const subtab = window.currentFilesSubtab || 'all';
-        const activeGrid = getEl(subtab === 'favorites' ? 'favorites-grid' : 'file-grid');
+        const activeGrid = getEl((subtab === 'favorites' || subtab === 'clips') ? 'favorites-grid' : 'file-grid');
         if (!gridHasRenderableItems(activeGrid)) return;
 
         window.scrollPositions = window.scrollPositions || {};

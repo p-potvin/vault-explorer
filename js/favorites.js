@@ -8,7 +8,63 @@ window.isFavorite = function isFavorite(filePath) {
     return window.appSettings.favorites.some(p => _normFavPath(p) === targetPath);
 };
 
-window.renderFavorites = async function renderFavorites(useCache = false) {
+// Sub-tabs that show a list of paths in the shared list grid (#favorites-grid): Favorites (starred files) and
+// Clips (exported clips: the clips folder plus every clip exported to another folder, settings.savedClips).
+const LIST_SUBTABS = new Set(['favorites', 'clips']);
+window.isListSubtab = (subtab = window.currentFilesSubtab) => LIST_SUBTABS.has(subtab);
+
+window.renderFavorites = function renderFavorites(useCache = false) {
+    if (window.currentFilesSubtab === 'clips') return window.renderClips(useCache);
+    return renderFavoritesList(useCache);
+};
+
+/** Every exported clip: the clips folder's videos plus settings.savedClips (pruned of files that are gone). */
+async function loadClipItems() {
+    const settings = window.appSettings || {};
+    const folder = typeof window.getClipsFolder === 'function' ? window.getClipsFolder() : null;
+    let fromFolder = [];
+    if (folder) {
+        try { fromFolder = await window.electronAPI.scanDirectory(folder) || []; } catch (_) { fromFolder = []; }
+    }
+    let saved = Array.isArray(settings.savedClips) ? settings.savedClips.filter(p => typeof p === 'string' && p.trim()) : [];
+    if (saved.length) {
+        const present = new Set(await window.electronAPI.filterExistingPaths(saved));
+        if (present.size !== saved.length) {
+            saved = saved.filter(p => present.has(p));
+            settings.savedClips = saved;
+            window.electronAPI.saveSettings(settings);
+        }
+    }
+    const seen = new Set(fromFolder.map(i => _normFavPath(i.path)));
+    const extra = saved.filter(p => !seen.has(_normFavPath(p)));
+    let fromList = [];
+    if (extra.length) {
+        try { fromList = await window.electronAPI.scanSpecificFiles(extra) || []; } catch (_) { fromList = []; }
+    }
+    return fromFolder.concat(fromList).filter(i => i && i.type === 'video');
+}
+
+/** Remembers an exported clip for the Clips tab (called by the clip export). */
+window.rememberSavedClip = function rememberSavedClip(filePath) {
+    if (!filePath) return;
+    const s = window.appSettings = window.appSettings || {};
+    s.savedClips = Array.isArray(s.savedClips) ? s.savedClips : [];
+    if (!s.savedClips.some(p => _normFavPath(p) === _normFavPath(filePath))) s.savedClips.unshift(filePath);
+    if (window.electronAPI && typeof window.electronAPI.saveSettings === 'function') window.electronAPI.saveSettings(s);
+    window.clipLocalItems = null;
+    if (window.currentTab === 'files' && window.currentFilesSubtab === 'clips') window.renderClips();
+};
+
+window.renderClips = async function renderClips(useCache = false) {
+    let items = window.clipLocalItems;
+    if (!useCache || !Array.isArray(items)) {
+        items = await loadClipItems();
+        window.clipLocalItems = items;
+    }
+    return renderPathList('clips', items);
+};
+
+async function renderFavoritesList(useCache = false) {
     const grid = el('favorites-grid');
     if (!grid) return;
     const settings = window.appSettings || {};
@@ -59,6 +115,14 @@ window.renderFavorites = async function renderFavorites(useCache = false) {
         }
     }
 
+    return renderPathList('favorites', scanned || []);
+}
+
+/** Renders `items` (scanned file items) into the list grid for sub-tab `kind`, with the toolbar's search, type
+ *  filter and sort. */
+async function renderPathList(kind, scanned) {
+    const grid = el('favorites-grid');
+    if (!grid) return;
     const term = (el('search-box')?.value || '').toLowerCase();
     const filter = el('filter-type')?.value || 'all';
     const sortBy = el('sort-by')?.value || 'name';
@@ -102,18 +166,23 @@ window.renderFavorites = async function renderFavorites(useCache = false) {
     });
 
     if (window.currentTab && window.currentTab !== 'files') return;
-    if (window.currentFilesSubtab !== 'favorites') return;
+    if (window.currentFilesSubtab !== kind) return;
 
     window.displayedItems = filtered;
     const renderToken = typeof window.beginFolderRender === 'function' ? window.beginFolderRender() : 0;
     grid.innerHTML = '';
     if (!filtered.length) {
         const t = window.translations[window.currentLang] || {};
-        grid.innerHTML = `<div class="empty-state"><h3>${t.noItemsFound || 'No Items Found'}</h3><p>${t.adjustFiltersFavorites || 'Adjust your search or filters.'}</p></div>`;
+        if (kind === 'clips' && !(scanned || []).length) {
+            const folder = typeof window.getClipsFolder === 'function' ? window.getClipsFolder() : '';
+            grid.innerHTML = `<div class="empty-state"><h3>${t.noClipsYet || 'No Clips Yet'}</h3><p>${(t.noClipsYetDesc || 'Clips you export from the player (C) show up here. They are saved to {folder}.').replace('{folder}', String(folder).replace(/[<>&]/g, ''))}</p></div>`;
+        } else {
+            grid.innerHTML = `<div class="empty-state"><h3>${t.noItemsFound || 'No Items Found'}</h3><p>${t.adjustFiltersFavorites || 'Adjust your search or filters.'}</p></div>`;
+        }
     } else {
         const pageSize = window.PAGE_SIZE || 50;
         const savedRendered = (!term && typeof window.getSavedRenderedCount === 'function')
-            ? window.getSavedRenderedCount('subtab:favorites')
+            ? window.getSavedRenderedCount(`subtab:${kind}`)
             : 0;
         const targetCount = Math.min(Math.max(pageSize, savedRendered), filtered.length);
         window.currentlyRendered = 0;
@@ -125,7 +194,7 @@ window.renderFavorites = async function renderFavorites(useCache = false) {
     }
     if (typeof window.updateStatusBar === 'function') window.updateStatusBar();
     if (typeof window.finishFolderScrollRestore === 'function') {
-        window.finishFolderScrollRestore('subtab:favorites', renderToken, {
+        window.finishFolderScrollRestore(`subtab:${kind}`, renderToken, {
             resetToTop: !!term || filtered.length === 0,
             hasItems: filtered.length > 0,
         });

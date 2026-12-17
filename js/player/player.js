@@ -134,6 +134,13 @@ async function handlePlayerContextMenu(action, menuItem) {
     } else if (action === 'mute') {
         if (!vp) return;
         vp.muted = !vp.muted;
+    } else if (action === 'marker-add') {
+        if (window.sceneMarkers) window.sceneMarkers.addAtCurrentTime();
+    } else if (action.startsWith('marker-jump:')) {
+        const m = (menuItem.markers || []).find(x => x.id === action.slice('marker-jump:'.length));
+        if (m && window.sceneMarkers) window.sceneMarkers.seekTo(m.seconds);
+    } else if (action.startsWith('marker-edit:')) {
+        if (window.sceneMarkers) window.sceneMarkers.edit(action.slice('marker-edit:'.length));
     } else if (action.startsWith('speed:')) {
         const speed = parseFloat(action.split(':')[1]);
         if (vp && !isNaN(speed)) vp.playbackRate = speed;
@@ -800,7 +807,9 @@ function initPlayer() {
                 isMuted: vp.muted,
                 speed: vp.playbackRate,
                 enhancements: enhState,
-                isStreaming: !!item.isStreaming
+                isStreaming: !!item.isStreaming,
+                markers: window.sceneMarkers ? window.sceneMarkers.current() : [],
+                canMark: !!(window.sceneMarkers && window.sceneMarkers.hasFile())
             };
             const action = await window.electronAPI.showContextMenu(menuItem);
             await handlePlayerContextMenu(action, menuItem);

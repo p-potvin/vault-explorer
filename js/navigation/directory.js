@@ -525,7 +525,7 @@ function initNavigationListeners() {
             window.tabScrollPositions[window.currentTab] = mainArea.scrollTop;
             return;
         }
-        const activeGrid = el(window.currentFilesSubtab === 'favorites' ? 'favorites-grid' : 'file-grid');
+        const activeGrid = el((window.currentFilesSubtab === 'favorites' || window.currentFilesSubtab === 'clips') ? 'favorites-grid' : 'file-grid');
         if (!activeGrid || !activeGrid.childElementCount) return;
         if (typeof window.saveCurrentFolderScroll === 'function') {
             window.saveCurrentFolderScroll();

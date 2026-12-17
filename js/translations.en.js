@@ -90,6 +90,8 @@ window.translationsEn = {
   addedToLibrary: "Added to Library",
   noFavoritesYet: "No Favorites Yet",
   noFavoritesYetDesc: "Click the star icon on any video or image in your Vault to save it here.",
+  noClipsYet: "No Clips Yet",
+  noClipsYetDesc: "Clips you export from the player (C) show up here. They are saved to {folder}.",
   adjustFiltersFavorites: "Adjust your search filters.",
   addToCollection: "Add to Collection",
   confirmRemoveFromLibrary: "Are you sure you want to remove \"{0}\" from your library?",

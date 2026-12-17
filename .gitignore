@@ -170,3 +170,4 @@ tests/*.mp4*
 
 
 build-info.json
+*.bak
