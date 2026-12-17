@@ -290,6 +290,19 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
                     { label: 'Fullscreen', click: () => once('fullscreen') },
                     { type: 'separator' }
                 ];
+                // Scene markers (the sidecar's shared `markers` list; js/player/scene-markers.js)
+                if (isLocal && item.canMark) {
+                    const marks = Array.isArray(item.markers) ? item.markers : [];
+                    templ.push({ label: 'Add Scene Marker Here\tM', click: () => once('marker-add') });
+                    if (marks.length) {
+                        templ.push({ label: `Scene Markers (${marks.length})`, submenu: [
+                            ...marks.slice(0, 40).map(m => ({ label: m.label, click: () => once(`marker-jump:${m.id}`) })),
+                            { type: 'separator' },
+                            { label: 'Edit…', submenu: marks.slice(0, 40).map(m => ({ label: m.label, click: () => once(`marker-edit:${m.id}`) })) },
+                        ] });
+                    }
+                    templ.push({ type: 'separator' });
+                }
                 if (aiSubmenu.length > 0) {
                     templ.push({ label: 'AI Enhancements 🪄', submenu: aiSubmenu });
                 }

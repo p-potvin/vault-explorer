@@ -92,6 +92,8 @@ window.translationsQc = {
   autoPlayNext: "Lecture suivante automatique",
   noFavoritesYet: "Aucun favori",
   noFavoritesYetDesc: "Cliquez sur l'étoile de n'importe quel fichier pour l'ajouter ici.",
+  noClipsYet: "Aucun clip",
+  noClipsYetDesc: "Les clips exportés depuis le lecteur (C) apparaissent ici. Ils sont enregistrés dans {folder}.",
   adjustFiltersFavorites: "Ajustez vos filtres de recherche.",
   addToCollection: "Ajouter à la collection",
   confirmRemoveFromLibrary: "Voulez-vous vraiment retirer \"{0}\" de votre bibliothèque ?",

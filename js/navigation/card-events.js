@@ -559,7 +559,7 @@ async function handleCardContextMenu(card, item, index) {
         const targetItems = isMulti ? selectedItems : [item];
         if (targetItems.length === 0) { window.showToast('No items selected', 'error'); return; }
 
-        const isVirtual = window.currentNavPath !== 'root';
+        const isVirtual = !!window.currentFolderId; // a real folder loads as 'root/<Name>': only a virtual folder id means "remove from folder"
         const confirmTitle = isVirtual
             ? (window.currentLang === 'fr' ? 'Confirmer le retrait' : 'Confirm Removal')
             : (window.currentLang === 'fr' ? 'Confirmer la suppression' : 'Confirm Deletion');
@@ -582,23 +582,27 @@ async function handleCardContextMenu(card, item, index) {
                     window.applyFilters();
                 }
             } else {
-                let deletedCount = 0;
+                let deletedCount = 0, firstError = null;
                 for (const targetItem of targetItems) {
-                    console.log('[delete] deleting:', targetItem.path);
+                    if (!targetItem.path || targetItem.type === 'fakeFolder' || targetItem.isStream) continue;
                     const res = await window.electronAPI.deleteItem(targetItem.path);
                     if (res.success) {
                         deletedCount++;
                         window.allItems = window.allItems.filter(i => i.path !== targetItem.path);
+                    } else if (!firstError) {
+                        firstError = res.error;
+                        console.warn('[delete] failed:', targetItem.path, res.error);
                     }
                 }
                 if (deletedCount > 0) {
+                    window.clipLocalItems = null; window.favoriteLocalItems = null; // list tabs re-scan
                     window.showToast(targetItems.length > 1 ? `Deleted ${deletedCount} item(s)` : `Deleted: ${item.name}`, 'success');
                     if (typeof window.invalidateRootCache === 'function') {
                         window.invalidateRootCache();
                     }
                     window.applyFilters();
                 } else {
-                    window.showToast('Delete failed', 'error');
+                    window.showToast('Delete failed' + (firstError ? ': ' + firstError : ''), 'error');
                 }
             }
         }

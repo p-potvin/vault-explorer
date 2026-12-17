@@ -40,14 +40,14 @@ function renderMore() {
     nextBatch.forEach((item, i) => {
         fragment.appendChild(window.createCardElement(item, window.currentlyRendered + i));
     });
-    const onFavorites = window.currentTab === 'files' && window.currentFilesSubtab === 'favorites';
+    const onFavorites = window.currentTab === 'files' && (window.currentFilesSubtab === 'favorites' || window.currentFilesSubtab === 'clips');
     el(onFavorites ? 'favorites-grid' : 'file-grid').appendChild(fragment);
     window.currentlyRendered += nextBatch.length;
     window.renderingMore = false;
 }
 
 function applyFilters() {
-    if (window.currentTab === 'files' && window.currentFilesSubtab === 'favorites') {
+    if (window.currentTab === 'files' && (window.currentFilesSubtab === 'favorites' || window.currentFilesSubtab === 'clips')) {
         if (typeof window.renderFavorites === 'function') {
             window.renderFavorites(true);
         }

@@ -81,17 +81,14 @@ function envelope(record, mediaPath) {
 }
 
 /**
- * Writes `fields` (only the keys this app owns; others are ignored) into the sidecar of `mediaPath`, keeping
- * everything else that is there now, under the name it already has (the canonical `<file.ext>.json` for a new
- * one). Atomic (temp file + rename). Returns the record written, or null on failure.
+ * Re-reads the sidecar of `mediaPath`, lets `mutate(record)` change it in place, refreshes the envelope and writes
+ * it back atomically (temp file + rename), under the name it already has (the canonical `<file.ext>.json` for a new
+ * one). Re-reading at write time keeps whatever another tool added since this app last read the file.
+ * Returns the record written, or null on failure.
  */
-function update(mediaPath, fields) {
+function modify(mediaPath, mutate) {
   const { file, record } = read(mediaPath);
-  for (const [k, v] of Object.entries(fields || {})) {
-    if (!OWNED_KEYS.has(k)) continue;
-    if (v === undefined) delete record[k];
-    else record[k] = v;
-  }
+  mutate(record);
   envelope(record, mediaPath);
   // a real template literal: escaped, it was the literal text "${file}.tmp_…" in the current folder, and the
   // rename onto a sidecar on another drive failed (EXDEV), so sidecars on G: / F: were never written
@@ -107,4 +104,16 @@ function update(mediaPath, fields) {
   }
 }
 
-module.exports = { SCHEMA, OWNED_KEYS, DROPPED_KEYS, kindOf, read, update, envelope };
+/** Writes `fields` (only the keys this app owns; others are ignored) into the sidecar of `mediaPath`, keeping
+ *  everything else that is there now. Returns the record written, or null on failure. */
+function update(mediaPath, fields) {
+  return modify(mediaPath, (record) => {
+    for (const [k, v] of Object.entries(fields || {})) {
+      if (!OWNED_KEYS.has(k)) continue;
+      if (v === undefined) delete record[k];
+      else record[k] = v;
+    }
+  });
+}
+
+module.exports = { SCHEMA, OWNED_KEYS, DROPPED_KEYS, kindOf, read, update, modify, envelope };

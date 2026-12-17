@@ -2,6 +2,8 @@
 
 const path = require('path');
 const sidecarRecord = require('../sidecar-record');
+const sceneMarkers = require('../scene-markers');
+const markerLabels = require('../labels');
 const { titleInfo } = require('../title-info');
 const fs = require('fs');
 const child_process = require('child_process');
@@ -37,6 +39,20 @@ function registerMediaIpc(ipcMain) {
         const exePath = nvencc.resolveNvenccPath();
         return { available, path: exePath };
     });
+
+    // Scene markers: the shared `markers` list in the sidecar (src/scene-markers.js). Local files only.
+    const markerPathOk = (p) => typeof p === 'string' && p && !/^https?:/i.test(p) && fs.existsSync(p);
+    ipcMain.handle('scene-markers-list', async (_e, p) =>
+        markerPathOk(p) ? sceneMarkers.list(p) : { success: false, error: 'not a local file', markers: [] });
+    ipcMain.handle('scene-markers-add', async (_e, p, fields) =>
+        markerPathOk(p) ? sceneMarkers.add(p, fields) : { success: false, error: 'not a local file' });
+    ipcMain.handle('scene-markers-edit', async (_e, p, id, fields) =>
+        markerPathOk(p) ? sceneMarkers.edit(p, id, fields) : { success: false, error: 'not a local file' });
+    // Marker labels: vision-lab's vocabulary + custom labels (src/labels.js)
+    ipcMain.handle('marker-labels-list', async () => markerLabels.list());
+    ipcMain.handle('marker-labels-add', async (_e, name) => markerLabels.add(name, 'vault-explorer'));
+    ipcMain.handle('scene-markers-remove', async (_e, p, id) =>
+        markerPathOk(p) ? sceneMarkers.remove(p, id) : { success: false, error: 'not a local file' });
 
     // Detailed enhancement status / sidecar breakdown
     ipcMain.handle('get-video-enhancement-details', async (_event, filePath) => {

@@ -55,6 +55,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
   enhanceVideo: (videoPath, vaultRoot, options = {}) =>
     ipcRenderer.invoke('enhance-video', { videoPath, vaultRoot, ...options }),
   getEnhancementState: (videoPath) => ipcRenderer.invoke('get-enhancement-state', videoPath),
+  // Scene markers in the sidecar (src/scene-markers.js)
+  sceneMarkers: {
+    list: (p) => ipcRenderer.invoke('scene-markers-list', p),
+    add: (p, fields) => ipcRenderer.invoke('scene-markers-add', p, fields),
+    edit: (p, id, fields) => ipcRenderer.invoke('scene-markers-edit', p, id, fields),
+    remove: (p, id) => ipcRenderer.invoke('scene-markers-remove', p, id),
+    labels: () => ipcRenderer.invoke('marker-labels-list'),
+    addLabel: (name) => ipcRenderer.invoke('marker-labels-add', name),
+  },
   // Deprecated alias, kept so older call sites keep working.
   normalizeAudio: (videoPath, vaultRoot, _transcribe, _translateTo, options = {}) =>
     ipcRenderer.invoke('enhance-audio', { videoPath, vaultRoot, volumeBoost: options.volumeBoost }),

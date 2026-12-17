@@ -111,7 +111,7 @@ window.switchTab = function (tabName, options = {}) {
 
     // Show relevant container(s)
     if (tabName === 'files') {
-        if (window.currentFilesSubtab === 'favorites') {
+        if (window.currentFilesSubtab === 'favorites' || window.currentFilesSubtab === 'clips') {
             const favGrid = el('favorites-grid');
             if (favGrid) favGrid.style.display = 'grid';
             if (typeof window.renderFavorites === 'function') window.renderFavorites();
@@ -180,10 +180,12 @@ window.switchFilesSubtab = function (subtab) {
 
     const fileGrid = el('file-grid');
     const favGrid = el('favorites-grid');
-    if (fileGrid) fileGrid.style.display = (subtab === 'favorites') ? 'none' : 'grid';
-    if (favGrid) favGrid.style.display = (subtab === 'favorites') ? 'grid' : 'none';
+    const listSubtab = subtab === 'favorites' || subtab === 'clips';   // both use the list grid
+    if (fileGrid) fileGrid.style.display = listSubtab ? 'none' : 'grid';
+    if (favGrid) favGrid.style.display = listSubtab ? 'grid' : 'none';
 
-    if (subtab === 'favorites' && typeof window.renderFavorites === 'function') {
+    if (listSubtab && typeof window.renderFavorites === 'function') {
+        if (favGrid) favGrid.innerHTML = '';
         window.renderFavorites();
     }
 
@@ -192,7 +194,7 @@ window.switchFilesSubtab = function (subtab) {
     const cb = el('search-clear-btn');
     if (cb) cb.style.display = 'none';
 
-    if (subtab !== 'favorites') {
+    if (!listSubtab) {
         window.currentFolderId = null;
         window.currentNavPath = 'root';
         if (typeof el === 'function') {
@@ -230,4 +232,6 @@ window.initTabListeners = function () {
     if (subtabAll) subtabAll.addEventListener('click', () => window.switchFilesSubtab('all'));
     if (subtabColls) subtabColls.addEventListener('click', () => window.switchFilesSubtab('collections'));
     if (subtabFavs) subtabFavs.addEventListener('click', () => window.switchFilesSubtab('favorites'));
+    const subtabClips = el('subtab-files-clips');
+    if (subtabClips) subtabClips.addEventListener('click', () => window.switchFilesSubtab('clips'));
 };

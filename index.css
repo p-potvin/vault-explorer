@@ -2023,14 +2023,8 @@ body.clip-mode-active #btn-clip {
   animation: slideUp 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Force warm-mode dark text inside all clip dialogs regardless of active theme.
-   Scoping --vault-text here means every descendant that uses var(--vault-text)
-   for color resolves to the warm-mode dark instead of dark-mode white. */
-#clip-editing-dialog > div,
-#clip-export-dialog > div,
-#clip-share-dialog > div {
-  --vault-text: #161320;
-}
+/* The clip dialogs' cards carry .vw-console-shell (the player's palette). A rule here used to force
+   --vault-text to the warm-mode dark on them, which left their labels dark on the dark card. */
 
 @keyframes fadeIn {
   from {
