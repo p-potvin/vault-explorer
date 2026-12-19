@@ -537,7 +537,7 @@ async function playItem(idx, sourceItems = null) {
                         const bestIndex = prefLang === 'und'
                             ? -1
                             : window._allAvailableSubtitles.findIndex(sub => prefLang === 'original'
-                                ? sub.lang === 'und'
+                                ? (sub.isOriginal || sub.lang === 'und')
                                 : (sub.lang || '').toLowerCase().startsWith(prefLang.toLowerCase()));
                         const selectedIndex = bestIndex >= 0 ? bestIndex : (prefLang === 'und' ? -1 : 0);
                         if (selectedIndex >= 0) window.selectSubtitleByIndex(selectedIndex);
