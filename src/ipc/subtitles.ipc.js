@@ -2,6 +2,16 @@
 
 const fs = require('fs');
 const path = require('path');
+const sidecarRecord = require('../sidecar-record');
+
+// The video's spoken language from its sidecar (root `mainLanguage`, written by vault-raggae's
+// tools/backfill_languages.py): the language of a subtitle file whose name carries none.
+function mainLanguageOf(videoPath) {
+    try {
+        const rec = sidecarRecord.read(videoPath).record || {};
+        return typeof rec.mainLanguage === 'string' && rec.mainLanguage.trim() ? rec.mainLanguage.trim() : null;
+    } catch (_) { return null; }
+}
 
 const SUBTITLE_EXTENSIONS = new Set(['.srt', '.vtt']);
 
@@ -120,6 +130,7 @@ function findLocalSidecars(videoPath) {
     const dir = path.dirname(videoPath);
     const base = path.basename(videoPath, path.extname(videoPath)).toLowerCase();
     const results = [];
+    let spoken;                                       // read once, only if a file has no language in its name
 
     for (const name of fs.readdirSync(dir)) {
         const ext = path.extname(name).toLowerCase();
@@ -131,10 +142,17 @@ function findLocalSidecars(videoPath) {
 
         const suffix = stemLower === base ? '' : stem.slice(base.length + 1);
         const token = suffix.split('.').filter(Boolean).pop() || '';
-        const parsed = parseLanguageToken(token);
+        let parsed = parseLanguageToken(token);
+        const isOriginal = parsed.lang === 'und';     // no language in the name: the spoken-language track
+        if (isOriginal) {
+            if (spoken === undefined) spoken = mainLanguageOf(videoPath);
+            const fromSidecar = spoken ? parseLanguageToken(spoken) : null;
+            if (fromSidecar && fromSidecar.lang !== 'und') parsed = fromSidecar;
+        }
         results.push({
             label: parsed.label,
             lang: parsed.lang,
+            isOriginal,
             path: convertSrtToVtt(path.join(dir, name)),
             isLocal: true,
         });
@@ -153,7 +171,7 @@ function languageMatches(subtitle, preferred) {
 
 function orderSidecars(sidecars, preferredLanguage = 'original') {
     const preferred = sidecars.find((subtitle) => languageMatches(subtitle, preferredLanguage));
-    const original = sidecars.find((subtitle) => subtitle.lang === 'und');
+    const original = sidecars.find((subtitle) => subtitle.isOriginal || subtitle.lang === 'und');
     const used = new Set([preferred, original].filter(Boolean));
     const rest = sidecars
         .filter((subtitle) => !used.has(subtitle))

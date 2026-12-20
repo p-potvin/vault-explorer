@@ -171,3 +171,7 @@ tests/*.mp4*
 
 build-info.json
 *.bak
+
+# scan cache when the scanner runs outside Electron (tests)
+vault-cache.json*
+scan-cache/

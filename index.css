@@ -358,8 +358,10 @@ select option {
   cursor: pointer;
   position: relative;
   transition: all 0.2s ease;
-  animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-fill-mode: both;
+  /* backwards, not both: a finished fill-forwards transform kept every card on its own compositor layer, so each
+     sort or next page made the compositor re-raster hundreds of thumbnails (seconds of frozen UI). */
+  animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: backwards;
 }
 
 .file-card.in-library {
@@ -429,7 +431,7 @@ select option {
   height: 100%;
   object-fit: cover;
   transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
-  filter: contrast(1.05) saturate(1.1);
+  /* no CSS filter here: a filter on every 1280x720 thumbnail cost the compositor a filter pass per image */
 }
 
 .file-card:hover .thumbnail {
@@ -2124,10 +2126,15 @@ body.clip-mode-active #btn-clip {
 }
 
 /* ── Global Scrollbar Styles (All Tabs & Subtabs) ──────────────────── */
-html, body, .main-layout, .content-container, .file-grid,
-#debrids-container,
-#favorites-grid, #debrids-grid, #debrids-streams-grid, .modal-content, .subtabs-container {
+html, body, .main-layout, .content-container,
+#debrids-container, .modal-content, .subtabs-container {
   overflow-x: hidden !important;
+}
+/* The card grids grow with their content and #main-area scrolls them. overflow-x: hidden made each grid a scroll box
+   of its own (overflow-y turns auto), so a card animating in over its edge showed a second scrollbar; clip hides the
+   same overflow without making a scroll box. */
+.file-grid, #favorites-grid, #debrids-grid, #debrids-streams-grid {
+  overflow-x: clip !important;
 }
 
 ::-webkit-scrollbar {

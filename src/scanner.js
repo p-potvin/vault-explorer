@@ -85,16 +85,52 @@ async function findVideosAsync(dir, exclusionRegexes = [], rootDir = dir, visite
     return results;
 }
 
-const cachePath = app ? path.join(app.getPath('userData'), 'vault-cache.json') : path.join(__dirname, '..', 'vault-cache.json');
+// Scan cache: one file per scanned folder (<userData>/scan-cache/<sha1 of the folder key>.json), so opening a folder
+// reads and writes only that folder. It used to be one vault-cache.json for every folder ever scanned (163 MB, 200k
+// items on Thu 17 Dec 2026), parsed and rewritten pretty-printed on every open: ~500 ms of blocked main process per
+// open, and every IPC call waited behind it. The old file is split once on first use, then renamed *.migrated.
+const crypto = require('crypto');
+const userDir = app ? app.getPath('userData') : path.join(__dirname, '..');
+const legacyCachePath = path.join(userDir, 'vault-cache.json');
+const cacheDir = path.join(userDir, 'scan-cache');
+const cacheKey = (dirPath) => dirPath.toLowerCase().replace(/\\/g, '/');
+const cacheFile = (key) => path.join(cacheDir, `${crypto.createHash('sha1').update(key).digest('hex')}.json`);
 
-async function loadCache() {
-    try { return JSON.parse(await fsPromises.readFile(cachePath, 'utf8')); }
-    catch (_) { return {}; }
+let migration = null;
+function migrateLegacyCache() {
+    if (!migration) migration = (async () => {
+        let legacy;
+        try { legacy = JSON.parse(await fsPromises.readFile(legacyCachePath, 'utf8')); } catch (_) { return; }
+        await fsPromises.mkdir(cacheDir, { recursive: true });
+        for (const [key, entry] of Object.entries(legacy || {})) {
+            if (!entry || !Array.isArray(entry.items)) continue;
+            const file = cacheFile(key);
+            if (await exists(file)) continue;            // a newer scan already wrote this folder
+            await writeAtomic(file, JSON.stringify({ dir: key, ...entry }));
+        }
+        await fsPromises.rename(legacyCachePath, `${legacyCachePath}.migrated`).catch(() => {});
+    })().catch((error) => console.error('[scanner:cache] legacy cache split failed:', error.message));
+    return migration;
 }
 
-async function saveCache(cache) {
-    try { await fsPromises.writeFile(cachePath, JSON.stringify(cache, null, 2), 'utf8'); }
-    catch (error) { console.error('[scanner:cache] Failed to save scan cache:', error.message); }
+async function writeAtomic(file, text) {
+    const tmp = `${file}.${process.pid}.tmp`;
+    await fsPromises.writeFile(tmp, text, 'utf8');
+    await fsPromises.rename(tmp, file);
+}
+
+async function loadFolderCache(dirPath) {
+    await migrateLegacyCache();
+    try { return JSON.parse(await fsPromises.readFile(cacheFile(cacheKey(dirPath)), 'utf8')); }
+    catch (_) { return null; }
+}
+
+async function saveFolderCache(dirPath, items) {
+    try {
+        await fsPromises.mkdir(cacheDir, { recursive: true });
+        const key = cacheKey(dirPath);
+        await writeAtomic(cacheFile(key), JSON.stringify({ dir: key, timestamp: Date.now(), items }));
+    } catch (error) { console.error('[scanner:cache] Failed to save scan cache:', error.message); }
 }
 
 function classifyFile(filePath) {
@@ -205,8 +241,8 @@ async function _processFileNodes(filesArray, allFilesSet, vaultRoot) {
 function registerScannerHandlers(ipcMain) {
     ipcMain.handle('get-cached-directory', async (_event, dirPath) => {
         if (!dirPath) return [];
-        const cache = await loadCache();
-        const items = cache[dirPath.toLowerCase().replace(/\\/g, '/')]?.items || [];
+        const entry = await loadFolderCache(dirPath);
+        const items = (entry && Array.isArray(entry.items)) ? entry.items : [];
         const offlinePaths = await getOfflineCloudPaths(items.map((item) => item.path));
         return items.filter((item) => !offlinePaths.has(item.path));
     });
@@ -220,9 +256,7 @@ function registerScannerHandlers(ipcMain) {
             const exclusions = (settings.globExclusions || []).map(globToRegex);
             const files = await findVideosAsync(dirPath, exclusions, dirPath);
             const items = await _processFileNodes(files, new Set(files.map(file => file.toLowerCase())), dirPath);
-            const cache = await loadCache();
-            cache[dirPath.toLowerCase().replace(/\\/g, '/')] = { timestamp: Date.now(), items };
-            await saveCache(cache);
+            await saveFolderCache(dirPath, items);
             return items;
         } catch (error) {
             console.error('[scanner] Scan failed:', error.message);

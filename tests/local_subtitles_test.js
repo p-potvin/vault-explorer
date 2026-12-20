@@ -27,6 +27,16 @@ try {
     assert.equal(ordered[0].lang, 'fr');
     assert.equal(ordered[1].lang, 'und');
     assert.deepEqual(ordered.slice(2).map(item => item.lang), ['en', 'ja']);
+    // no language in the file name: the video's sidecar mainLanguage, still the 'original' track
+    fs.writeFileSync(path.join(tempDir, 'episode.mkv.json'), JSON.stringify({ schema: 2, languages: 'es,en', mainLanguage: 'es' }));
+    const withSpoken = findLocalSidecars(video);
+    const plain = withSpoken.find(item => /episode\.vtt$/i.test(item.path));
+    assert.equal(plain.lang, 'es');
+    assert.equal(plain.label, parseLanguageToken('es').label);
+    assert.equal(plain.isOriginal, true);
+    assert.equal(withSpoken.find(item => /episode\.en\.vtt$/i.test(item.path)).isOriginal, false);
+    assert.equal(orderSidecars(withSpoken, 'original')[0], plain);
+    assert.equal(orderSidecars(withSpoken, 'fr')[1], plain);
     console.log('local subtitles: ok');
 } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });

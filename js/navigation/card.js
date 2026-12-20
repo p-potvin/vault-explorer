@@ -102,7 +102,7 @@ function createCardElement(item, index) {
     } else {
         const thumbSrc = item.isStreaming ? item.thumbnail : (window.sanitizePath(item.thumbnail) || 'data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="%23333"/><text x="50%" y="50%" fill="%23777" font-family="sans-serif" font-size="14" text-anchor="middle">NO THUMB</text></svg>');
         const durationStr = (item.duration && item.duration > 0) ? window.formatDuration(item.duration) : '';
-        thumbHtml = `<img class="thumbnail" loading="lazy" src='${thumbSrc}' alt="${window.escapeHtml(item.name)} thumbnail">
+        thumbHtml = `<img class="thumbnail" loading="lazy" decoding="async" src='${thumbSrc}' alt="${window.escapeHtml(item.name)} thumbnail">
                   <div class="duration-badge" style="display: ${durationStr ? 'block' : 'none'};">${durationStr}</div>`;
     }
 
@@ -268,8 +268,8 @@ function createCardElement(item, index) {
         else if (e.key === 'Escape') { input.value = item.name; input.blur(); }
     });
 
-    // Async Duration Extract
-    if (item.type === 'video') {
+    // Async duration read, only when the scan / sidecar gave none: it opens the whole file in a hidden <video>.
+    if (item.type === 'video' && !(item.duration > 0)) {
         requestAnimationFrame(() => {
             let tmp = document.createElement('video');
             tmp.preload = "metadata";

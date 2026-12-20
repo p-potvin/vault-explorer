@@ -628,7 +628,7 @@ async function loadActiveSubtitles(videoPath) {
                 const subLang = sub.lang || '';
                 const subLabel = sub.label || '';
 
-                if (prefLang === 'original' && subLabel.toLowerCase() === 'original') {
+                if (prefLang === 'original' && (sub.isOriginal || subLabel.toLowerCase() === 'original')) {
                     bestSub = sub;
                     break;
                 } else if (prefLang !== 'und' && subLang.toLowerCase() === prefLang.toLowerCase()) {
