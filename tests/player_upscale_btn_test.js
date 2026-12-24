@@ -68,7 +68,7 @@ async function run() {
     assert.ok(bounds.spanLeft >= bounds.svgLeft, 'Icon and text must sit horizontally side by side (not 2 rows)');
 
     // Capture visual proof of the player right controls toolbar
-    const screenshotPath = 'C:\\Users\\Administrator\\.gemini\\antigravity-ide\\brain\\88e43982-a925-4a65-98fe-b2ae548d7619\\player_upscale_btn_single_row.png';
+    const screenshotPath = require('path').join(require('os').tmpdir(), 'vault-explorer-player-controls.png');
     const toolbar = win.locator('#player-right-controls');
     if (await toolbar.count() > 0) {
         await toolbar.screenshot({ path: screenshotPath });

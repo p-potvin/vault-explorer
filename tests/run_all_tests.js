@@ -34,6 +34,7 @@ const testSuites = [
     { name: 'Virtual Folders Hydration & Launch Intent Suite', script: 'tests/virtual_folders_hydration_and_launch_intent_test.js' },
     { name: 'Packaged PowerShell, Titlebar Zoom & PiP Icons Regression', script: 'tests/packaged_pwsh_titlebar_pip_test.js' },
     { name: 'Folder Scroll Memory (Session-Only) Regression', script: 'tests/folder_scroll_memory_test.js' },
+    { name: 'Build Stamp Leaves package.json Alone', script: 'tests/stamp_build_test.js' },
     { name: 'Dist Cleanup & Artifact Management', script: 'tests/cleanup_dist_test.js' }
 ];
 
@@ -43,6 +44,7 @@ console.log('===============================================================\n')
 
 let passed = 0;
 let failed = 0;
+const failures = [];
 const startTime = Date.now();
 
 for (let i = 0; i < testSuites.length; i++) {
@@ -64,7 +66,7 @@ for (let i = 0; i < testSuites.length; i++) {
     } catch (err) {
         failed++;
         console.error(`✗ [FAIL] ${suite.name} failed with exit code ${err.status}\n`);
-        break;
+        failures.push(suite.name);     // the rest still runs: one report names every failure
     }
 }
 
@@ -76,6 +78,7 @@ if (failed === 0) {
     process.exit(0);
 } else {
     console.error(` TEST SUITE FAILED: ${passed} passed, ${failed} failed in ${totalTime}s`);
+    failures.forEach((name) => console.error(`   ✗ ${name}`));
     console.log('===============================================================');
     process.exit(1);
 }

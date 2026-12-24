@@ -7,7 +7,7 @@ async function runTests() {
     console.log('    VAULT EXPLORER COMPREHENSIVE AUTOMATED TEST SUITE  ');
     console.log('======================================================\n');
 
-    const appPath = 'C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer';
+    const appPath = require('path').resolve(__dirname, '..');
 
     console.log('[Test Setup] Launching Vault Explorer application...');
     const electronApp = await electron.launch({

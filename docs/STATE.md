@@ -1,6 +1,6 @@
 # vault-explorer — state
 Owner: agents
-Last updated: Tue, 15 Dec 2026 18:40 (Claude Opus 5.5, cloud session)
+Last updated: Thu, 24 Dec 2026 15:50 (Claude Opus 5.6, laptop)
 
 ## Mandate
 The Windows desktop file manager and video player for the local media vault. Music lives in vault-music,
@@ -8,32 +8,29 @@ streaming in vault-streaming, the photo library in vault-photos. michael, Sat 12
 dead code: that also includes the old music tab and what is now vault-streaming, if any of that code remains".
 
 ## Live now
-- Version 4.3.0 once the Photos tab removal merges (4.2.0 before). Desktop app on Clopeux-Desktop, packaged with
-  `npm run dist`; no server.
+- Version 4.4.8. Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
+  `dist\win-unpacked\vault-explorer.exe`, so an update is live after `git pull` and `npm run dist` there, with the app
+  closed. The build stamps `build-info.json` and never edits `package.json`: versions change in pull requests.
 - Tabs: Files, Debrids. The image viewer and photo editor open from the Files tab. Tests: `node tests/run_all_tests.js`
   (Playwright + Electron; in a Linux cloud box run them under `xvfb-run` with `ELECTRON_DISABLE_SANDBOX=1`).
-- Test runs on Linux (cloud, Sat 12 Dec 2026): these fail for environment reasons, before and after the cleanup:
-  settings_and_error_handling and refactor_smoke (hardcoded Windows `cwd`), video_double_click_and_playback (no HEVC
-  decoder), nvencc_studio_and_separate (needs NVEncC64.exe), packaged_pwsh_titlebar_pip (needs a packaged build).
+- The suite runs to its end and names every failure. Without the hardware these fail (laptop, Linux):
+  video_double_click_and_playback (no HEVC decoder), nvencc_studio_and_separate (needs NVEncC64.exe); on Linux also
+  packaged_pwsh_titlebar_pip (needs a packaged build).
 
 ## In flight
 - None.
 
 ## Next actions
-1. After the Photos tab removal merges: pull `main` on Clopeux-Desktop (owed; the cloud session can't reach it).
-2. Images' "Add to folder" (card.js, card-events.js, keybindings.js) still lists photo albums, which have no view now:
+1. Images' "Add to folder" (card.js, card-events.js, keybindings.js) still lists photo albums, which have no view now:
    hide it for images or point it at vault-photos.
-3. Make `settings_and_error_handling_test.js` and `refactor_smoke_test.js` launch from the repo folder instead of a
-   hardcoded `C:\Users\Administrator\...` path.
-4. `js/navigation/card.js` still calls `window.showMediaDetails` for `isStreaming` items; nothing defines it since the
-   Streaming tab left. Debrids items set `isStreaming`, so check what a Debrids click should do before removing it.
-5. Issue #37: the tooltip hides on mouse-out and never takes focus; check and close or finish.
-6. Favorites shows only the favorited videos, and locks them (moving becomes copying) (ROADMAP 2).
-7. Keyboard shortcut mapper (TASKS 2.8).
-8. Manual GUI check of the subtitles/AI cleanup (`.codex/subtitles-ai-cleanup/plan.md` phase 5).
-9. Semantic features (Ask bar over transcripts, identity search) per PLAN-20261122-SEMANTIC §5; large, needs
+2. `js/navigation/card.js` still calls `window.showMediaDetails` for `isStreaming` items; nothing defines it since the
+   Streaming tab left.
+3. Favorites shows only the favorited videos, and locks them (moving becomes copying) (ROADMAP 2).
+4. Keyboard shortcut mapper (TASKS 2.8).
+5. Manual GUI check of the subtitles/AI cleanup (`.codex/subtitles-ai-cleanup/plan.md` phase 5).
+6. Semantic features (Ask bar over transcripts, identity search) per PLAN-20261122-SEMANTIC §5; large, needs
    vault-raggae.
-10. ML-KEM file encryption (ROADMAP, low priority) if michael still wants encryption here.
+7. ML-KEM file encryption (ROADMAP, low priority) if michael still wants encryption here.
 
 ## Operator asks
 - Debrids tab: an M3U browser for the debrid pipeline's playlists. vault-streaming has no M3U browser, so it stayed.
@@ -52,6 +49,11 @@ dead code: that also includes the old music tab and what is now vault-streaming,
 - Sat 12 Dec 2026, agents (same approval, survey item E4): the "Encrypt File" action was removed (AES-256-CBC with no
   integrity check, scrypt N=1024, whole file in memory, deleted the original). "Decrypt File" stays so old `.enc`
   files open; it now keeps the `.enc` copy and never overwrites an existing file.
+
+- Thu 24 Dec 2026, agents: the five December stashes on Clopeux-Desktop were read and kept. Each is the version line a
+  build used to rewrite; one also has submodule pointers that are already on main and two drafts of the logo that main
+  replaced, another a `package.json.bak`. Nothing to merge. `claude/perf-languages` equals main (#82).
+- Issue #37 (tooltip) is closed.
 
 ## Ideas
 - Share clips straight from the clip exporter (DESIGN.md non-goal note).

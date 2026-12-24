@@ -5,7 +5,7 @@ async function run() {
     console.log('=== VAULT EXPLORER TOOLTIP BEHAVIOR TEST ===\n');
 
     const electronApp = await electron.launch({
-        cwd: 'C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer',
+        cwd: require('path').resolve(__dirname, '..'),
         args: ['.'],
     });
 

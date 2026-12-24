@@ -15,6 +15,7 @@ async function run() {
     await new Promise(r => setTimeout(r, 3000));
 
     const win = electronApp.windows()[0];
+    await win.waitForFunction(() => typeof window.showPromptDialog === 'function' && typeof window.playItem === 'function');
     const testClip = path.resolve(__dirname, 'test_clip.mp4');
 
     // 1. Verify default volume is 1.0
