@@ -21,7 +21,7 @@ console.log('✓ [PASS] how a sentence is read');
 const reply = (status, body) => ({ ok: status < 400, status, json: async () => body });
 function gateway(routes) {
     const asked = [];
-    const ask = createAsk({ base: 'http://gw', exists: async (p) => Boolean(p) && !p.includes('gone'), fetchImpl: async (url) => {
+    const ask = createAsk({ base: 'http://gw/', exists: async (p) => Boolean(p) && !p.includes('gone'), fetchImpl: async (url) => {
         const u = new URL(url);
         asked.push([u.pathname, Object.fromEntries(u.searchParams)]);
         const r = routes[u.pathname];

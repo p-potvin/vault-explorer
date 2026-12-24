@@ -2197,3 +2197,4 @@ body.ask-open #file-grid, body.ask-open #favorites-grid { display: none !importa
 .ask-hit-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ask-hit-name, .ask-hit-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 13px; color: var(--vault-text); }
 .ask-hit-text { font-size: 12px; font-weight: 400; color: var(--vault-slate); }
+@media (max-width: 900px) { .toolbar { flex-wrap: wrap; } }

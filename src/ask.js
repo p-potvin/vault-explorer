@@ -41,6 +41,7 @@ function distinct(items) {
 }
 
 function createAsk({ base, fetchImpl = fetch, exists = videoExists } = {}) {
+    base = String(base).replace(/\/+$/, '');
     let offlineUntil = 0;
     const missingUntil = new Map();
 
