@@ -20,10 +20,15 @@ const FILM_GENRES = new Set(['action', 'adventure', 'animation', 'biography', 'c
     'reality-tv', 'game-show', 'talk-show', 'news', 'sci-fi & fantasy', 'soap', 'talk', 'war & politics', 'short']);
 
 const SCHEMA = `CREATE TABLE IF NOT EXISTS catalog_matches (
-  item_id TEXT PRIMARY KEY, checked_at TEXT NOT NULL, general INTEGER NOT NULL DEFAULT 0, key TEXT, attrs TEXT);`;
+  item_id TEXT PRIMARY KEY, version TEXT NOT NULL, checked_at TEXT NOT NULL, general INTEGER NOT NULL DEFAULT 0, key TEXT, attrs TEXT);`;
 
 const parse = (s) => { try { return JSON.parse(s) || {}; } catch { return {}; } };
 const sleep = (ms) => new Promise((resolve) => { const t = setTimeout(resolve, ms); if (t.unref) t.unref(); });
+
+/** The file a match was made for: another file put at the same path is another item, and is checked again. */
+function fileVersion(row) {
+    return row.path ? `${row.size_bytes || ''}|${parse(row.attrs).mtime || ''}` : '';
+}
 
 /** Whether the catalog's answer is this item beyond doubt. `tmdb`: the id a streamed title was opened with.
  *  `checkedFile`: the media index has the file and does not identify it as anything else. */
@@ -113,9 +118,10 @@ function ensureTable(db) {
 async function matchItems(db, { base, fetchImpl = fetch, wait = sleep, stopped = () => false, now = Date.now() } = {}) {
     ensureTable(db);
     const since = new Date(now - RECHECK_DAYS * 86400000).toISOString();
-    const rows = db.prepare(`SELECT i.item_id, i.title, i.path, i.duration_s, i.ext_ids, i.attrs FROM items i
-        LEFT JOIN catalog_matches m ON m.item_id = i.item_id WHERE m.item_id IS NULL OR m.checked_at < ?`).all(since);
-    const save = db.prepare(`INSERT OR REPLACE INTO catalog_matches (item_id, checked_at, general, key, attrs) VALUES (?, ?, ?, ?, ?)`);
+    const rows = db.prepare(`SELECT i.item_id, i.title, i.path, i.duration_s, i.size_bytes, i.ext_ids, i.attrs, m.version, m.checked_at
+        FROM items i LEFT JOIN catalog_matches m ON m.item_id = i.item_id`).all()
+        .filter((r) => r.version === null || r.checked_at < since || r.version !== fileVersion(r));
+    const save = db.prepare(`INSERT OR REPLACE INTO catalog_matches (item_id, version, checked_at, general, key, attrs) VALUES (?, ?, ?, ?, ?, ?)`);
     let checked = 0;
     for (let i = 0; i < rows.length && !stopped(); i += BATCH) {
         if (i) await wait(BATCH_WAIT_MS);
@@ -137,7 +143,7 @@ async function matchItems(db, { base, fetchImpl = fetch, wait = sleep, stopped =
             const answer = results[row.item_id];
             const general = !(file && file.other) && certainTitle(answer, {
                 tmdb: parse(row.ext_ids).tmdb || null, durationS: row.duration_s, checkedFile: Boolean(file && file.known) });
-            save.run(row.item_id, new Date(now).toISOString(), general ? 1 : 0, general ? titleKey(answer.item) : null,
+            save.run(row.item_id, fileVersion(row), new Date(now).toISOString(), general ? 1 : 0, general ? titleKey(answer.item) : null,
                 JSON.stringify(general ? titleAttrs(answer.item) : file ? file.attrs : {}));
             checked += 1;
         }
@@ -145,4 +151,4 @@ async function matchItems(db, { base, fetchImpl = fetch, wait = sleep, stopped =
     return checked;
 }
 
-module.exports = { matchItems, certainTitle, lookupName, titleAttrs, titleKey, ensureTable };
+module.exports = { matchItems, certainTitle, lookupName, titleAttrs, titleKey, ensureTable, fileVersion };

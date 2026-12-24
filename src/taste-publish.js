@@ -38,6 +38,7 @@ function createPublisher({ db, base, fetchImpl = fetch, wait = (ms) => new Promi
     async function send(profile) {
         const res = await fetchImpl(`${base}/v1/taste-profiles/${profile.app}/${profile.profile}`, { method: 'PUT',
             headers: { 'content-type': 'application/json', 'x-vw-project': 'vault-explorer' },
+            redirect: 'error',            // it goes to this PC or nowhere
             body: JSON.stringify(profile), signal: AbortSignal.timeout(10000) });
         if (!res.ok) throw new Error(`taste store: ${res.status}`);
         const { group } = await res.json().catch(() => ({}));

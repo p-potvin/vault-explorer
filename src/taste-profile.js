@@ -8,6 +8,8 @@
 // Weights, half-life and the anti-taste formula are the template's. "Available" is what the app has opened: a value
 // needs MIN_EXPOSURE items before low watching counts against it.
 
+const { fileVersion } = require('./taste-catalog');
+
 const HALF_LIFE_DAYS = 180;
 const MIN_EXPOSURE = 15;
 const WEIGHTS = {
@@ -89,8 +91,8 @@ function markWeight(mark) {
 function buildProfile(db, { profile = 'default', now = Date.now() } = {}) {
     const general = profile === 'general';
     const fields = general ? SHARED_FIELDS : [...SHARED_FIELDS, ...LOCAL_FIELDS];
-    const rows = db.prepare('SELECT item_id, path, duration_s, attrs FROM items').all();
-    const matches = new Map(db.prepare('SELECT item_id, general, key, attrs FROM catalog_matches').all().map((m) => [m.item_id, m]));
+    const rows = db.prepare('SELECT item_id, path, duration_s, size_bytes, attrs FROM items').all();
+    const matches = new Map(db.prepare('SELECT item_id, version, general, key, attrs FROM catalog_matches').all().map((m) => [m.item_id, m]));
     const alias = legacyAliases(rows);
     const canonical = (id) => alias.get(id) || id;
 
@@ -99,7 +101,8 @@ function buildProfile(db, { profile = 'default', now = Date.now() } = {}) {
     for (const row of rows) {
         const id = canonical(row.item_id);
         if (id !== row.item_id) continue;
-        const match = matches.get(id);
+        const found = matches.get(id);
+        const match = found && found.version === fileVersion(row) ? found : null;     // another file at that path since
         if (general && !(match && match.general === 1 && match.key)) continue;
         const attrs = { ...(match ? parse(match.attrs, {}) : {}) };
         if (!general) {
