@@ -85,29 +85,20 @@ async function run() {
             });
             seekArea.dispatchEvent(moveEvent);
 
-            // Wait for seek and render
-            await new Promise(r => setTimeout(r, 200));
-
-            // Check if canvas has non-black pixel content
-            let hasPixels = false;
+            // Wait for the seek and the drawing: up to 5 s on a busy machine
             let pixelSample = [];
-            try {
-                const ctx = seekPreview.getContext('2d');
-                const imgData = ctx.getImageData(0, 0, seekPreview.width, seekPreview.height);
-                for (let i = 0; i < imgData.data.length; i += 4) {
-                    const r = imgData.data[i];
-                    const g = imgData.data[i + 1];
-                    const b = imgData.data[i + 2];
-                    const a = imgData.data[i + 3];
-                    if (a > 0 && (r > 0 || g > 0 || b > 0)) {
-                        hasPixels = true;
-                        pixelSample = [r, g, b, a];
+            const ctx = seekPreview.getContext('2d');
+            for (let tries = 0; tries < 50 && !pixelSample.length; tries++) {
+                await new Promise(r => setTimeout(r, 100));
+                const { data } = ctx.getImageData(0, 0, seekPreview.width, seekPreview.height);
+                for (let i = 0; i < data.length; i += 4) {
+                    if (data[i + 3] > 0 && (data[i] > 0 || data[i + 1] > 0 || data[i + 2] > 0)) {
+                        pixelSample = [...data.slice(i, i + 4)];
                         break;
                     }
                 }
-            } catch (err) {
-                console.error('Canvas error:', err);
             }
+            const hasPixels = pixelSample.length > 0;
 
             return {
                 previewDisplay: seekPreview.style.display,

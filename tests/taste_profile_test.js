@@ -69,6 +69,7 @@ const answers = { 'birthday 2021.mp4': { item: film({ title: 'Birthday' }), pars
     'Dune (2021)': { item: film(), parsed: parsed() }, 'Nobody Knows (1978)': { item: null, parsed: parsed() } };
 const reply = (status, body) => ({ ok: status < 400, status, json: async () => body });
 const fetchImpl = async (url, opts = {}) => {
+    if (opts.method === 'PUT') assert.equal(opts.redirect, 'error');
     calls.push({ url, body: opts.body ? JSON.parse(opts.body) : null });
     if (mode === 'down') throw new Error('ECONNREFUSED');
     if (url.endsWith('/v1/resolve/batch')) {
@@ -139,6 +140,15 @@ const base = 'http://127.0.0.1:1';
     assert.deepEqual(p.hard_filters, [{ target: 'folder', value: 'G:\\Films' }]);
     assert.deepEqual(buildProfile(db, { profile: 'general' }).hard_filters, []);
     console.log('✓ [PASS] anti-taste: inferred is mild, "not for me" is final');
+
+    // another file at an approved path is not that film until it is checked
+    const films = () => Object.values(buildProfile(db, { profile: 'general' }).counts)[1];
+    const before = films();
+    history.record({ items: [{ ...local(FILM, 2160, 90), size_bytes: 5 }] });
+    assert.equal(films(), before - 1);
+    await matchItems(db, { base, wait, fetchImpl });
+    assert.equal(films(), before - 1, 'ninety seconds is not the film');
+    console.log('✓ [PASS] a replaced file loses the match');
 
     // the gateway is on another machine, or files a profile under the wrong group: nothing (more) is sent
     calls.length = 0;
