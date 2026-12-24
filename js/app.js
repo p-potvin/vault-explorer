@@ -17,6 +17,7 @@ function setLanguage(lang) {
     filterType.options[3].text = window.translations[lang].allFiles;
 
     el('search-box').placeholder = window.translations[lang].searchPlaceholder;
+    window.askLanguage();
     if (el('btn-new-folder')) el('btn-new-folder').title = window.translations[lang].addFolder;
     el('btn-refresh').title = window.translations[lang].refresh;
     if (el('sort-label')) el('sort-label').innerText = window.translations[lang].sortLabel;
@@ -327,6 +328,7 @@ async function initApp() {
     window.initSettingsListeners();
     window.initTabListeners();
     window.initNavigationListeners();
+    window.initAsk();
     window.initKeybindingsAndFolderListeners();
     // Catalog and livestream surfaces were extracted out of this app.
 

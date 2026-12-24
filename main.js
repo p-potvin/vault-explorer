@@ -830,6 +830,9 @@ if (process.env.VAULT_EXPLORER_E2E !== '1' && tasteHistory.database()) {
     app.on('will-quit', tastePublisher.stop);
 }
 
+// The Ask bar's searches (vault-raggae on this PC)
+require('./src/ask').registerAskHandlers(ipcMain, { base: process.env.RAGGAE_URL || 'http://127.0.0.1:8750' });
+
 // Register Clip Handler
 registerClipHandler(ipcMain);
 

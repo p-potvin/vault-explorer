@@ -31,7 +31,7 @@
             duration_s: typeof itm.duration === 'number' ? itm.duration : null,
             attrs: { folder: dirOf(itm.path), ext: extOf(itm.path), mtime: itm.mtime || null,
                      width: itm.width || null, height: itm.height || null, enhanced: !!itm.enhancedPath },
-            context: context || 'folder',
+            context: context || itm.openedFrom || 'folder',
         };
     }
 

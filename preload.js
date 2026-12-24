@@ -29,6 +29,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   pasteFiles: (data) => ipcRenderer.invoke('paste-files', data),
   zipSelection: (data) => ipcRenderer.invoke('zip-selection', data),
   getFileProperties: (p) => ipcRenderer.invoke('get-file-properties', p),
+  // Ask bar (src/ask.js): one call per section
+  askSection: (name, query) => ipcRenderer.invoke('ask:section', name, query),
+  askTitleFiles: (title) => ipcRenderer.invoke('ask:title-files', title),
   getTitleInfo: (p) => ipcRenderer.invoke('get-title-info', p),
   raggaeUrl: process.env.RAGGAE_URL || 'http://127.0.0.1:8750',
   getFolderSizeSmart: (dirPath, fileCount) => ipcRenderer.invoke('get-folder-size-smart', dirPath, fileCount),

@@ -21,6 +21,8 @@ const testSuites = [
     { name: 'Preview Candidate Acceptance', script: 'tests/preview_candidate_acceptance_test.js' },
     { name: 'Preview Thumbnail Survives WebM Failure', script: 'tests/preview_thumbnail_survives_webm_failure_test.js' },
     { name: 'Settings Modal & Player Error E2E Suite', script: 'tests/settings_and_error_handling_test.js' },
+    { name: 'Ask Bar Searches', script: 'tests/ask_test.js' },
+    { name: 'Ask Bar E2E', script: 'tests/ask_e2e_test.js' },
     { name: 'Clips Sub-Tab E2E', script: 'tests/clips_tab_e2e_test.js' },
     { name: 'Scene Markers & Clip Dialog Contrast E2E', script: 'tests/scene_markers_e2e_test.js' },
     { name: 'Video Double Click & Playback E2E', script: 'tests/video_double_click_and_playback_test.js' },
