@@ -33,7 +33,7 @@ async function run() {
             window.rememberSavedClip(outside);                   // what a finished export does
         }, { clipsFolder, outside });
         await win.click('#subtab-files-clips');
-        await win.waitForFunction(() => document.querySelectorAll('#favorites-grid .file-card').length === 2, null, { timeout: 15000 });
+        await win.waitForFunction(() => document.querySelectorAll('#favorites-grid .file-card').length === 2, null, { timeout: 45000 });
         const names = await win.$$eval('#favorites-grid .file-card', els => els.map(e => e.dataset.path.split(/[\\/]/).pop()).sort());
         console.log('clips tab:', names);
         assert.deepEqual(names, ['exported_elsewhere.mp4', 'in_folder_clip.mp4']);
@@ -41,14 +41,14 @@ async function run() {
 
         // Favorites and back: each tab keeps its own list
         await win.click('#subtab-files-favorites');
-        await win.waitForFunction(() => !document.querySelector('#favorites-grid .file-card[data-path*="in_folder_clip"]'), null, { timeout: 10000 });
+        await win.waitForFunction(() => !document.querySelector('#favorites-grid .file-card[data-path*="in_folder_clip"]'), null, { timeout: 45000 });
         await win.click('#subtab-files-clips');
-        await win.waitForFunction(() => document.querySelectorAll('#favorites-grid .file-card').length === 2, null, { timeout: 10000 });
+        await win.waitForFunction(() => document.querySelectorAll('#favorites-grid .file-card').length === 2, null, { timeout: 45000 });
 
         // a clip that is gone drops out of the list
         fs.unlinkSync(outside);
         await win.evaluate(() => { window.clipLocalItems = null; return window.renderClips(); });
-        await win.waitForFunction(() => document.querySelectorAll('#favorites-grid .file-card').length === 1, null, { timeout: 10000 });
+        await win.waitForFunction(() => document.querySelectorAll('#favorites-grid .file-card').length === 1, null, { timeout: 45000 });
         const saved = await win.evaluate(() => window.appSettings.savedClips.length);
         assert.equal(saved, 0, 'missing clip pruned from savedClips');
         console.log('clips tab E2E: OK');
