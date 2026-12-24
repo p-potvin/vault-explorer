@@ -150,6 +150,15 @@ const base = 'http://127.0.0.1:1';
     assert.equal(films(), before - 1, 'ninety seconds is not the film');
     console.log('✓ [PASS] a replaced file loses the match');
 
+    // a file the media index cannot answer for does not hold the others back, and is asked again
+    history.record({ items: [local('G:\\Odd\\broken.mp4', 720, 60), local('G:\\Odd\\fine.mp4', 720, 60)] });
+    const odd = () => db.prepare("SELECT count(*) AS n FROM catalog_matches WHERE item_id LIKE '%Odd%'").get().n;
+    await matchItems(db, { base, wait, fetchImpl: async (url, o) => (url.includes('broken') ? reply(500, {}) : fetchImpl(url, o)) });
+    assert.equal(odd(), 1);
+    await matchItems(db, { base, wait, fetchImpl });
+    assert.equal(odd(), 2);
+    console.log('✓ [PASS] one unreadable file does not stop the round');
+
     // the gateway is on another machine, or files a profile under the wrong group: nothing (more) is sent
     calls.length = 0;
     await createPublisher({ db, base: 'http://100.64.0.1:8750', fetchImpl, wait }).run();

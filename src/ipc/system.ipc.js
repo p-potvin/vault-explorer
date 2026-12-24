@@ -50,7 +50,7 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
                     label: f.label || f.name,
                     click: () => once(`add-to-folder:${f.id || f.name}`)
                   }))
-                : [{ label: 'No virtual folders created', enabled: false }];
+                : [{ label: 'No collections yet', enabled: false }];
                        if (item.isMultiSelect) {
                 const selected = item.selectedItems || [];
                 const hasVideo = selected.some(s => s.type === 'video');
@@ -78,7 +78,7 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
 
                 templ = [
                     { label: 'Add to Favorites', click: () => once('toggle-favorite') },
-                    { label: 'Add Selection to Virtual Folder', submenu: folderSubmenu },
+                    ...(item.folders ? [{ label: 'Add Selection to Collection', submenu: folderSubmenu }] : []),
                     { type: 'separator' },
                     { label: 'Cut Selection', click: () => once('cut') },
                     { label: 'Copy Selection', click: () => once('copy') },
@@ -151,7 +151,6 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
                 }
 
                 const openActionLabel = item.type === 'image' ? 'Open in Image Viewer' : 'Open File';
-                const virtualFolderLabel = item.type === 'image' ? 'Add to Photo Album' : 'Add to Virtual Folder';
 
                 templ = [
                     {
@@ -171,7 +170,7 @@ function registerSystemIpc(ipcMain, settingsPath, loadSettings, saveSettings) {
                     { label: 'Show in Windows Explorer', click: () => { shell.showItemInFolder(item.path); once('show'); } },
                     { label: item.isFavorite ? 'Remove from Favorites' : 'Add to Favorites', click: () => once('toggle-favorite') },
                     // Audio files have no virtual folder since the Music tab (and its playlists) left this app.
-                    ...(item.type === 'audio' ? [] : [{ label: virtualFolderLabel, submenu: folderSubmenu }]),
+                    ...(item.folders ? [{ label: 'Add to Collection', submenu: folderSubmenu }] : []),
                     { type: 'separator' },
                     { label: 'Copy Path', click: () => { clipboard.writeText(item.path); once('copied'); } },
                     { label: 'Cut', click: () => once('cut') },

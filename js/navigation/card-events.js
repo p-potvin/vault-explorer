@@ -222,11 +222,10 @@ async function handleCardContextMenu(card, item, index) {
     const isStarred = (typeof window.isFavorite === 'function')
         ? window.isFavorite(item.path)
         : !!(window.appSettings && window.appSettings.favorites && window.appSettings.favorites.some(p => (p || '').replace(/\\/g, '/').toLowerCase() === (item.path || '').replace(/\\/g, '/').toLowerCase()));
-    const expectedType = (item.type === 'image') ? 'album'
-        : (item.type === 'audio') ? 'playlist'
-            : 'collection';
-    // Project vf folders of the matching type into the {name, parent, type} shape the native menu expects
-    const folderMenuList = (window.vf ? window.vf.list({ type: expectedType }) : []).map(f => ({
+    // Project the collections into the {name, parent, type} shape the native menu expects; null: the menu has no entry
+    // for them (images and audio go into none)
+    const targets = isMulti ? selectedItems : [item];
+    const folderMenuList = !targets.some(window.canAddToFolder) ? null : (window.vf ? window.vf.list({ type: 'collection' }) : []).map(f => ({
         id: f.id,
         name: f.name,
         type: f.type,
