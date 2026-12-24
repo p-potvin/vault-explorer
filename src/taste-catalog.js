@@ -90,7 +90,7 @@ async function fileInfo(path, { base, fetchImpl }) {
     const res = await fetchImpl(`${base}/v1/media/by-path?path=${encodeURIComponent(path)}`,
         { headers: HEADERS, signal: AbortSignal.timeout(4000) });
     if (res.status === 404) return { attrs: {}, known: false, other: false };
-    if (!res.ok) throw new Error(`media index: ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`media index: ${res.status}`), { status: res.status });
     const info = await res.json();
     const scene = info.scene || null;
     const people = [...names(scene && scene.performers), ...names(info.identities)];
@@ -139,7 +139,14 @@ async function matchItems(db, { base, fetchImpl = fetch, wait = sleep, stopped =
         for (const { row } of batch) {
             if (stopped()) break;
             let file = null;
-            if (row.path) { file = await fileInfo(row.path, { base, fetchImpl }); await wait(FILE_WAIT_MS); }
+            if (row.path) {
+                try {
+                    file = await fileInfo(row.path, { base, fetchImpl });
+                } catch (err) {
+                    if (!err.status) throw err;      // no gateway: the round ends here
+                    continue;                        // it cannot answer for this file: the others go on, this one next round
+                } finally { await wait(FILE_WAIT_MS); }
+            }
             const answer = results[row.item_id];
             const general = !(file && file.other) && certainTitle(answer, {
                 tmdb: parse(row.ext_ids).tmdb || null, durationS: row.duration_s, checkedFile: Boolean(file && file.known) });

@@ -16,6 +16,10 @@ window.observeImageThumb = function observeImageThumb(target, img, filePath) {
     imageThumbObserver.observe(target);
 };
 
+// Collections are the only folders with a view here. Albums (images) belong to vault-photos and playlists (audio) to
+// vault-music: the ones made before stay in the settings, but nothing more is offered to them.
+window.canAddToFolder = (item) => !['fakeFolder', 'audio', 'image'].includes(item.type);
+
 function createCardElement(item, index) {
     const card = document.createElement('div');
     card.className = 'file-card';
@@ -26,9 +30,7 @@ function createCardElement(item, index) {
         if (e.key === ' ' && document.getElementById('video-modal')?.style.display === 'flex') return;
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            if (item.isStreaming) {
-                if (typeof window.showMediaDetails === 'function') window.showMediaDetails(item.meta || item);
-            } else if (item.type === 'video') {
+            if (item.type === 'video') {
                 if (typeof window.playItem === 'function') window.playItem(index);
             } else if (item.type === 'fakeFolder') {
                 window.navigateTo(item.id, window.currentRealPath);
@@ -130,11 +132,8 @@ function createCardElement(item, index) {
     const t = window.translations[window.currentLang === 'fr' ? 'fr' : 'en'] || {};
 
     let plusBtnHtml = '';
-    // Audio gets no "+": playlists were the removed Music tab's (vault-music owns music now).
-    if (item.type !== 'fakeFolder' && item.type !== 'audio') {
-        let plusBtnTitle = "Add to Virtual Folder";
-        if (item.type === 'video' || item.type === 'encrypted') plusBtnTitle = window.currentLang === 'fr' ? "Ajouter à la Collection" : "Add to Collection";
-        else if (item.type === 'image') plusBtnTitle = window.currentLang === 'fr' ? "Ajouter à l'Album" : "Add to Album";
+    if (window.canAddToFolder(item)) {
+        const plusBtnTitle = window.currentLang === 'fr' ? "Ajouter à la Collection" : "Add to Collection";
 
         plusBtnHtml = `
            <button class="add-to-folder-btn" style="position: absolute; top: 6px; right: 6px; border: none; background: rgba(0,0,0,0.65); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999 !important; pointer-events: auto !important; padding: 0; margin: 0; outline: none; box-shadow: none; transition: background 0.2s; color: #ffffff;" title="${plusBtnTitle}" aria-label="Add to Virtual Folder">
@@ -313,9 +312,7 @@ function createCardElement(item, index) {
         thumbContainer.addEventListener('click', (e) => {
             if (e.target.closest('.star-btn') || e.target.closest('.file-checkbox') || e.target.closest('input')) return;
             e.stopPropagation();
-            if (item.isStreaming) {
-                if (typeof window.showMediaDetails === 'function') window.showMediaDetails(item.meta || item);
-            } else if (item.type === 'video') {
+            if (item.type === 'video') {
                 if (typeof window.playItem === 'function') window.playItem(index);
             } else if (item.type === 'image') {
                 if (typeof window.openImageViewer === 'function') {
@@ -332,9 +329,7 @@ function createCardElement(item, index) {
     }
 
     card.addEventListener('dblclick', () => {
-        if (item.isStreaming) {
-            if (typeof window.showMediaDetails === 'function') window.showMediaDetails(item.meta || item);
-        } else if (item.type === 'video') {
+        if (item.type === 'video') {
             if (typeof window.playItem === 'function') window.playItem(index);
         } else if (item.type === 'audio') {
             window.electronAPI.openFile(item.path);

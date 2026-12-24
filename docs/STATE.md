@@ -8,7 +8,7 @@ streaming in vault-streaming, the photo library in vault-photos. michael, Sat 12
 dead code: that also includes the old music tab and what is now vault-streaming, if any of that code remains".
 
 ## Live now
-- Version 4.6.0. Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
+- Version 4.6.1. Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
   `dist\win-unpacked\vault-explorer.exe`, so an update is live after `git pull` and `npm run dist` there, with the app
   closed. The build stamps `build-info.json` and never edits `package.json`: versions change in pull requests.
 - Taste: two minutes after the start, then every 30 minutes when something was played or marked, the app builds two
@@ -29,15 +29,11 @@ dead code: that also includes the old music tab and what is now vault-streaming,
 - None.
 
 ## Next actions
-1. Images' "Add to folder" (card.js, card-events.js, keybindings.js) still lists photo albums, which have no view now:
-   hide it for images or point it at vault-photos.
-2. `js/navigation/card.js` still calls `window.showMediaDetails` for `isStreaming` items; nothing defines it since the
-   Streaming tab left.
-3. Favorites shows only the favorited videos, and locks them (moving becomes copying) (ROADMAP 2).
-4. Keyboard shortcut mapper (TASKS 2.8).
-5. Manual GUI check of the subtitles/AI cleanup (`.codex/subtitles-ai-cleanup/plan.md` phase 5).
-6. Identities search (who is in this photo or video) per PLAN-20261122-SEMANTIC §5; large, needs vault-raggae.
-7. ML-KEM file encryption (ROADMAP, low priority) if michael still wants encryption here.
+1. Favorites shows only the favorited videos, and locks them (moving becomes copying) (ROADMAP 2).
+2. Keyboard shortcut mapper (TASKS 2.8).
+3. Manual GUI check of the subtitles/AI cleanup (`.codex/subtitles-ai-cleanup/plan.md` phase 5).
+4. Identities search (who is in this photo or video) per PLAN-20261122-SEMANTIC §5; large, needs vault-raggae.
+5. ML-KEM file encryption (ROADMAP, low priority) if michael still wants encryption here.
 
 ## Operator asks
 - Debrids tab: an M3U browser for the debrid pipeline's playlists. vault-streaming has no M3U browser, so it stayed.

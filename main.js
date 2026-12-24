@@ -189,7 +189,7 @@ function getLaunchIntentFromArgs(args, workingDirectory) {
 }
 
 function focusMainWindow() {
-    if (!mainWindow || mainWindow.isDestroyed()) return;
+    if (!mainWindow || mainWindow.isDestroyed() || process.env.VAULT_EXPLORER_E2E === '1') return;
     if (mainWindow.isMinimized()) mainWindow.restore();
     mainWindow.show();
     mainWindow.focus();
@@ -334,22 +334,26 @@ function createTray() {
  * Creates and configures the main application window, including bounded zoom controls, media request handling, close-to-tray behavior, cleanup, and the system tray.
  */
 function createWindow() {
+    // A test run is never shown: it neither covers the screen nor takes the focus from whoever is working there.
+    const testRun = process.env.VAULT_EXPLORER_E2E === '1';
     mainWindow = new BrowserWindow({
-        width: 1200, height: 800,
+        width: testRun ? 1600 : 1200, height: testRun ? 900 : 800,
+        show: !testRun,
         icon: path.join(__dirname, 'build', 'icon-drawn.ico'),
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
             nodeIntegration: false,
             contextIsolation: true,
             webSecurity: true,
-            autoplayPolicy: 'no-user-gesture-required'
+            autoplayPolicy: 'no-user-gesture-required',
+            offscreen: testRun
         },
         title: buildLabel,
         autoHideMenuBar: true,
         titleBarStyle: 'hidden',
         titleBarOverlay: { color: '#2f3241', symbolColor: '#B07CFF' }
     });
-    mainWindow.maximize();
+    if (!testRun) mainWindow.maximize();
 
     // Keep Ctrl+Plus, Ctrl+Minus, Ctrl+0, and Ctrl+wheel symmetric. Chromium's
     // default visual zoom can leave the window at a reduced scale after a
