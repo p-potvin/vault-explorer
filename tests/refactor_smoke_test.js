@@ -24,7 +24,7 @@ async function run() {
     console.log('=== VAULT EXPLORER REFACTOR SMOKE TEST ===\n');
 
     const electronApp = await electron.launch({
-        cwd: 'C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer',
+        cwd: require('path').resolve(__dirname, '..'),
         args: ['.'],
         env: { ...process.env, VAULT_EXPLORER_E2E: '1' },
     });

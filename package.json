@@ -1,11 +1,11 @@
 {
   "name": "vault-explorer",
-  "version": "4.4.6",
+  "version": "4.4.8",
   "description": "Re-discover the joys of browsing your files on a christmas morning or a rainy tuesday at work.",
   "main": "main.js",
   "scripts": {
     "start": "node scripts/start.js",
-    "predist": "node scripts/bump-version.js",
+    "predist": "node scripts/stamp-build.js",
     "dist": "electron-builder",
     "postdist": "node scripts/cleanup-dist.js",
     "test": "node tests/run_all_tests.js"

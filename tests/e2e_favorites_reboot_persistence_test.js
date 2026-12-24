@@ -9,7 +9,7 @@ async function runE2E() {
     console.log(' E2E REAL REBOOT PERSISTENCE TEST: FAVORITES & VIRTUAL FOLDERS  ');
     console.log('================================================================\n');
 
-    const appPath = 'C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer';
+    const appPath = require('path').resolve(__dirname, '..');
     const tempUserData = fs.mkdtempSync(path.join(os.tmpdir(), 've-persist-userdata-'));
     const tempVaultDir = fs.mkdtempSync(path.join(os.tmpdir(), 've-persist-vault-'));
 

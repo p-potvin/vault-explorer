@@ -5,7 +5,7 @@ async function run() {
     console.log('=== VAULT EXPLORER SETTINGS & PLAYER ERROR VERIFICATION ===\n');
 
     const electronApp = await electron.launch({
-        cwd: 'C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer',
+        cwd: require('path').resolve(__dirname, '..'),
         args: ['.'],
         env: { ...process.env, VAULT_EXPLORER_E2E: '1' },
     });
@@ -29,7 +29,7 @@ async function run() {
     console.log('[PASS] Settings panel opened');
 
     // Take targeted visual proof screenshot of the settings modal
-    const screenshotPath = 'C:\\Users\\Administrator\\.gemini\\antigravity-ide\\brain\\88e43982-a925-4a65-98fe-b2ae548d7619\\settings_save_button_header.png';
+    const screenshotPath = require('path').join(require('os').tmpdir(), 'vault-explorer-settings-header.png');
     await win.locator('#settings-panel').screenshot({ path: screenshotPath });
     console.log(`[PASS] Captured visual proof at ${screenshotPath}`);
 

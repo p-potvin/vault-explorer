@@ -18,7 +18,7 @@ async function run() {
     let electronApp;
     try {
         electronApp = await electron.launch({
-            cwd: 'C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer',
+            cwd: require('path').resolve(__dirname, '..'),
             args: ['.', '--prioritize-player', fixturePath],
             env: { ...process.env, VAULT_EXPLORER_E2E: '1' },
         });

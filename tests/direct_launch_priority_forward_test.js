@@ -26,14 +26,14 @@ async function run() {
     let primary;
     try {
         primary = await electron.launch({
-            cwd: 'C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer',
+            cwd: require('path').resolve(__dirname, '..'),
             args: ['.', userDataArg], env,
         });
         const page = await primary.context().waitForEvent('page');
         await page.waitForTimeout(1500);
 
         const secondary = spawn(electronBinary, [userDataArg, '.', '--prioritize-player', fixturePath], {
-            cwd: 'C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer',
+            cwd: require('path').resolve(__dirname, '..'),
             env,
             windowsHide: true,
         });

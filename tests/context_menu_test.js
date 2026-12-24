@@ -9,7 +9,7 @@ async function runContextMenuTests() {
     console.log(' VAULT EXPLORER CONTEXT MENU ACTIONS INTEGRATION TEST ');
     console.log('======================================================\n');
 
-    const appPath = 'C:\\Users\\Administrator\\Desktop\\Github Repos\\vault-explorer';
+    const appPath = require('path').resolve(__dirname, '..');
     const tempUserData = fs.mkdtempSync(path.join(os.tmpdir(), 've-test-userdata-'));
 
     console.log('[Test Setup] Launching Vault Explorer application...');
