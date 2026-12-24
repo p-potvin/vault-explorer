@@ -623,7 +623,7 @@ function initNavigationListeners() {
 
     el('path-display').addEventListener('click', async () => {
         const folderPath = await window.electronAPI.openDirectory();
-        if (folderPath) { loadDirectory('root', folderPath, false); window.showToast('Vault loaded: ' + folderPath, 'success'); }
+        if (folderPath) { window.loadDirectory('root', folderPath, false); window.showToast('Vault loaded: ' + folderPath, 'success'); }
     });
 
     // drag selection box logic

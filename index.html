@@ -39,6 +39,8 @@
   <script src="js/hover-card.js" defer></script>
   <script src="js/favorites.js" defer></script>
   <script src="js/navigation/tabs.js" defer></script>
+  <script src="js/ask-parse.js" defer></script>
+  <script src="js/ask.js" defer></script>
   <script src="js/navigation/keybindings.js" defer></script>
   <script src="js/navigation/idle.js" defer></script>
   <script src="js/photo-editor.js" defer></script>
@@ -146,6 +148,16 @@
       <button id="search-clear-btn"
         style="position:absolute; right:8px; background:transparent; border:none; color:var(--vault-slate); cursor:pointer; font-size:12px; display:none; align-items:center; justify-content:center; padding:0; width:16px; height:16px;"
         title="Clear Search"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
+    </div>
+
+    <!-- Ask bar: a sentence, answered by moments, subtitles and titles (js/ask.js) -->
+    <div id="ask-wrapper" class="ask-wrapper" role="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" aria-hidden="true">
+        <path d="M12.6 4.2 A5 5 0 1 1 8.2 5.6"/><path d="M5.2 12.3 A4.2 4.2 0 1 0 9.6 14.2"/><path d="M18.8 13.1 A4 4 0 1 1 15.4 13.6"/>
+      </svg>
+      <input type="text" id="ask-box" autocomplete="off" spellcheck="false" maxlength="300">
+      <button id="ask-clear-btn" type="button" hidden><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
     </div>
 
     <div
@@ -259,6 +271,9 @@
           Vault</button>
       </div>
     </div>
+
+    <!-- Answers of the Ask bar, in place of the files while it is open (body.ask-open) -->
+    <div id="ask-results" hidden></div>
 
     <!-- Persistent Favorites Tab Grid -->
     <div id="favorites-grid" class="file-grid" style="display:none;">

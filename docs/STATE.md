@@ -8,7 +8,7 @@ streaming in vault-streaming, the photo library in vault-photos. michael, Sat 12
 dead code: that also includes the old music tab and what is now vault-streaming, if any of that code remains".
 
 ## Live now
-- Version 4.5.1. Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
+- Version 4.6.0. Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
   `dist\win-unpacked\vault-explorer.exe`, so an update is live after `git pull` and `npm run dist` there, with the app
   closed. The build stamps `build-info.json` and never edits `package.json`: versions change in pull requests.
 - Taste: two minutes after the start, then every 30 minutes when something was played or marked, the app builds two
@@ -16,6 +16,9 @@ dead code: that also includes the old music tab and what is now vault-streaming,
   `vault-explorer/default` (everything, private) and `vault-explorer/general` (certain films and episodes only, under
   their TMDB or catalog id). The rule is `certainTitle` in `src/taste-catalog.js`; when it changes, raise `RULE`. Test runs never
   send. Explicit anti-taste stays empty until the app has a "Not for me" action: it only marks favourites today.
+- Ask bar, next to the file search (`js/ask.js`, `js/ask-parse.js`, `src/ask.js`): moments, subtitle lines, films and
+  series over vault-raggae; a video opens at the moment. It needs `/v1/moments/search`, `/v1/transcripts/search` and
+  `/v1/find`; a section whose route is missing is left out and named in the status line.
 - Tabs: Files, Debrids. The image viewer and photo editor open from the Files tab. Tests: `node tests/run_all_tests.js`
   (Playwright + Electron; in a Linux cloud box run them under `xvfb-run` with `ELECTRON_DISABLE_SANDBOX=1`).
 - The suite runs to its end and names every failure. Without the hardware these fail (laptop, Linux):
@@ -33,8 +36,7 @@ dead code: that also includes the old music tab and what is now vault-streaming,
 3. Favorites shows only the favorited videos, and locks them (moving becomes copying) (ROADMAP 2).
 4. Keyboard shortcut mapper (TASKS 2.8).
 5. Manual GUI check of the subtitles/AI cleanup (`.codex/subtitles-ai-cleanup/plan.md` phase 5).
-6. Semantic features (Ask bar over transcripts, identity search) per PLAN-20261122-SEMANTIC §5; large, needs
-   vault-raggae.
+6. Identities search (who is in this photo or video) per PLAN-20261122-SEMANTIC §5; large, needs vault-raggae.
 7. ML-KEM file encryption (ROADMAP, low priority) if michael still wants encryption here.
 
 ## Operator asks

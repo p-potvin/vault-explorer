@@ -373,7 +373,8 @@ function updateVolumeIconUI(vol) {
     }
 }
 
-async function playItem(idx, sourceItems = null) {
+// `startAt` (seconds): opens the video there (an Ask answer) instead of where it was left.
+async function playItem(idx, sourceItems = null, { startAt = null } = {}) {
     if (window.autoplayTimer) {
         clearInterval(window.autoplayTimer);
         window.autoplayTimer = null;
@@ -487,13 +488,15 @@ async function playItem(idx, sourceItems = null) {
     const btnPlay = el('btn-play');
     if (btnPlay) btnPlay.innerHTML = PAUSE_ICON_SVG;
 
-    const savedPos = (window.appSettings && window.appSettings.rememberPosition !== false &&
+    const fixedStart = startAt !== null;
+    const savedPos = fixedStart ? startAt : (window.appSettings && window.appSettings.rememberPosition !== false &&
         window.appSettings.playbackPositions && window.appSettings.playbackPositions[itm.path]) || 0;
+    if (window._restorePositionOnce) vp.removeEventListener('loadedmetadata', window._restorePositionOnce);
     if (savedPos > 0) {
-        const restoreOnce = () => {
-            if (savedPos < vp.duration - 3) {
+        const restoreOnce = window._restorePositionOnce = () => {
+            if (savedPos < vp.duration - (fixedStart ? 0 : 3)) {
                 vp.currentTime = savedPos;
-                window.showToast(`Resumed from ${window.formatDuration(savedPos)}`, 'success');
+                if (!fixedStart) window.showToast(`Resumed from ${window.formatDuration(savedPos)}`, 'success');
             }
             vp.removeEventListener('loadedmetadata', restoreOnce);
         };

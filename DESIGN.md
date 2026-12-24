@@ -107,6 +107,7 @@
   - `.top-tab` / `.sub-nav-pill` — capsule pills for primary and secondary navigation.
   - `.theme-trigger` — titlebar icon buttons (settings, language, theme).
   - `.toast-container` / `.toast` — bottom-right notification stack with success/error variants.
+  - Ask bar (`.ask-wrapper`, `.ask-chip`, `.ask-hit`) — a sentence box beside the file search; its answers take the grid's place, with removable "Read as" chips. No hover playback.
   - `.empty-state` — centered icon + heading + description + CTA button pattern.
   - Video player modal with `#custom-controls`, `#player-topbar`, seek bar, PiP overlay.
 - **New/changed components (per ROADMAP):**
