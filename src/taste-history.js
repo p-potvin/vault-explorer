@@ -258,6 +258,9 @@ function summary(days = 30) {
         events: db.prepare('SELECT count(*) AS n FROM events').get().n };
 }
 
+/** The open database (null before open), for the profile builder. */
+function database() { return db; }
+
 function close() {
     if (!db) return;
     try { stmts.endSession.run(nowIso(), session); db.close(); } catch { /* closing anyway */ }
@@ -271,5 +274,5 @@ function registerTasteHandlers(ipcMain, app, appName) {
     app.on('will-quit', close);
 }
 
-module.exports = { registerTasteHandlers, record, importLegacy, importWatchHistory, legacyRows, itemIdOf, summary, open, close,
+module.exports = { registerTasteHandlers, record, importLegacy, importWatchHistory, legacyRows, itemIdOf, summary, open, close, database,
     TEMPLATE_VERSION };

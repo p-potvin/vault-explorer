@@ -822,6 +822,13 @@ watchHistoryHandlers.registerWatchHistoryHandlers(ipcMain, app);
 // imported once, then kept as it is (continue watching still reads it)
 tasteHistory.registerTasteHandlers(ipcMain, app, 'vault-explorer');
 tasteHistory.importWatchHistory(watchHistoryHandlers.loadHistory);
+// Its profiles go to the shared taste store on this PC, in the background (src/taste-publish.js); never from a test run
+if (process.env.VAULT_EXPLORER_E2E !== '1' && tasteHistory.database()) {
+    const tastePublisher = require('./src/taste-publish').createPublisher({
+        db: tasteHistory.database(), base: process.env.RAGGAE_URL || 'http://127.0.0.1:8750' });
+    tastePublisher.start();
+    app.on('will-quit', tastePublisher.stop);
+}
 
 // Register Clip Handler
 registerClipHandler(ipcMain);

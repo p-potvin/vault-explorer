@@ -8,9 +8,14 @@ streaming in vault-streaming, the photo library in vault-photos. michael, Sat 12
 dead code: that also includes the old music tab and what is now vault-streaming, if any of that code remains".
 
 ## Live now
-- Version 4.4.8. Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
+- Version 4.5.0. Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
   `dist\win-unpacked\vault-explorer.exe`, so an update is live after `git pull` and `npm run dist` there, with the app
   closed. The build stamps `build-info.json` and never edits `package.json`: versions change in pull requests.
+- Taste: two minutes after the start, then every 30 minutes when something was played or marked, the app builds two
+  Taste Profiles from `vault-explorer-taste.db` and PUTs them to vault-raggae on loopback:
+  `vault-explorer/default` (everything, private) and `vault-explorer/general` (certain films and episodes only, under
+  their TMDB id). The rule is `certainTitle` in `src/taste-catalog.js`; when it changes, raise `RULE`. Test runs never
+  send. Explicit anti-taste stays empty until the app has a "Not for me" action: it only marks favourites today.
 - Tabs: Files, Debrids. The image viewer and photo editor open from the Files tab. Tests: `node tests/run_all_tests.js`
   (Playwright + Electron; in a Linux cloud box run them under `xvfb-run` with `ELECTRON_DISABLE_SANDBOX=1`).
 - The suite runs to its end and names every failure. Without the hardware these fail (laptop, Linux):
@@ -56,4 +61,5 @@ dead code: that also includes the old music tab and what is now vault-streaming,
 - Issue #37 (tooltip) is closed.
 
 ## Ideas
+- "Not for me" on a video or a folder: the taste profile already reads that mark, nothing sets it.
 - Share clips straight from the clip exporter (DESIGN.md non-goal note).
