@@ -1,6 +1,6 @@
 # vault-explorer — state
 Owner: agents
-Last updated: Thu, 24 Dec 2026 15:50 (Claude Opus 5.6, laptop)
+Last updated: Thu, 24 Dec 2026 18:15 (Claude Opus 5.6, laptop)
 
 ## Mandate
 The Windows desktop file manager and video player for the local media vault. Music lives in vault-music,
@@ -8,7 +8,7 @@ streaming in vault-streaming, the photo library in vault-photos. michael, Sat 12
 dead code: that also includes the old music tab and what is now vault-streaming, if any of that code remains".
 
 ## Live now
-- Version 4.6.1. Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
+- Version 4.6.2 (the pause icon is closed, without the gap of the shared set). Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
   `dist\win-unpacked\vault-explorer.exe`, so an update is live after `git pull` and `npm run dist` there, with the app
   closed. The build stamps `build-info.json` and never edits `package.json`: versions change in pull requests.
 - Taste: two minutes after the start, then every 30 minutes when something was played or marked, the app builds two
