@@ -1,6 +1,6 @@
 # vault-explorer — state
 Owner: agents
-Last updated: Sat, 26 Dec 2026 13:35 (Claude Opus 5.6: vaultnoir light look, 4.8.0)
+Last updated: Sat, 26 Dec 2026 13:21 (Claude Opus 5.6: vaultnoir light look, 4.8.0)
 
 ## Mandate
 The Windows desktop file manager and video player for the local media vault. Music lives in vault-music,
