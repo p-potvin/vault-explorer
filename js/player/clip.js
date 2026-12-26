@@ -1022,7 +1022,7 @@ function showClipEditingDialog(clipData) {
         button.innerHTML = `<span>${btn.name}</span><span style="font-size: 12px; opacity: 0.7;">${btn.description}</span>`;
         button.onclick = () => btn.action(clipData, button);
         button.onmouseenter = () => {
-            button.style.background = 'var(--vwr-raised)';
+            button.style.background = 'var(--vwr-hover)';
         };
         button.onmouseleave = () => {
             button.style.background = 'var(--vwr-raised)';

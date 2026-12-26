@@ -313,7 +313,7 @@ window.showVideoEnhancementDialog = function (item) {
             detail.style = 'font-size:12px; opacity:0.65; margin-left:24px; line-height:1.3;'; detail.innerText = opt.desc;
             card.appendChild(detail);
 
-            card.addEventListener('mouseenter', () => { card.style.background = 'color-mix(in srgb, var(--vwr-raised) 50%, transparent)'; card.style.borderColor = 'var(--vwr-violet)'; });
+            card.addEventListener('mouseenter', () => { card.style.background = 'var(--vwr-raised)'; card.style.borderColor = 'var(--vwr-violet)'; });
             card.addEventListener('mouseleave', () => { card.style.background = 'color-mix(in srgb, var(--vwr-raised) 50%, transparent)'; card.style.borderColor = 'var(--vwr-line)'; });
 
             optionsContainer.appendChild(card);

@@ -471,7 +471,7 @@ async function playItem(idx, sourceItems = null, { startAt = null } = {}) {
     if (tbTitle) {
         if (itm.enhancedPath) {
             const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:10px; height:10px; display:inline-block; vertical-align:middle; margin-left:4px; color:var(--vwr-violet);') : '';
-            tbTitle.innerHTML = `·  Playing: ${itm.name} ${magicIcon} <span style="font-size:12px; opacity:0.8;">[Enhanced]</span>`;
+            tbTitle.innerHTML = `·  Playing: ${window.escapeHtml(itm.name)} ${magicIcon} <span style="font-size:12px; opacity:0.8;">[Enhanced]</span>`;
         } else {
             tbTitle.textContent = `·  Playing: ${itm.name}`;
         }
@@ -1632,7 +1632,7 @@ function initPlayer() {
                     if (tbTitle) {
                         if (itm.enhancedPath) {
                             const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:10px; height:10px; display:inline-block; vertical-align:middle; margin-left:4px; color:var(--vwr-violet);') : '';
-                            tbTitle.innerHTML = `·  Playing: ${newName} ${magicIcon} <span style="font-size:12px; opacity:0.8;">[Enhanced]</span>`;
+                            tbTitle.innerHTML = `·  Playing: ${window.escapeHtml(newName)} ${magicIcon} <span style="font-size:12px; opacity:0.8;">[Enhanced]</span>`;
                         } else {
                             tbTitle.textContent = `·  Playing: ${newName}`;
                         }
