@@ -14,11 +14,11 @@ const { tokens } = JSON.parse(fs.readFileSync(path.join(DIR, 'tokens.json'), 'ut
 
 // What always lies over a video or a picture: it stays dark in the light look.
 const ON_MEDIA = [
-    '#video-modal', '#image-viewer-modal', '.file-card:not(.fake-folder) .thumbnail-container',
+    '#video-modal', '#image-viewer-modal', ':not(.fake-folder) > .thumbnail-container',
     '.favorite-star-btn', '.add-to-folder-btn', '.duration-badge', '.size-badge',
 ];
 
-const svg = (color, width, points) => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='${color.replace('#', '%23')}' stroke-width='${width}' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='${points}'/%3E%3C/svg%3E")`;
+const svg = (color, width, points) => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='${color.replaceAll('#', '%23')}' stroke-width='${width}' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='${points}'/%3E%3C/svg%3E")`;
 
 function colours(mode) {
     const n = tokens[mode].neutrals, s = tokens[mode].signals, a = tokens[mode].accents.red, amber = tokens[mode].accents.amber;

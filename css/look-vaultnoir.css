@@ -60,7 +60,7 @@
 /* over a video or a picture */
 :root[data-look="vaultnoir"] #video-modal,
 :root[data-look="vaultnoir"] #image-viewer-modal,
-:root[data-look="vaultnoir"] .file-card:not(.fake-folder) .thumbnail-container,
+:root[data-look="vaultnoir"] :not(.fake-folder) > .thumbnail-container,
 :root[data-look="vaultnoir"] .favorite-star-btn,
 :root[data-look="vaultnoir"] .add-to-folder-btn,
 :root[data-look="vaultnoir"] .duration-badge,

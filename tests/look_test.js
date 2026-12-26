@@ -35,7 +35,7 @@ async function run() {
     const file = path.join(ROOT, 'css', 'look-vaultnoir.css');
     const before = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
     execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'gen-look.js')]);
-    assert.equal(fs.readFileSync(file, 'utf8'), before, 'css/look-vaultnoir.css is out of date: node scripts/gen-look.js');
+    assert.equal(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), before, 'css/look-vaultnoir.css is out of date: node scripts/gen-look.js');
 
     const dir = fs.mkdtempSync(path.join(__dirname, '_look_e2e_'));
     let { app, win } = await open(path.join(dir, 'userdata'));
