@@ -3,7 +3,7 @@ window.initSettingsListeners = function initSettingsListeners() {
 
     const grid = document.querySelector('.settings-panel-grid');
     const sectionForControl = {
-        general: ['pill-tag-input-glob', 'settings-default-folder', 'settings-default-theme', 'settings-default-lang', 'settings-minimize-to-tray', 'settings-single-instance', 'settings-dev-mode'],
+        general: ['pill-tag-input-glob', 'settings-default-folder', 'settings-default-lang', 'settings-minimize-to-tray', 'settings-single-instance', 'settings-dev-mode'],
         playback: ['settings-default-sub-lang', 'settings-sub-font-size', 'settings-playback-sort', 'settings-remember-position', 'settings-mute-previews'],
         library: ['settings-default-home-tab', 'settings-default-folder-debrids'],
         ai: ['settings-vsr-quality', 'settings-vsr-scale', 'settings-vsr-bitrate', 'settings-vsr-chroma', 'settings-ai-separator'],
@@ -83,7 +83,6 @@ window.initSettingsListeners = function initSettingsListeners() {
                 showSettingsSection(activeSettingsSection);
                 pillTagLoad(window.appSettings.globExclusions || []);
                 el('settings-default-folder').value = window.appSettings.defaultFolder || '';
-                el('settings-default-theme').value = window.appSettings.defaultTheme || 'vaultwares-revisited-console';
                 el('settings-default-lang').value = window.appSettings.defaultLang || 'en';
                 el('settings-default-sub-lang').value = window.appSettings.defaultSubLang || 'original';
                 el('settings-sub-font-size').value = window.appSettings.subFontSize || '20px';
@@ -145,22 +144,6 @@ window.initSettingsListeners = function initSettingsListeners() {
         });
     });
 
-    const themeTrigger = el('theme-trigger');
-    if (themeTrigger) {
-        themeTrigger.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const currentTheme = document.documentElement.getAttribute('data-theme') || 'vaultwares-revisited-console';
-            const nextTheme = currentTheme === 'vaultwares-revisited-console' ? 'vaultwares-revisited-warm' : 'vaultwares-revisited-console';
-            applyTheme(nextTheme);
-            if (window.appSettings) {
-                window.appSettings.theme = nextTheme;
-                window.electronAPI.saveSettings(window.appSettings);
-                if (window.electronAPI.setTheme) {
-                    window.electronAPI.setTheme(nextTheme);
-                }
-            }
-        });
-    }
 
     const btnSave = el('settings-btn-save');
     if (btnSave) {
@@ -182,7 +165,6 @@ window.initSettingsListeners = function initSettingsListeners() {
 
             draft.globExclusions = newGlobExclusions;
             draft.defaultFolder = newDefaultFolder;
-            draft.defaultTheme = el('settings-default-theme').value;
             const chosenLang = el('settings-default-lang').value;
             draft.defaultLang = chosenLang;
             draft.lang = chosenLang;

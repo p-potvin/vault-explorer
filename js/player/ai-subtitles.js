@@ -62,20 +62,20 @@
             menu.id = 'ai-subtitles-submenu';
             menu.style.cssText = `
                 position: fixed;
-                background: rgba(18, 16, 26, 0.96);
+                background: var(--vwr-surface);
                 backdrop-filter: blur(14px);
-                border: 1px solid var(--vault-border, rgba(255, 255, 255, 0.12));
-                border-radius: 8px;
+                border: 1px solid var(--vwr-line);
+                border-radius: var(--vwr-radius-card);
                 padding: 14px;
                 width: 270px;
                 box-sizing: border-box;
                 z-index: 10001;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+                box-shadow: var(--vwr-shadow);
                 display: flex;
                 flex-direction: column;
                 gap: 12px;
-                font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-                color: var(--vault-text, #e2e8f0);
+                font-family: var(--vwr-font-text);
+                color: var(--vwr-text);
             `;
 
             function adjustPosition() {
@@ -131,19 +131,17 @@
                 menu.innerHTML = '';
 
                 const header = document.createElement('div');
-                header.style.cssText = 'display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px;';
+                header.style.cssText = 'display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--vwr-line); padding-bottom:8px;';
 
                 const title = document.createElement('div');
-                title.style.cssText = 'font-size:12px; font-weight:700; color:var(--vault-accent, #e5a93b); display:flex; align-items:center; gap:6px;';
+                title.style.cssText = 'font-size:13px; font-weight:600; color:var(--vwr-violet); display:flex; align-items:center; gap:6px;';
                 title.innerHTML = `
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; flex-shrink:0;">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; flex-shrink:0;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     <span>${modalTitle}</span>
                 `;
 
                 const stepBadge = document.createElement('span');
-                stepBadge.style.cssText = 'font-size:10px; font-family:var(--font-mono, monospace); font-weight:600; color:var(--vault-accent, #e5a93b); background:rgba(229,169,59,0.12); border:1px solid rgba(229,169,59,0.25); border-radius:10px; padding:1px 7px;';
+                stepBadge.style.cssText = 'font-size:12px; font-family:var(--vwr-font-text); font-weight:600; color:var(--vwr-violet); background:var(--vwr-violet-soft); border:1px solid var(--vwr-violet); border-radius:var(--vwr-radius-card); padding:1px 7px;';
                 stepBadge.textContent = currentStep === 1 ? 'Step 1/2' : 'Step 2/2';
 
                 header.appendChild(title);
@@ -156,12 +154,12 @@
                 if (currentStep === 1) {
                     const selectCss = `
                         width: 100%;
-                        background: rgba(0, 0, 0, 0.4);
-                        border: 1px solid var(--vault-border, rgba(255, 255, 255, 0.15));
-                        border-radius: 4px;
-                        color: var(--vault-text, #fff);
-                        font-family: var(--font-body, sans-serif);
-                        font-size: 11.5px;
+                        background: var(--vwr-sunken);
+                        border: 1px solid var(--vwr-line);
+                        border-radius: var(--vwr-radius-control);
+                        color: var(--vwr-text);
+                        font-family: var(--vwr-font-text);
+                        font-size: 12px;
                         padding: 6px 8px;
                         outline: none;
                         cursor: pointer;
@@ -170,7 +168,7 @@
 
                     const modelLabel = document.createElement('label');
                     modelLabel.htmlFor = 'ai-sub-model-select';
-                    modelLabel.style.cssText = 'font-size:11px; font-weight:600; color:var(--vault-text, #fff); user-select:none;';
+                    modelLabel.style.cssText = 'font-size:12px; font-weight:600; color:var(--vwr-text); user-select:none;';
                     modelLabel.textContent = 'ASR Model:';
 
                     const modelSelect = document.createElement('select');
@@ -181,8 +179,8 @@
                         const opt = document.createElement('option');
                         opt.value = m.id;
                         opt.textContent = m.label;
-                        opt.style.background = '#1a1626';
-                        opt.style.color = '#fff';
+                        opt.style.background = 'var(--vwr-surface)';
+                        opt.style.color = 'var(--vwr-title)';
                         if (m.id === chosenModel) opt.selected = true;
                         modelSelect.appendChild(opt);
                     });
@@ -191,11 +189,11 @@
 
                     const prompt = document.createElement('label');
                     prompt.htmlFor = 'ai-sub-separator-select';
-                    prompt.style.cssText = 'font-size:11px; font-weight:600; color:var(--vault-text, #fff); user-select:none; margin-top:4px;';
+                    prompt.style.cssText = 'font-size:12px; font-weight:600; color:var(--vwr-text); user-select:none; margin-top:4px;';
                     prompt.textContent = 'Audio Separator:';
 
                     const hint = document.createElement('div');
-                    hint.style.cssText = 'font-size:10px; color:var(--vault-text-dim, #94a3b8); margin-top:-4px; margin-bottom:2px;';
+                    hint.style.cssText = 'font-size:12px; color:var(--vwr-muted); margin-top:-4px; margin-bottom:2px;';
                     hint.textContent = 'Choose vocal separation/filter model to clean audio.';
 
                     const select = document.createElement('select');
@@ -206,8 +204,8 @@
                         const opt = document.createElement('option');
                         opt.value = s.id;
                         opt.textContent = s.label;
-                        opt.style.background = '#1a1626';
-                        opt.style.color = '#fff';
+                        opt.style.background = 'var(--vwr-surface)';
+                        opt.style.color = 'var(--vwr-title)';
                         if (s.id === chosenSeparator) opt.selected = true;
                         select.appendChild(opt);
                     });
@@ -221,15 +219,15 @@
                     body.appendChild(select);
 
                     const btnRow = document.createElement('div');
-                    btnRow.style.cssText = 'display:flex; justify-content:flex-end; gap:6px; border-top:1px solid rgba(255,255,255,0.08); padding-top:8px; margin-top:2px;';
+                    btnRow.style.cssText = 'display:flex; justify-content:flex-end; gap:6px; border-top:1px solid var(--vwr-line); padding-top:8px; margin-top:2px;';
 
                     const cancelBtn = document.createElement('button');
-                    cancelBtn.style.cssText = 'background:transparent; border:1px solid var(--vault-border, rgba(255,255,255,0.15)); color:var(--vault-text, #fff); font-size:11px; font-weight:600; padding:4px 10px; border-radius:4px; cursor:pointer; font-family:var(--font-mono, monospace);';
+                    cancelBtn.style.cssText = 'background:transparent; border:1px solid var(--vwr-line); color:var(--vwr-text); font-size:12px; font-weight:600; padding:4px 10px; border-radius:var(--vwr-radius-control); cursor:pointer; font-family:var(--vwr-font-text);';
                     cancelBtn.textContent = 'Cancel';
                     cancelBtn.addEventListener('click', () => { cleanup(); resolve(null); });
 
                     const nextBtn = document.createElement('button');
-                    nextBtn.style.cssText = 'background:var(--vault-accent, #e5a93b); color:var(--vault-accent-text, #0b0813); border:none; font-size:11px; font-weight:700; padding:4px 12px; border-radius:4px; cursor:pointer; font-family:var(--font-mono, monospace);';
+                    nextBtn.style.cssText = 'background:var(--ve-act); color:var(--vwr-on-violet); border:none; font-size:12px; font-weight:600; padding:4px 12px; border-radius:var(--vwr-radius-control); cursor:pointer; font-family:var(--vwr-font-text);';
                     nextBtn.textContent = 'Next →';
                     nextBtn.addEventListener('click', () => {
                         chosenModel = modelSelect.value;
@@ -245,18 +243,18 @@
                     menu.appendChild(btnRow);
                 } else {
                     const prompt = document.createElement('div');
-                    prompt.style.cssText = 'font-size:11px; font-weight:600; color:var(--vault-text, #fff); user-select:none;';
+                    prompt.style.cssText = 'font-size:12px; font-weight:600; color:var(--vwr-text); user-select:none;';
                     prompt.textContent = 'Translation Languages:';
 
                     const hint = document.createElement('div');
-                    hint.style.cssText = 'font-size:10px; color:var(--vault-text-dim, #94a3b8); margin-top:-4px; margin-bottom:2px;';
+                    hint.style.cssText = 'font-size:12px; color:var(--vwr-muted); margin-top:-4px; margin-bottom:2px;';
                     hint.textContent = 'Leave empty to skip translation, or enter 2-letter codes.';
 
                     const rowFrom = document.createElement('div');
                     rowFrom.style.cssText = 'display:flex; flex-direction:column; gap:3px;';
                     const lblFrom = document.createElement('label');
                     lblFrom.htmlFor = 'ai-sub-lang-from';
-                    lblFrom.style.cssText = 'font-size:10.5px; font-family:var(--font-mono, monospace); color:var(--vault-text, #ccc);';
+                    lblFrom.style.cssText = 'font-size:12px; font-family:var(--vwr-font-text); color:var(--vwr-text);';
                     lblFrom.textContent = 'Translate From:';
 
                     const inputFrom = document.createElement('input');
@@ -267,13 +265,13 @@
                     inputFrom.placeholder = 'en';
                     inputFrom.style.cssText = `
                         width: 100%;
-                        background: rgba(0, 0, 0, 0.4);
-                        border: 1px solid var(--vault-border, rgba(255, 255, 255, 0.15));
-                        border-radius: 4px;
-                        color: var(--vault-accent, #e5a93b);
-                        font-family: var(--font-mono, monospace);
-                        font-size: 12px;
-                        font-weight: 700;
+                        background: var(--vwr-sunken);
+                        border: 1px solid var(--vwr-line);
+                        border-radius: var(--vwr-radius-control);
+                        color: var(--vwr-violet);
+                        font-family: var(--vwr-font-text);
+                        font-size: 13px;
+                        font-weight: 600;
                         text-transform: lowercase;
                         padding: 5px 8px;
                         box-sizing: border-box;
@@ -286,7 +284,7 @@
                     rowTo.style.cssText = 'display:flex; flex-direction:column; gap:3px;';
                     const lblTo = document.createElement('label');
                     lblTo.htmlFor = 'ai-sub-lang-to';
-                    lblTo.style.cssText = 'font-size:10.5px; font-family:var(--font-mono, monospace); color:var(--vault-text, #ccc);';
+                    lblTo.style.cssText = 'font-size:12px; font-family:var(--vwr-font-text); color:var(--vwr-text);';
                     lblTo.textContent = 'Translate To:';
 
                     const inputTo = document.createElement('input');
@@ -297,13 +295,13 @@
                     inputTo.placeholder = 'fr';
                     inputTo.style.cssText = `
                         width: 100%;
-                        background: rgba(0, 0, 0, 0.4);
-                        border: 1px solid var(--vault-border, rgba(255, 255, 255, 0.15));
-                        border-radius: 4px;
-                        color: var(--vault-accent, #e5a93b);
-                        font-family: var(--font-mono, monospace);
-                        font-size: 12px;
-                        font-weight: 700;
+                        background: var(--vwr-sunken);
+                        border: 1px solid var(--vwr-line);
+                        border-radius: var(--vwr-radius-control);
+                        color: var(--vwr-violet);
+                        font-family: var(--vwr-font-text);
+                        font-size: 13px;
+                        font-weight: 600;
                         text-transform: lowercase;
                         padding: 5px 8px;
                         box-sizing: border-box;
@@ -314,7 +312,7 @@
 
                     const errorMsg = document.createElement('div');
                     errorMsg.id = 'ai-sub-validation-error';
-                    errorMsg.style.cssText = 'color:var(--vault-danger, #ef4444); font-size:10px; font-family:var(--font-mono, monospace); display:none; margin-top:2px;';
+                    errorMsg.style.cssText = 'color:var(--vwr-danger); font-size:12px; font-family:var(--vwr-font-text); display:none; margin-top:2px;';
 
                     body.appendChild(prompt);
                     body.appendChild(hint);
@@ -323,10 +321,10 @@
                     body.appendChild(errorMsg);
 
                     const btnRow = document.createElement('div');
-                    btnRow.style.cssText = 'display:flex; justify-content:space-between; gap:6px; border-top:1px solid rgba(255,255,255,0.08); padding-top:8px; margin-top:2px;';
+                    btnRow.style.cssText = 'display:flex; justify-content:space-between; gap:6px; border-top:1px solid var(--vwr-line); padding-top:8px; margin-top:2px;';
 
                     const backBtn = document.createElement('button');
-                    backBtn.style.cssText = 'background:transparent; border:1px solid var(--vault-border, rgba(255,255,255,0.15)); color:var(--vault-text, #fff); font-size:11px; font-weight:600; padding:4px 10px; border-radius:4px; cursor:pointer; font-family:var(--font-mono, monospace);';
+                    backBtn.style.cssText = 'background:transparent; border:1px solid var(--vwr-line); color:var(--vwr-text); font-size:12px; font-weight:600; padding:4px 10px; border-radius:var(--vwr-radius-control); cursor:pointer; font-family:var(--vwr-font-text);';
                     backBtn.textContent = '← Back';
                     backBtn.addEventListener('click', () => {
                         chosenTranslateFrom = inputFrom.value.trim().toLowerCase();
@@ -336,7 +334,7 @@
                     });
 
                     const startBtn = document.createElement('button');
-                    startBtn.style.cssText = 'background:var(--vault-accent, #e5a93b); color:var(--vault-accent-text, #0b0813); border:none; font-size:11px; font-weight:700; padding:4px 12px; border-radius:4px; cursor:pointer; font-family:var(--font-mono, monospace);';
+                    startBtn.style.cssText = 'background:var(--ve-act); color:var(--vwr-on-violet); border:none; font-size:12px; font-weight:600; padding:4px 12px; border-radius:var(--vwr-radius-control); cursor:pointer; font-family:var(--vwr-font-text);';
                     startBtn.textContent = 'Start AI';
 
                     const handleConfirm = () => {
@@ -357,7 +355,7 @@
                             if (!/^[a-z]{2}$/i.test(lTo)) {
                                 errorMsg.style.display = 'block';
                                 errorMsg.textContent = 'Translate To must be a 2-letter code (or left empty).';
-                                inputTo.style.borderColor = 'var(--vault-danger, #ef4444)';
+                                inputTo.style.borderColor = 'var(--vwr-danger)';
                                 inputTo.focus();
                                 return;
                             }
@@ -369,7 +367,7 @@
                                 if (!/^[a-z]{2}$/i.test(lFrom)) {
                                     errorMsg.style.display = 'block';
                                     errorMsg.textContent = 'Translate From must be a 2-letter code (or left empty).';
-                                    inputFrom.style.borderColor = 'var(--vault-danger, #ef4444)';
+                                    inputFrom.style.borderColor = 'var(--vwr-danger)';
                                     inputFrom.focus();
                                     return;
                                 }
@@ -425,7 +423,7 @@
             const svgIcon = window.icons ? window.icons.subtitles('', 'width:14px; height:14px; display:block; flex-shrink:0;') : '';
             if (active) {
                 btn.classList.add('active');
-                btn.innerHTML = `${svgIcon}<span style="color:var(--vault-gold);">● AI</span>`;
+                btn.innerHTML = `${svgIcon}<span style="color:var(--vwr-violet);">● AI</span>`;
             } else {
                 const vp = document.getElementById('video-player');
                 const hasShowingTrack = vp && vp.textTracks && Array.from(vp.textTracks).some(t => t.mode === 'showing');

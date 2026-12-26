@@ -45,14 +45,14 @@ function showClipboardNotification(message) {
   pill.style.bottom = '40px';
   pill.style.left = '50%';
   pill.style.transform = 'translateX(-50%) translateY(20px)';
-  pill.style.background = 'linear-gradient(135deg, #10b981, #059669)'; // Beautiful emerald/green gradient
-  pill.style.color = '#ffffff';
+  pill.style.background = 'var(--ve-act)';
+  pill.style.color = 'var(--vwr-on-violet)';
   pill.style.padding = '8px 16px';
   pill.style.borderRadius = '20px';
   pill.style.fontSize = '12px';
   pill.style.fontWeight = '700';
-  pill.style.fontFamily = 'var(--font-mono)';
-  pill.style.boxShadow = '0 8px 24px rgba(16, 185, 129, 0.4)';
+  pill.style.fontFamily = 'var(--vwr-font-text)';
+  pill.style.boxShadow = 'var(--vwr-shadow)';
   pill.style.zIndex = '99999';
   pill.style.opacity = '0';
   pill.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
@@ -64,7 +64,7 @@ function showClipboardNotification(message) {
   const iconWrap = document.createElement('span');
   iconWrap.innerHTML = window.icons
     ? window.icons.checkmark('', 'width: 14px; height: 14px; stroke-width: 3;')
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;"><polyline points="20 6 9 17 4 12"/></svg>';
 
   const textWrap = document.createElement('span');
   textWrap.textContent = String(message ?? '');
@@ -260,7 +260,7 @@ function showConfirmDialog(message, title) {
       backdrop.style.left = '0';
       backdrop.style.width = '100vw';
       backdrop.style.height = '100vh';
-      backdrop.style.background = 'rgba(0, 0, 0, 0.4)';
+      backdrop.style.background = 'var(--vwr-scrim)';
       backdrop.style.backdropFilter = 'blur(2px)';
       backdrop.style.zIndex = '3050';
       document.body.appendChild(backdrop);
@@ -290,14 +290,14 @@ function showPromptDialog(message, defaultValue = '', title = '') {
       dialog = document.createElement('div');
       dialog.id = 'prompt-dialog';
       dialog.className = 'confirm-dialog';
-      dialog.style.cssText = 'position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:3100; display:none; background:var(--card-bg, #1a1d24); border:1px solid var(--border-color, #2a2e39); border-radius:12px; padding:24px; width:90%; max-width:420px; box-shadow:0 20px 50px rgba(0,0,0,0.6);';
+      dialog.style.cssText = 'position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:3100; display:none; background:var(--card-bg, var(--vwr-surface)); border:1px solid var(--vwr-line-strong); border-radius:var(--vwr-radius-window); padding:24px; width:90%; max-width:420px; box-shadow:var(--vwr-shadow);';
       dialog.innerHTML = `
-        <h4 id="prompt-dialog-title" style="margin:0 0 10px; font-size:15px; font-weight:700; color:var(--vault-text, #fff); font-family:var(--font-mono, sans-serif);"></h4>
-        <p id="prompt-dialog-message" style="margin:0 0 14px; font-size:13px; color:var(--vault-slate, #aaa); font-family:var(--font-mono, sans-serif);"></p>
-        <input id="prompt-dialog-input" type="text" style="width:100%; background:var(--input-bg, #0d0f12); border:1px solid var(--border-color, #333); border-radius:8px; padding:10px 12px; color:#fff; font-size:13px; font-family:var(--font-mono, sans-serif); outline:none; box-sizing:border-box; margin-bottom:18px;" />
+        <h4 id="prompt-dialog-title" style="margin:0 0 10px; font-size:15px; font-weight:600; color:var(--vwr-text); font-family:var(--vwr-font-text);"></h4>
+        <p id="prompt-dialog-message" style="margin:0 0 14px; font-size:14px; color:var(--vwr-muted); font-family:var(--vwr-font-text);"></p>
+        <input id="prompt-dialog-input" type="text" style="width:100%; background:var(--vwr-sunken); border:1px solid var(--vwr-line-strong); border-radius:var(--vwr-radius-card); padding:10px 12px; color:var(--vwr-title); font-size:14px; font-family:var(--vwr-font-text); outline:none; box-sizing:border-box; margin-bottom:18px;" />
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button id="btn-prompt-cancel" class="btn" style="padding:8px 16px; border-radius:6px; background:rgba(255,255,255,0.08); color:#ccc; border:none; cursor:pointer; font-weight:600; font-family:var(--font-mono, sans-serif); font-size:12px;">Cancel</button>
-          <button id="btn-prompt-ok" class="btn" style="padding:8px 18px; border-radius:6px; background:var(--vault-accent, #3b82f6); color:#fff; border:none; cursor:pointer; font-weight:700; font-family:var(--font-mono, sans-serif); font-size:12px;">OK</button>
+          <button id="btn-prompt-cancel" class="btn" style="padding:8px 16px; border-radius:var(--vwr-radius-control); background:var(--vwr-raised); color:var(--vwr-text); border:none; cursor:pointer; font-weight:600; font-family:var(--vwr-font-text); font-size:13px;">Cancel</button>
+          <button id="btn-prompt-ok" class="btn" style="padding:8px 18px; border-radius:var(--vwr-radius-control); background:var(--ve-act); color:var(--vwr-on-violet); border:none; cursor:pointer; font-weight:600; font-family:var(--vwr-font-text); font-size:13px;">OK</button>
         </div>
       `;
       document.body.appendChild(dialog);
@@ -323,7 +323,7 @@ function showPromptDialog(message, defaultValue = '', title = '') {
       backdrop.style.left = '0';
       backdrop.style.width = '100vw';
       backdrop.style.height = '100vh';
-      backdrop.style.background = 'rgba(0, 0, 0, 0.4)';
+      backdrop.style.background = 'var(--vwr-scrim)';
       backdrop.style.backdropFilter = 'blur(2px)';
       backdrop.style.zIndex = '3050';
       document.body.appendChild(backdrop);
@@ -363,15 +363,13 @@ function showPromptDialog(message, defaultValue = '', title = '') {
 function createFolderChooserEmptyState(message, onChoose) {
   const wrap = document.createElement('div');
   wrap.className = 'empty-state';
-  wrap.style.cssText = 'padding: 60px 24px; text-align: center; color: var(--vault-slate);';
+  wrap.style.cssText = 'padding: 60px 24px; text-align: center; color: var(--vwr-muted);';
   wrap.innerHTML = `
-    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 16px; opacity: 0.6;">
-      <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5"/>
-    </svg>
-    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--vault-text); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em;">${message.title}</h3>
-    <p style="font-size: 12px; opacity: 0.7; font-family: var(--font-mono); margin-bottom: 20px;">${message.body}</p>
-    <button class="btn-browse-tab-folder" style="background: var(--vault-accent); color: var(--vt-primary); border: none; padding: 8px 16px; border-radius: 4px; font-weight: 700; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
-      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5"/></svg>
+    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 16px; opacity: 0.6;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--vwr-text); font-family: var(--vwr-font-text);">${message.title}</h3>
+    <p style="font-size: 13px; opacity: 0.7; font-family: var(--vwr-font-text); margin-bottom: 20px;">${message.body}</p>
+    <button class="btn-browse-tab-folder" style="background: var(--ve-act); color: var(--vwr-on-violet); border: none; padding: 8px 16px; border-radius: var(--vwr-radius-control); font-weight: 600; font-family: var(--vwr-font-text); font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
       Choose Folder
     </button>
   `;

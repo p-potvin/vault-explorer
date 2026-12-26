@@ -135,7 +135,7 @@ async function runE2E() {
         return svg ? svg.getAttribute('fill') : null;
     }, sampleVideo);
     console.log(`[SESSION 2] Gold star SVG fill attribute: "${starFill}"`);
-    assert.equal(starFill, '#E5A93B', 'Card star SVG must have gold fill (#E5A93B) on reboot');
+    assert.equal(starFill, 'var(--vwr-gold)', 'Card star SVG must have gold fill (var(--vwr-gold)) on reboot');
 
     // Verify virtual folder exists on reboot
     const vfList = await win.evaluate(() => window.vf.list({ type: 'collection' }));

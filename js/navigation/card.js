@@ -41,7 +41,7 @@ function createCardElement(item, index) {
     });
     if (item.type === 'fakeFolder') {
         card.classList.add('fake-folder');
-        card.addEventListener('dragover', (e) => { e.preventDefault(); card.style.borderColor = "var(--vault-accent)"; });
+        card.addEventListener('dragover', (e) => { e.preventDefault(); card.style.borderColor = "var(--vwr-violet)"; });
         card.addEventListener('dragleave', () => { card.style.borderColor = ""; });
         card.addEventListener('drop', (e) => {
             e.preventDefault();
@@ -70,27 +70,14 @@ function createCardElement(item, index) {
         const isFavorites = item.name === 'Favorites';
         thumbHtml = window.icons
             ? (isFavorites
-                ? window.icons.star('', 'width:50px; height:50px; display:block; margin:auto;', '#E5A93B', '#E5A93B')
-                : window.icons.folder('', 'width:50px; height:50px; stroke:#fff; stroke-width:2;'))
+                ? window.icons.star('', 'width:50px; height:50px; display:block; margin:auto;', 'var(--vwr-gold)', 'var(--vwr-gold)')
+                : window.icons.folder('', 'width:50px; height:50px; stroke:var(--vwr-title); stroke-width:2;'))
             : '';
     } else if (item.type === 'encrypted') {
-        thumbHtml = window.icons ? window.icons.lock('', 'width:50px; height:50px; stroke:var(--vault-accent); stroke-width:2; margin: auto;') : '';
+        thumbHtml = window.icons ? window.icons.lock('', 'width:50px; height:50px; stroke:var(--vwr-violet); stroke-width:2; margin: auto;') : '';
     } else if (item.type === 'audio') {
-        // Multi-color dynamic waveform
-        const palette = [
-            ['#b07cff','rgba(176,124,255,0.35)'],
-            ['#9b6ff0','rgba(155,111,240,0.3)'],
-            ['#74b1be','rgba(116,177,190,0.35)'],
-            ['#5ad4e6','rgba(90,212,230,0.35)'],
-            ['#4ecdc4','rgba(78,205,196,0.35)'],
-            ['#74b1be','rgba(116,177,190,0.3)'],
-            ['#D6A441','rgba(214,164,65,0.35)'],
-            ['#f0b94b','rgba(240,185,75,0.3)'],
-            ['#ff9a6c','rgba(255,154,108,0.3)'],
-            ['#ff6b7a','rgba(255,107,122,0.3)'],
-            ['#cc5fa8','rgba(204,95,168,0.35)'],
-            ['#b07cff','rgba(176,124,255,0.3)']
-        ];
+        // The waveform runs from violet to blue (--ve-wave-1 to 4 in index.css)
+        const palette = [1, 2, 3, 4].map(n => [`var(--ve-wave-${n})`, `color-mix(in srgb, var(--ve-wave-${n}) 35%, transparent)`]);
         const bars = Array.from({length: 12}, (_, i) => {
             const [col, dim] = palette[i % palette.length];
             const lo  = (0.12 + Math.random() * 0.2).toFixed(2);
@@ -99,10 +86,10 @@ function createCardElement(item, index) {
             const del = (i * 0.07).toFixed(2);
             return `<div class="wv-bar" style="--wv-color:${col};--wv-color-dim:${dim};--wv-lo:${lo};--wv-hi:${hi};--wv-dur:${dur}s;animation-delay:${del}s;"></div>`;
         }).join('');
-        const noteIcon = window.icons ? window.icons.musicNote('audio-note-icon', 'width:52px;height:52px;stroke:rgba(176,124,255,0.6);stroke-width:1.2;') : '';
+        const noteIcon = window.icons ? window.icons.musicNote('audio-note-icon', 'width:52px;height:52px;stroke:var(--vwr-violet);stroke-width:1.2;') : '';
         thumbHtml = `${noteIcon}<div class="audio-waveform">${bars}</div>`;
     } else {
-        const thumbSrc = item.isStreaming ? item.thumbnail : (window.sanitizePath(item.thumbnail) || 'data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="%23333"/><text x="50%" y="50%" fill="%23777" font-family="sans-serif" font-size="14" text-anchor="middle">NO THUMB</text></svg>');
+        const thumbSrc = item.isStreaming ? item.thumbnail : (window.sanitizePath(item.thumbnail) || 'data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="%23110c1e"/><text x="50%" y="50%" fill="%238a7fa8" font-family="sans-serif" font-size="14" text-anchor="middle">No picture</text></svg>');
         const durationStr = (item.duration && item.duration > 0) ? window.formatDuration(item.duration) : '';
         thumbHtml = `<img class="thumbnail" loading="lazy" decoding="async" src='${thumbSrc}' alt="${window.escapeHtml(item.name)} thumbnail">
                   <div class="duration-badge" style="display: ${durationStr ? 'block' : 'none'};">${durationStr}</div>`;
@@ -117,8 +104,8 @@ function createCardElement(item, index) {
     if (item.type !== 'fakeFolder') {
         const extLabel = item.isStreaming ? 'STREAM' : (item.ext ? item.ext.toUpperCase().substring(1) : 'FILE');
         const sizeStr = item.size ? window.formatBytes(item.size) : '';
-        metaLineHtml = `<div style="font-size:10px; color:#888; margin-top:2px; display:flex; gap:6px; justify-content:center; align-items:center;">
-         <span style="font-weight:600; color:var(--vault-accent);">${extLabel}</span>
+        metaLineHtml = `<div style="font-size:12px; color:var(--vwr-muted); margin-top:2px; display:flex; gap:6px; align-items:center;">
+         <span style="font-weight:600; color:var(--vwr-violet);">${extLabel}</span>
          ${sizeStr ? `<span>•</span><span>${sizeStr}</span>` : ''}
       </div>`;
     }
@@ -126,8 +113,8 @@ function createCardElement(item, index) {
     const isStarred = (typeof window.isFavorite === 'function')
         ? window.isFavorite(item.path)
         : !!(window.appSettings && window.appSettings.favorites && window.appSettings.favorites.some(p => (p || '').replace(/\\/g, '/').toLowerCase() === (item.path || '').replace(/\\/g, '/').toLowerCase()));
-    const starFill = isStarred ? '#E5A93B' : 'none';
-    const starStroke = isStarred ? '#E5A93B' : '#ffffff';
+    const starFill = isStarred ? 'var(--vwr-gold)' : 'none';
+    const starStroke = isStarred ? 'var(--vwr-gold)' : 'var(--vwr-on-media)';
     const starSvg = window.icons ? window.icons.star('star-svg', 'transition: transform 0.2s; display: block; margin: 0; padding: 0; pointer-events: none; width: 14px; height: 14px;', starFill, starStroke) : '';
     const t = window.translations[window.currentLang === 'fr' ? 'fr' : 'en'] || {};
 
@@ -136,8 +123,8 @@ function createCardElement(item, index) {
         const plusBtnTitle = window.currentLang === 'fr' ? "Ajouter à la Collection" : "Add to Collection";
 
         plusBtnHtml = `
-           <button class="add-to-folder-btn" style="position: absolute; top: 6px; right: 6px; border: none; background: rgba(0,0,0,0.65); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999 !important; pointer-events: auto !important; padding: 0; margin: 0; outline: none; box-shadow: none; transition: background 0.2s; color: #ffffff;" title="${plusBtnTitle}" aria-label="Add to Virtual Folder">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 13px; height: 13px; pointer-events: none;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+           <button class="add-to-folder-btn" style="position: absolute; top: 6px; right: 6px; border: none; background: var(--vwr-media-scrim); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999 !important; pointer-events: auto !important; padding: 0; margin: 0; outline: none; box-shadow: none; transition: background 0.2s; color: var(--vwr-title);" title="${plusBtnTitle}" aria-label="Add to Virtual Folder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 13px; height: 13px; pointer-events: none;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
            </button>
         `;
     }
@@ -145,7 +132,7 @@ function createCardElement(item, index) {
     card.innerHTML = `
     <input type="checkbox" class="file-checkbox" aria-label="Select ${window.escapeHtml(item.name)}">
     <div class="thumbnail-container" style="position:relative;">
-       <button class="favorite-star-btn" style="position: absolute; top: 6px; left: 6px; border: none; background: rgba(0,0,0,0.65); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999 !important; pointer-events: auto !important; padding: 0; margin: 0; outline: none; box-shadow: none; transition: background 0.2s;" title="${t.addToFavorites || 'Add to Favorites'}" aria-label="Favorite">
+       <button class="favorite-star-btn" style="position: absolute; top: 6px; left: 6px; border: none; background: var(--vwr-media-scrim); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999 !important; pointer-events: auto !important; padding: 0; margin: 0; outline: none; box-shadow: none; transition: background 0.2s;" title="${t.addToFavorites || 'Add to Favorites'}" aria-label="Favorite">
           ${starSvg}
        </button>
        ${plusBtnHtml}
@@ -155,7 +142,7 @@ function createCardElement(item, index) {
     <div class="filename-container" style="padding-top:4px;">
        <div class="filename">${window.escapeHtml(item.name)}</div>
        ${metaLineHtml}
-       ${item.mtimeFormatted ? `<div style="font-size:10px; color:#aaa; margin-top:2px;">${item.mtimeFormatted}</div>` : ''}
+       ${item.mtimeFormatted ? `<div style="font-size:12px; color:var(--vwr-text); margin-top:2px;">${item.mtimeFormatted}</div>` : ''}
        <input type="text" class="rename-input" value="${window.escapeHtml(item.name)}" aria-label="Rename ${window.escapeHtml(item.name)}">
     </div>
   `;
@@ -403,27 +390,27 @@ function showAddToFolderMenu(item, anchorEl) {
     menu.style.cssText = `
         position: fixed;
         z-index: 2147483647;
-        background: var(--vault-card-bg, rgba(25, 20, 35, 0.98));
-        border: 1px solid var(--vault-border);
-        border-radius: 6px;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        background: var(--vwr-surface);
+        border: 1px solid var(--vwr-line);
+        border-radius: var(--vwr-radius-control);
+        box-shadow: var(--vwr-shadow);
         padding: 6px 0;
         min-width: 180px;
         max-width: 260px;
         max-height: 220px;
         overflow-y: auto;
-        font-family: var(--font-sans), system-ui;
-        color: var(--vault-text);
+        font-family: var(--vwr-font-text), system-ui;
+        color: var(--vwr-text);
     `;
 
     const header = document.createElement('div');
-    header.style.cssText = 'font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--vault-slate); padding: 4px 12px 8px; border-bottom: 1px solid var(--vault-border); margin-bottom: 4px;';
+    header.style.cssText = 'font-size: 12px; font-weight: 600; color: var(--vwr-muted); padding: 4px 12px 8px; border-bottom: 1px solid var(--vwr-line); margin-bottom: 4px;';
     header.innerText = `${t.addToFolder || 'Add to'} ${typeLabel}`;
     menu.appendChild(header);
 
     if (folders.length === 0) {
         const empty = document.createElement('div');
-        empty.style.cssText = 'padding: 8px 12px; font-size: 11px; color: var(--vault-slate); font-style: italic;';
+        empty.style.cssText = 'padding: 8px 12px; font-size: 12px; color: var(--vwr-muted); font-style: italic;';
         empty.innerText = t.noFolders || 'No folders yet';
         menu.appendChild(empty);
     } else {
@@ -432,10 +419,10 @@ function showAddToFolderMenu(item, anchorEl) {
             row.style.cssText = `
                 display: flex; align-items: center; gap: 8px;
                 width: 100%; text-align: left; background: transparent; border: none;
-                color: var(--vault-text); cursor: pointer; padding: 7px 12px;
-                font-size: 12px; font-family: inherit; transition: background 0.15s;
+                color: var(--vwr-text); cursor: pointer; padding: 7px 12px;
+                font-size: 13px; font-family: inherit; transition: background 0.15s;
             `;
-            row.addEventListener('mouseenter', () => row.style.background = 'rgba(255,255,255,0.06)');
+            row.addEventListener('mouseenter', () => row.style.background = 'var(--vwr-raised)');
             row.addEventListener('mouseleave', () => row.style.background = 'transparent');
             row.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -453,8 +440,8 @@ function showAddToFolderMenu(item, anchorEl) {
                 }
             });
             const icon = folder.name === 'Favorites'
-                ? window.icons.star('', 'width:12px; height:12px;', '#E5A93B', '#E5A93B')
-                : window.icons.folder('', 'width:12px; height:12px; stroke:var(--vault-slate); stroke-width:2;');
+                ? window.icons.star('', 'width:12px; height:12px;', 'var(--vwr-gold)', 'var(--vwr-gold)')
+                : window.icons.folder('', 'width:12px; height:12px; stroke:var(--vwr-muted); stroke-width:2;');
             row.innerHTML = `${icon}<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${window.escapeHtml(folder.label)}</span>`;
             menu.appendChild(row);
         });
@@ -464,12 +451,12 @@ function showAddToFolderMenu(item, anchorEl) {
     createRow.style.cssText = `
         display: flex; align-items: center; gap: 8px;
         width: 100%; text-align: left; background: transparent; border: none;
-        border-top: 1px solid var(--vault-border); color: var(--vault-accent); cursor: pointer;
-        padding: 7px 12px; font-size: 12px; font-family: inherit; margin-top: 4px;
+        border-top: 1px solid var(--vwr-line); color: var(--vwr-violet); cursor: pointer;
+        padding: 7px 12px; font-size: 13px; font-family: inherit; margin-top: 4px;
         transition: background 0.15s;
     `;
-    createRow.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px; height:12px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>${t.createNewFolder || 'Create new...'}</span>`;
-    createRow.addEventListener('mouseenter', () => createRow.style.background = 'rgba(255,255,255,0.06)');
+    createRow.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px; height:12px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>${t.createNewFolder || 'Create new...'}</span>`;
+    createRow.addEventListener('mouseenter', () => createRow.style.background = 'var(--vwr-raised)');
     createRow.addEventListener('mouseleave', () => createRow.style.background = 'transparent');
     createRow.addEventListener('click', (e) => {
         e.stopPropagation();

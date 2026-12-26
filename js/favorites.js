@@ -237,8 +237,8 @@ window.toggleFavorite = function toggleFavorite(filePath, btnEl, isSilent = fals
         if (cardPath === targetPath) {
             const svg = card.querySelector('.star-svg');
             if (svg) {
-                svg.setAttribute('fill', isNowStarred ? '#E5A93B' : 'none');
-                svg.setAttribute('stroke', isNowStarred ? '#E5A93B' : '#ffffff');
+                svg.setAttribute('fill', isNowStarred ? 'var(--vwr-gold)' : 'none');
+                svg.setAttribute('stroke', isNowStarred ? 'var(--vwr-gold)' : 'var(--vwr-on-media)');
                 svg.style.transform = 'scale(1.3)';
                 setTimeout(() => { svg.style.transform = 'scale(1.0)'; }, 200);
             }
@@ -248,8 +248,8 @@ window.toggleFavorite = function toggleFavorite(filePath, btnEl, isSilent = fals
     if (btnEl) {
         const svg = btnEl.querySelector('svg') || btnEl;
         if (svg && svg.classList.contains('star-svg')) {
-            svg.setAttribute('fill', isNowStarred ? '#E5A93B' : 'none');
-            svg.setAttribute('stroke', isNowStarred ? '#E5A93B' : '#ffffff');
+            svg.setAttribute('fill', isNowStarred ? 'var(--vwr-gold)' : 'none');
+            svg.setAttribute('stroke', isNowStarred ? 'var(--vwr-gold)' : 'var(--vwr-on-media)');
         }
     }
 

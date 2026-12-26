@@ -37,9 +37,6 @@ function setLanguage(lang) {
     if (el('btn-cancel-folder')) el('btn-cancel-folder').innerText = window.translations[lang].cancel;
     if (el('btn-create-folder')) el('btn-create-folder').innerText = window.translations[lang].create;
 
-    if (el('theme-btn-text')) el('theme-btn-text').innerText = window.translations[lang].theme;
-    const themeHeader = document.querySelector('.theme-panel-header');
-    if (themeHeader) themeHeader.innerText = window.translations[lang].theme;
 
     if (el('settings-btn-text')) el('settings-btn-text').innerText = window.translations[lang].settings;
     const sHeader = document.querySelector('.settings-panel-header');
@@ -301,21 +298,6 @@ async function initApp() {
     const subSize = window.appSettings.subFontSize || '20px';
     document.documentElement.style.setProperty('--sub-font-size', subSize);
 
-    // Populate default theme select inside Settings UI
-    const settingsThemeSelect = el('settings-default-theme');
-    if (settingsThemeSelect) {
-        settingsThemeSelect.innerHTML = '';
-        (window.VAULT_THEMES || []).forEach(theme => {
-            const opt = document.createElement('option');
-            opt.value = theme.id;
-            opt.textContent = theme.name;
-            settingsThemeSelect.appendChild(opt);
-        });
-    }
-
-    window.applyTheme(window.appSettings.theme || window.appSettings.defaultTheme || 'vaultwares-revisited-console');
-    window.initThemeGrid();
-
     const preferredLang = window.appSettings.lang || window.appSettings.defaultLang || 'en';
     if (preferredLang && (preferredLang === 'en' || preferredLang === 'fr')) {
         setLanguage(preferredLang);
@@ -378,7 +360,7 @@ async function initApp() {
                     if (!overlay) {
                         overlay = document.createElement('div');
                         overlay.className = 'webm-loading-overlay';
-                        overlay.innerHTML = `<div class="spinner-small"></div><div class="webm-percent" style="margin-top:4px; font-size:10px;">0%</div>`;
+                        overlay.innerHTML = `<div class="spinner-small"></div><div class="webm-percent" style="margin-top:4px; font-size:12px;">0%</div>`;
                         const thumbCont = card.querySelector('.thumbnail-container');
                         if (thumbCont) thumbCont.appendChild(overlay);
                     }

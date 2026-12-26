@@ -1,6 +1,6 @@
 {
   "name": "vault-explorer",
-  "version": "4.6.3",
+  "version": "4.7.0",
   "description": "Re-discover the joys of browsing your files on a christmas morning or a rainy tuesday at work.",
   "main": "main.js",
   "scripts": {
@@ -27,8 +27,6 @@
       "preload.js",
       "index.html",
       "index.css",
-      "themes.css",
-      "themes.js",
       "js/**",
       "css/**",
       "src/**",

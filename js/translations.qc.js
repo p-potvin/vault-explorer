@@ -23,7 +23,7 @@ window.translationsQc = {
   enterFolderName: "Entrez le nom du dossier :",
   cancel: "Annuler",
   create: "Créer",
-  folderSize: "ESPACE TOTAL :",
+  folderSize: "Espace total :",
   noFolderSelected: "Aucun dossier sélectionné...",
   selected: "sélectionné",
   items: "éléments",

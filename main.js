@@ -351,7 +351,7 @@ function createWindow() {
         title: buildLabel,
         autoHideMenuBar: true,
         titleBarStyle: 'hidden',
-        titleBarOverlay: { color: '#2f3241', symbolColor: '#B07CFF' }
+        titleBarOverlay: { color: '#181227', symbolColor: '#ede6fb', height: 35 } // the Redesign's ground and text
     });
     if (!testRun) mainWindow.maximize();
 

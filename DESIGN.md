@@ -3,15 +3,13 @@
 ## Source of truth
 
 - **Status:** Active
-- **Last refreshed:** 2026-12-12 (tabs and goals updated after the Music tab and Streaming leftovers were removed)
+- **Last refreshed:** 2026-12-26 (the look moved to the VaultWares Redesign)
 - **Primary product surfaces:** Desktop Electron app (Windows primary). Top-level tabs: **Files** | **Debrids** (the Photos tab moved to vault-photos, Tue 15 Dec 2026). Music, streaming and the photo library have their own apps (vault-music, vault-streaming, vault-photos).
 - **Evidence reviewed:**
   - `README.md` — product goals, feature set, FFmpeg docs
   - `index.html` — DOM structure, navigation hierarchy, player modal, empty states
   - `index.css` — component primitives, animation tokens, player layout, responsive breakpoints
-  - `themes.css` + `themes.js` --14themelibrary--, 2 canonical themes (Console / Warm)
-  - `vaultwares-themes/vaultwares-revisited/` — brand tokens, philosophy, typography
-  - `vaultwares-themes/CONTEXT.md` — brand voice, core token mapping, spacing rhythm
+  - `vaultwares-themes/vaultwares-redesign/` — the design system: tokens, fonts, icons, components
   - `ROADMAP.md` — active feature backlog, open UI polish items
   - `.Jules/palette.md` — accessibility micro-UX decisions and patterns
 
@@ -59,53 +57,40 @@
   - Titlebar (drag region) > Top Tabs > Toolbar / Sub-Nav > Main Grid / Content > Status Bar.
   - Player modal is a fixed overlay above everything (`z-index: 10000`).
   - Photo Editor modal overlays at `z-index: 10001`.
-  - Settings/Theme panels float above all (`z-index: 100002`).
+  - The Settings panel floats above all (`z-index: 100002`).
 
 ## Design principles
 
-- **Warm / Console duality:** Console mode is the dominant default. Warm mode is a per-session alternative. Future VaultWares apps will diversify beyond deep purple to avoid palette fatigue. Every theme must resolve both text and background contrast in either mode.
-- **Cards are the atomic unit:** File cards, streaming cards, and album art all share the same 28px radius, border, and hover-lift treatment. Consistency here reduces cognitive load across tabs.
+- **One dark ground:** the old themes and the Warm mode are gone (4.7.0).
+- **Cards are the atomic unit:** File cards, streaming cards, and album art all share the same 8px radius, border and hover. Consistency here reduces cognitive load across tabs.
 - **Hover effects are tab-specific:** Files and Debrids each have their own hover affordance.
 - **Progressive disclosure for power:** Basic users see a clean grid. Power users discover keyboard shortcuts, context menus, clip export, and hardware AI workflows.
 - **Performance is a design feature:** The grid must remain responsive with thousands of items. Lazy previews, idle FFmpeg pipelines, and virtualized scrolling are expected.
 
 ## Visual language
 
-- **Color:**
-  - Canonical dark (Console): `#0b0813` bg, `#13101c` surface, `#2A2340` raised, `#B07CFF` accent.
-  - Canonical light (Warm): `#F5F1E8` bg, `#FCFAF5` raised, `#D6A441` accent.
-  - Signal palette: `#6BE675` (success), `#4173d6` (info / focus), `#F0B94B` (warning), `#FF6B7A` (error).
-  - Cyan is retired. Blue `#4173d6` replaces cyan for focus rings, interactive affordance, and info states.
-  - 14 additional community themes map to `--vt-*` tokens.
-- **Typography:**
-  - Display / Body: `"Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif`
-  - Mono: `"JetBrains Mono", ui-monospace, SFMono-Regular, monospace` — **used extensively** for labels, badges, metadata, status text, toolbar items, durations, file sizes, and any technical readout.
-  - Titlebar: 11px, weight 600, uppercase, letter-spacing 0.05em. **Mono.**
-  - Body: 13px, weight 400, letter-spacing 0.02em.
-  - Labels / Badges: 10px, weight 600–700, uppercase, letter-spacing 0.05–0.1em. **Mono.**
-- **Spacing/layout rhythm:** 8px base grid. Toolbar padding `12px 24px`. Card gap `24px`. Card padding `16px`. Titlebar height `32px`. Status bar padding `8px 24px`.
-- **Shape/radius/elevation:**
-  - Cards: `border-radius: 28px`, `border: 1px solid var(--vault-card-border)`.
-  - Buttons / Inputs: `border-radius: 4px`.
-  - Pills: `border-radius: 20px`.
-  - Elevation is communicated through borders and subtle background shifts, not heavy drop-shadows.
-- **Motion:**
-  - User-driven actions (clicks, hovers, panel switches): snappy, minimal. Hover <100ms. No sluggish transitions.
-  - Card entrance: `fadeInScale` 0.4s cubic-bezier(0.16, 1, 0.3, 1), staggered by index.
-  - Passive animations (LEDs, spinners, notifications, visualizers): slower, relaxed, "chill" feel.
-  - Player controls: opacity fade 0.3s ease.
-  - Idle auto-hide: 2s mouse-idle timer hides controls + cursor.
-- **Imagery/iconography:**
-  - **Custom commissioned icon set** — defining feature is a small gap on the longer edge of every icon shape. Convert React components to inline SVG for vanilla Electron stack.
-  - No external icon font dependency.
-  - Thumbnails: 16:9 aspect ratio, `object-fit: cover`, subtle contrast + saturation boost.
+The look is the **VaultWares Redesign**: `vaultwares-themes/vaultwares-redesign/` (its README has the rules). The app
+is always dark; the light "paper" ground of that system is for documents and is not offered here.
+
+- **Color:** only `--vwr-*` tokens, never a raw hex. Violet acts (buttons, the chosen tab, selection), gold signs
+  (favorites, in the library). A filled button is `--ve-act`, orchid to blue, always with `--vwr-on-violet` text.
+  Over a video or a picture: `--vwr-media`, `--vwr-media-scrim`, `--vwr-on-media`. Behind a window: `--vwr-scrim`.
+  The app's own names start with `--ve-` and live at the top of `index.css`.
+- **Typography:** titles in Pridi (`--vwr-font-title`), everything else in Google Sans Flex (`--vwr-font-text`), and
+  JetBrains Mono (`--vwr-font-data`) only for data: lengths, sizes, paths. Normal case, no letter-spacing, 12px at least.
+- **Shape:** controls 4px, cards 8px, windows 12px. Cards sit 16px apart. Depth comes from the surface steps and a
+  1px line; the shadow is for windows and menus only.
+- **Motion:** 150ms for a hover, 250ms for a panel. Nothing moves on hover except the thumbnail's slight zoom.
+- **Icons:** the Redesign's set, 1.5px line, in `js/icons.js`, which `node scripts/gen-icons.js` writes from the
+  submodule: never edit it by hand. No emoji as icons. The share and publish services keep their own logos and colours.
+- **Thumbnails:** 16:9, `object-fit: cover`.
 
 ## Components
 
 - **Existing components to reuse:**
-  - `.file-card` — 28px radius, thumbnail container, filename clamp (2 lines), duration badge, size badge, checkbox overlay.
+  - `.file-card` — 8px radius, thumbnail container, filename clamp (2 lines), duration badge, size badge, checkbox overlay.
   - `.top-tab` / `.sub-nav-pill` — capsule pills for primary and secondary navigation.
-  - `.theme-trigger` — titlebar icon buttons (settings, language, theme).
+  - `.theme-trigger` — the Settings button in the titlebar.
   - `.toast-container` / `.toast` — bottom-right notification stack with success/error variants.
   - Ask bar (`.ask-wrapper`, `.ask-chip`, `.ask-hit`) — a sentence box beside the file search; its answers take the grid's place, with removable "Read as" chips. No hover playback.
   - `.empty-state` — centered icon + heading + description + CTA button pattern.
@@ -114,24 +99,23 @@
   - **Photo Editor Modal** — Fullscreen. Tools dock bottom and left. Canvas is spacious on the right. Filmstrip of folder photos at bottom.
   - Image viewer with zoom, crop, pan, gallery/slideshow modes.
 - **Variants and states:**
-  - Card: default, hover, selected, `.in-library` (gold border + glow), `.fake-folder` (dashed border).
-  - Button: default, hover (`translateY(-1px)`), focus-visible (2px solid `#4173d6` outline, `outline-offset: 2px`), disabled (opacity 0.5).
+  - Card: default, hover, selected, `.in-library` (gold border), `.fake-folder` (dashed border).
+  - Button: default, hover (one surface step up), focus-visible (2px `--vwr-focus` outline, `outline-offset: 2px`), disabled (opacity 0.5).
   - Pill: active (filled accent), inactive (transparent border).
-- **Token/component ownership:** `vaultwares-themes` submodule owns canonical tokens. `index.css` owns app-specific component overrides. `themes.css` owns the 14-theme variable blocks.
+- **Token/component ownership:** the `vaultwares-themes` submodule owns the tokens; `index.css` owns the app's own rules.
 
 ## Accessibility
 
 - **Priority note:** Responsive behavior and interaction polish are higher priority than accessibility. Accessibility improvements are deferred to final polish phase.
 - **Target standard:** WCAG AA (4.5:1 body contrast minimum). Aim for AAA where possible on primary text.
 - **Keyboard/focus behavior:**
-  - All interactive elements must have `:focus-visible` outline (`2px solid var(--vault-blue)`, `outline-offset: 2px`). Blue `#4173d6` replaces the retired cyan.
+  - All interactive elements must have `:focus-visible` outline (`2px solid var(--vwr-focus)`, `outline-offset: 2px`).
   - Custom dialogs must restore focus to trigger on close.
   - Custom modals (player, settings) need `tabindex="-1"` + programmatic `.focus()` on open.
   - Grid cards need `tabIndex="0"` and Space/Enter keydown handlers.
   - Hover-revealed children must also respond to `:focus-within`.
 - **Contrast/readability:**
-  - Console mode text on surface must exceed 4.5:1.
-  - Warm mode uses `#161320` on `#F5F1E8` for ~12:1 ratio.
+  - Text on any surface must exceed 4.5:1.
 - **Screen-reader semantics:**
   - Loading overlays: `role="status"`, `aria-live="polite"`.
   - Custom modals: `role="dialog"`, `aria-modal="true"`, `aria-label`.
@@ -160,7 +144,7 @@
 - **Loading:** `.spinner` (48px, rotating border) + status message. Progress bar for directory scanning.
 - **Empty:** `.empty-state` with icon, heading, description, and CTA button (e.g., "Browse Vault").
 - **Error:** Toast notification with `.toast.error` border color. Console error messages in monospace for technical contexts.
-- **Success:** Toast with `.toast.success` border color. Clipboard operations show green upward fade pill.
+- **Success:** Toast with `.toast.success` border color. Clipboard operations show a violet pill that fades upward.
 - **Disabled:** `opacity: 0.5`, `cursor: not-allowed`, and `title` explaining why (e.g., "No folder selected").
 - **Offline/slow network:** Not currently a distinct state. Open question: should Real-Debrid streams show buffering/retry UI?
 
@@ -173,7 +157,7 @@
   - "Collections" = video groupings. "Playlists" = music groupings (no longer shown here; music lives in vault-music). "Albums" = photo groupings.
   - "Clipping" = exporting a video segment (not "cutting" or "trimming" to avoid editor confusion).
 - **Microcopy rules:**
-  - Use sentence case for descriptions, title case for buttons and labels.
+  - Use sentence case for descriptions, normal case for buttons and labels.
   - Placeholder text should surface keyboard shortcuts where applicable (e.g., "Search files… (Ctrl/Cmd+F)").
   - Action confirmations should state the outcome, not just the action ("Clip saved to Videos" not "Export complete").
 
@@ -181,11 +165,10 @@
 
 - **Framework/styling system:**
   - Electron + vanilla HTML/CSS/JS. No React, Vue, or other component framework.
-  - CSS custom properties (`--vault-*` and `--vt-*`) are the design token layer.
-  - `index.css` is the canonical app stylesheet; `themes.css` holds theme variable blocks.
+  - CSS custom properties (`--vwr-*`) are the design token layer.
+  - `index.css` is the only app stylesheet; it imports the design system.
 - **Design-token constraints:**
-  - Never use raw hex values — always reference `--vault-*` or `--vt-*` tokens.
-  - Warm/Console shell classes (`.vw-warm-shell`, `.vw-console-shell`) override the token map at the body level.
+  - Never use raw hex values — always reference `--vwr-*` tokens.
 - **Performance constraints:**
   - Grid must handle 1000+ cards without jank. Use `content-visibility` or virtual scrolling if needed.
   - Thumbnail generation is offloaded to FFmpeg idle timer (60s) and ImageMagick adaptive-sharpen pipeline.
@@ -194,12 +177,11 @@
   - Windows primary. macOS/Linux supported but secondary.
   - Electron 41.x. Node.js built-ins available in main + preload.
 - **Test/screenshot expectations:**
-  - Playwright is listed as a devDependency. Visual regression should cover: grid layout, player modal, theme switching, empty states.
+  - Playwright is listed as a devDependency. Visual regression should cover: grid layout, player modal, empty states.
   - ROADMAP indicates screenshot/QA expectations for feature polish.
 
 ## Open questions
 
-- [ ] **Custom icon set integration** — User has commissioned icons with a "gap on the longer edge" style. Need to convert React components to inline SVG and integrate into the vanilla JS stack. / Owner: Design / Impact: Icon system and component library.
 - [ ] **Photo editor toolset** — "New Windows Photos and more" — need to define exact tool list (crop, rotate, filters, adjustments, markup, etc.). / Owner: UX / Impact: Photo editor toolbar design.
 
 ## Future features (backlog)

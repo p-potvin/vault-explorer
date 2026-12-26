@@ -195,14 +195,14 @@
     function renderEmptyFolderState(container, heading, message) {
         container.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 48px 24px; text-align:center;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 52px; height: 52px; margin-bottom: 16px; color: var(--vault-accent, #E5A93B); opacity: 0.85;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 52px; height: 52px; margin-bottom: 16px; color: var(--vwr-violet); opacity: 0.85;">
                     <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5"></path>
                     <polygon points="12 11 12 17 17 14 12 11" fill="currentColor" opacity="0.3"></polygon>
                 </svg>
-                <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700; color: var(--vault-text); font-family: var(--font-sans);">${window.escapeHtml(heading)}</h3>
-                <p style="margin: 0 0 20px; font-size: 13px; color: var(--vault-slate); max-width: 440px; line-height: 1.5;">${window.escapeHtml(message)}</p>
-                <button id="debrids-btn-browse-folder" style="background: var(--vault-accent); color: var(--vt-primary, #0b0813); font-weight: 700; border: none; padding: 8px 20px; border-radius: 4px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); transition: all 0.2s;">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5"/></svg>
+                <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 600; color: var(--vwr-text); font-family: var(--vwr-font-text);">${window.escapeHtml(heading)}</h3>
+                <p style="margin: 0 0 20px; font-size: 14px; color: var(--vwr-muted); max-width: 440px; line-height: 1.5;">${window.escapeHtml(message)}</p>
+                <button id="debrids-btn-browse-folder" style="background: var(--ve-act); color: var(--vwr-on-violet); font-weight: 600; border: none; padding: 8px 20px; border-radius: var(--vwr-radius-control); font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: var(--vwr-font-text); transition: all 0.2s;">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                     Choose Debrids Folder
                 </button>
             </div>
@@ -245,13 +245,11 @@
             const countBadge = playlist.itemCount > 0 ? `${playlist.itemCount} STREAMS` : 'M3U PLAYLIST';
 
             card.innerHTML = `
-                <div class="thumbnail-container" style="position:relative; width:100%; aspect-ratio:16/9; background:linear-gradient(135deg, rgba(229,169,59,0.12), rgba(168,85,247,0.15)); display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:4px; border:1px solid var(--vault-border); overflow:hidden;">
-                    <div style="width:48px; height:48px; border-radius:50%; background:rgba(0,0,0,0.4); border:1px solid var(--vault-accent); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(0,0,0,0.3); transition:all 0.2s ease;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; color:var(--vault-accent); margin-left:2px;">
-                            <polygon points="5 3 19 12 5 21 5 3" fill="var(--vault-accent)"></polygon>
-                        </svg>
+                <div class="thumbnail-container" style="position:relative; width:100%; aspect-ratio:16/9; background:linear-gradient(135deg, var(--vwr-violet-soft), var(--vwr-violet-soft)); display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:var(--vwr-radius-control); border:1px solid var(--vwr-line); overflow:hidden;">
+                    <div style="width:48px; height:48px; border-radius:50%; background:var(--vwr-sunken); border:1px solid var(--vwr-violet); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(0,0,0,0.3); transition:all 0.2s ease;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; color:var(--vwr-violet); margin-left:2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                     </div>
-                    <div class="duration-badge" style="display:block; position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.85); border:1px solid var(--vault-border); color:var(--vault-accent); font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:3px; letter-spacing:0.04em;">
+                    <div class="duration-badge" style="display:block; position:absolute; bottom:8px; right:8px; background:var(--vwr-media-scrim); border:1px solid var(--vwr-line); color:var(--vwr-violet); font-family:var(--vwr-font-text); font-size:12px; font-weight:600; padding:2px 6px; border-radius:var(--vwr-radius-control);">
                         ${window.escapeHtml(countBadge)}
                     </div>
                 </div>
@@ -392,8 +390,8 @@
         filterContainer.innerHTML = '';
 
         const filters = [];
-        if (videoCount > 0) filters.push({ id: 'video', label: `🎬 Videos (${videoCount})` });
-        if (imageCount > 0) filters.push({ id: 'image', label: `🖼️ Images (${imageCount})` });
+        if (videoCount > 0) filters.push({ id: 'video', label: `Videos (${videoCount})` });
+        if (imageCount > 0) filters.push({ id: 'image', label: `Images (${imageCount})` });
         if (videoCount > 0 && imageCount > 0) filters.push({ id: 'all', label: `All (${totalCount})` });
 
         // If only 1 type exists, no need for filter pills
@@ -404,17 +402,16 @@
             const isActive = window.currentDebridFilter === f.id;
             btn.className = `debrid-filter-pill ${isActive ? 'active' : ''}`;
             btn.style.cssText = `
-                background: ${isActive ? 'var(--vault-accent)' : 'rgba(255,255,255,0.06)'};
-                color: ${isActive ? 'var(--vt-primary, #0b0813)' : 'var(--vault-text)'};
-                font-weight: 700;
-                font-family: var(--font-mono);
-                font-size: 10px;
-                border: 1px solid ${isActive ? 'transparent' : 'var(--vault-border)'};
+                background: ${isActive ? 'var(--vwr-violet)' : 'var(--vwr-raised)'};
+                color: ${isActive ? 'var(--vwr-on-violet)' : 'var(--vwr-text)'};
+                font-weight: 600;
+                font-family: var(--vwr-font-text);
+                font-size: 12px;
+                border: 1px solid ${isActive ? 'transparent' : 'var(--vwr-line)'};
                 padding: 4px 10px;
-                border-radius: 4px;
+                border-radius: var(--vwr-radius-control);
                 cursor: pointer;
                 transition: all 0.2s;
-                letter-spacing: 0.03em;
             `;
             btn.textContent = f.label;
             btn.addEventListener('click', () => {
@@ -479,14 +476,14 @@
             card.innerHTML = `
                 <div class="thumbnail-container">
                     ${item.thumbnail ? `<img class="thumbnail" src="${window.sanitizePath(item.thumbnail)}" alt="${window.escapeHtml(item.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">` : ''}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:40px; height:40px; color:var(--vault-accent); opacity:0.75; display:${item.thumbnail ? 'none' : 'block'};">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:40px; height:40px; color:var(--vwr-violet); opacity:0.75; display:${item.thumbnail ? 'none' : 'block'};">
                         ${isImage ? '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>' : '<polygon points="5 3 19 12 5 21 5 3"></polygon>'}
                     </svg>
-                    <div class="stream-badge" style="position:absolute; top:8px; left:8px; background:rgba(168,85,247,0.85); color:#fff; font-family:var(--font-mono); font-size:9px; font-weight:700; padding:2px 6px; border-radius:3px; letter-spacing:0.04em;">
+                    <div class="stream-badge" style="position:absolute; top:8px; left:8px; background:var(--vwr-violet); color:var(--vwr-title); font-family:var(--vwr-font-text); font-size:12px; font-weight:600; padding:2px 6px; border-radius:var(--vwr-radius-control);">
                         ${isImage ? 'IMAGE' : 'STREAM'}
                     </div>
                     ${durationStr ? `<div class="duration-badge" style="display:block;">${durationStr}</div>` : ''}
-                    ${sizeStr ? `<div class="size-badge" style="position:absolute; bottom:8px; left:8px; background:rgba(0,0,0,0.75); color:#fff; font-family:var(--font-mono); font-size:9.5px; padding:2px 6px; border-radius:3px; border:1px solid var(--vault-border);">${sizeStr}</div>` : ''}
+                    ${sizeStr ? `<div class="size-badge" style="position:absolute; bottom:8px; left:8px; background:var(--vwr-media-scrim); color:var(--vwr-title); font-family:var(--vwr-font-text); font-size:12px; padding:2px 6px; border-radius:var(--vwr-radius-control); border:1px solid var(--vwr-line);">${sizeStr}</div>` : ''}
                 </div>
                 <div class="filename-container">
                     <div class="filename" title="${window.escapeHtml(item.name)}">
