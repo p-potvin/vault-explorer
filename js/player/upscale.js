@@ -31,7 +31,7 @@ function upscaleSetStatus(text, color) {
         : '';
     const safeText = window.escapeHtml ? window.escapeHtml(String(text)) : String(text);
     badge.innerHTML = arrow + safeText;
-    badge.style.background = color || 'rgba(0,0,0,0.65)';
+    badge.style.background = color || 'var(--vwr-media-scrim)';
 }
 
 function toArrayBuffer(value) {
@@ -70,7 +70,7 @@ function createUpscaleBadge() {
     if (!badge) {
         badge = document.createElement('div');
         badge.id = 'upscale-badge';
-        badge.style.cssText = 'position:absolute;top:52px;left:12px;z-index:210;padding:3px 8px;border-radius:4px;font-size:10px;font-family:var(--font-body);font-weight:700;letter-spacing:0.06em;color:#fff;pointer-events:none;background:rgba(0,0,0,0.65);';
+        badge.style.cssText = 'position:absolute;top:52px;left:12px;z-index:210;padding:3px 8px;border-radius:var(--vwr-radius-control);font-size:12px;font-family:var(--vwr-font-text);font-weight:600;color:var(--vwr-title);pointer-events:none;background:var(--vwr-media-scrim);';
         el('video-modal').appendChild(badge);
     }
     return badge;
@@ -97,7 +97,7 @@ async function startUpscaleMode() {
     upscaleQueueBytes = 0;
     upscaleAppending = false;
     createUpscaleBadge();
-    upscaleSetStatus('RTX VSR · initializing…', '#1a1a2e');
+    upscaleSetStatus('RTX VSR · initializing…', 'var(--vwr-media-scrim)');
 
     const rawPath = sourcePathFromFileUrl(upscaleOrigSrc);
     window.electronAPI.offUpscaleChunk();
@@ -106,14 +106,14 @@ async function startUpscaleMode() {
     window.electronAPI.onUpscaleStatus((status) => {
         if (runId !== upscaleRunId) return;
         const { type, chunk, width, height, error } = status || {};
-        if (type === 'init') upscaleSetStatus(`RTX VSR · ${width}×${height} → ${width * 2}×${height * 2} · buffering…`, '#0d1117');
-        else if (type === 'processing') upscaleSetStatus(`RTX VSR · ${chunk} frames · buffering…`, '#0d1117');
+        if (type === 'init') upscaleSetStatus(`RTX VSR · ${width}×${height} → ${width * 2}×${height * 2} · buffering…`, 'var(--vwr-media-scrim)');
+        else if (type === 'processing') upscaleSetStatus(`RTX VSR · ${chunk} frames · buffering…`, 'var(--vwr-media-scrim)');
         else if (type === 'done') {
             if (upscaleChunkCount === 0) {
                 endUpscaleWithError('AI upscaler produced no video.');
                 return;
             }
-            upscaleSetStatus('RTX VSR · complete', '#155724');
+            upscaleSetStatus('RTX VSR · complete', 'var(--vwr-media-scrim)');
             if (upscaleMS && upscaleMS.readyState === 'open') {
                 try { upscaleMS.endOfStream(); } catch (_) { }
             }
@@ -139,7 +139,7 @@ async function startUpscaleMode() {
                 endUpscaleWithError('AI upscaling could not keep up with the enhanced stream.');
                 return;
             }
-            upscaleSetStatus(`RTX VSR · buf ${upscaleChunkCount} chunk(s)`, '#0d3349');
+            upscaleSetStatus(`RTX VSR · buf ${upscaleChunkCount} chunk(s)`, 'var(--vwr-media-scrim)');
             upscaleQueue.push(chunk);
             upscaleFlushQueue();
         } catch (error) {

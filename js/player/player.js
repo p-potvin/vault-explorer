@@ -346,7 +346,7 @@ function updateAutoplayUI() {
         btn.classList.add('active');
         knob.setAttribute('cx', '12');
         btn.setAttribute('title', 'Autoplay: Instant');
-        btn.style.color = 'var(--vault-accent)';
+        btn.style.color = 'var(--vwr-violet)';
     } else if (window.autoplayMode === '3s') {
         btn.classList.add('active');
         knob.setAttribute('cx', '16');
@@ -461,7 +461,7 @@ async function playItem(idx, sourceItems = null, { startAt = null } = {}) {
     const titleEl = el('player-title');
     if (titleEl) {
         if (itm.enhancedPath) {
-            const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:12px; height:12px; display:inline-block; vertical-align:middle; margin-left:6px; color:var(--vault-gold);') : '';
+            const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:12px; height:12px; display:inline-block; vertical-align:middle; margin-left:6px; color:var(--vwr-violet);') : '';
             titleEl.innerHTML = `${baseTitle} ${magicIcon}`;
         } else {
             titleEl.textContent = baseTitle;
@@ -470,8 +470,8 @@ async function playItem(idx, sourceItems = null, { startAt = null } = {}) {
     const tbTitle = el('titlebar-video-title');
     if (tbTitle) {
         if (itm.enhancedPath) {
-            const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:10px; height:10px; display:inline-block; vertical-align:middle; margin-left:4px; color:var(--vault-gold);') : '';
-            tbTitle.innerHTML = `·  Playing: ${itm.name} ${magicIcon} <span style="font-size:9.5px; opacity:0.8;">[Enhanced]</span>`;
+            const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:10px; height:10px; display:inline-block; vertical-align:middle; margin-left:4px; color:var(--vwr-violet);') : '';
+            tbTitle.innerHTML = `·  Playing: ${window.escapeHtml(itm.name)} ${magicIcon} <span style="font-size:12px; opacity:0.8;">[Enhanced]</span>`;
         } else {
             tbTitle.textContent = `·  Playing: ${itm.name}`;
         }
@@ -842,7 +842,7 @@ function initPlayer() {
         const btnSubs = el('btn-subtitles');
         if (btnSubs) {
             btnSubs.classList.remove('active');
-            btnSubs.innerHTML = `${window.icons ? window.icons.subtitles('', 'width:14px; height:14px; display:block; flex-shrink:0;') : ''}<span>CC</span> ▾`;
+            btnSubs.innerHTML = `${window.icons ? window.icons.subtitles('', 'width:14px; height:14px; display:block; flex-shrink:0;') : ''}<span>CC</span> ${window.icons ? window.icons['chevron-down']('', 'width:12px; height:12px; display:block; flex-shrink:0;') : ''}`;
         }
         // Re-disable AI button
         const btnUpscale = el('btn-upscale');
@@ -1329,9 +1329,9 @@ function initPlayer() {
                 const opt = document.createElement('div');
                 const qLabel = (q.quality || q.label || 'Stream').toUpperCase();
                 const isActive = activeQual.toUpperCase() === qLabel;
-                opt.style.cssText = `padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--font-mono); font-size:11px; transition:background 0.2s; color:${isActive ? 'var(--vault-accent)' : 'var(--vault-text)'}; font-weight:${isActive ? '700' : '500'};`;
-                opt.innerHTML = `${qLabel}${q.size ? ` <span style="color:var(--vault-slate); font-weight:400; font-size:10px;">${q.size}</span>` : ''}`;
-                opt.addEventListener('mouseenter', () => { opt.style.background = 'rgba(245,185,41,0.08)'; });
+                opt.style.cssText = `padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--vwr-font-text); font-size:12px; transition:background 0.2s; color:${isActive ? 'var(--vwr-violet)' : 'var(--vwr-text)'}; font-weight:${isActive ? '700' : '500'};`;
+                opt.innerHTML = `${qLabel}${q.size ? ` <span style="color:var(--vwr-muted); font-weight:400; font-size:12px;">${q.size}</span>` : ''}`;
+                opt.addEventListener('mouseenter', () => { opt.style.background = 'var(--vwr-violet-soft)'; });
                 opt.addEventListener('mouseleave', () => { opt.style.background = 'transparent'; });
                 opt.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -1382,12 +1382,12 @@ function initPlayer() {
 
             document.querySelectorAll('.speed-option').forEach(o => {
                 o.classList.remove('active');
-                o.style.color = 'var(--vault-text)';
+                o.style.color = 'var(--vwr-text)';
                 o.style.fontWeight = 'normal';
                 o.style.fontWeight = 'normal';
             });
             opt.classList.add('active');
-            opt.style.color = 'var(--vault-accent)';
+            opt.style.color = 'var(--vwr-violet)';
             opt.style.fontWeight = '600';
 
             el('speed-menu').style.display = 'none';
@@ -1580,13 +1580,13 @@ function initPlayer() {
             const input = document.createElement('input');
             input.type = 'text';
             input.value = oldName;
-            input.style.background = 'var(--vault-bg)';
-            input.style.color = 'var(--vault-text)';
-            input.style.border = '1px solid var(--vault-accent)';
+            input.style.background = 'var(--vwr-bg)';
+            input.style.color = 'var(--vwr-text)';
+            input.style.border = '1px solid var(--vwr-violet)';
             input.style.borderRadius = '4px';
             input.style.padding = '2px 8px';
             input.style.fontSize = '14px';
-            input.style.fontFamily = 'var(--font-mono)';
+            input.style.fontFamily = 'var(--vwr-font-text)';
             input.style.outline = 'none';
             input.style.width = '350px';
             input.style.textAlign = 'center';
@@ -1601,7 +1601,7 @@ function initPlayer() {
                 if (!newName || newName === oldName) {
                     const baseTitle = oldName.replace(/\.[^.]+$/, '');
                     if (itm.enhancedPath) {
-                        const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:12px; height:12px; display:inline-block; vertical-align:middle; margin-left:6px; color:var(--vault-gold);') : '';
+                        const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:12px; height:12px; display:inline-block; vertical-align:middle; margin-left:6px; color:var(--vwr-violet);') : '';
                         titleEl.innerHTML = `${baseTitle} ${magicIcon}`;
                     } else {
                         titleEl.textContent = baseTitle;
@@ -1622,7 +1622,7 @@ function initPlayer() {
 
                     const baseTitle = newName.replace(/\.[^.]+$/, '');
                     if (itm.enhancedPath) {
-                        const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:12px; height:12px; display:inline-block; vertical-align:middle; margin-left:6px; color:var(--vault-gold);') : '';
+                        const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:12px; height:12px; display:inline-block; vertical-align:middle; margin-left:6px; color:var(--vwr-violet);') : '';
                         titleEl.innerHTML = `${baseTitle} ${magicIcon}`;
                     } else {
                         titleEl.textContent = baseTitle;
@@ -1631,8 +1631,8 @@ function initPlayer() {
                     const tbTitle = el('titlebar-video-title');
                     if (tbTitle) {
                         if (itm.enhancedPath) {
-                            const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:10px; height:10px; display:inline-block; vertical-align:middle; margin-left:4px; color:var(--vault-gold);') : '';
-                            tbTitle.innerHTML = `·  Playing: ${newName} ${magicIcon} <span style="font-size:9.5px; opacity:0.8;">[Enhanced]</span>`;
+                            const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:10px; height:10px; display:inline-block; vertical-align:middle; margin-left:4px; color:var(--vwr-violet);') : '';
+                            tbTitle.innerHTML = `·  Playing: ${window.escapeHtml(newName)} ${magicIcon} <span style="font-size:12px; opacity:0.8;">[Enhanced]</span>`;
                         } else {
                             tbTitle.textContent = `·  Playing: ${newName}`;
                         }
@@ -1654,7 +1654,7 @@ function initPlayer() {
                     window.showToast((window.translations[window.currentLang === 'fr' ? 'fr' : 'en'].renameFailed || 'Rename failed: ') + res.error, 'error');
                     const baseTitle = oldName.replace(/\.[^.]+$/, '');
                     if (itm.enhancedPath) {
-                        const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:12px; height:12px; display:inline-block; vertical-align:middle; margin-left:6px; color:var(--vault-gold);') : '';
+                        const magicIcon = window.icons ? window.icons.magic('magic-inline-icon', 'width:12px; height:12px; display:inline-block; vertical-align:middle; margin-left:6px; color:var(--vwr-violet);') : '';
                         titleEl.innerHTML = `${baseTitle} ${magicIcon}`;
                     } else {
                         titleEl.textContent = baseTitle;

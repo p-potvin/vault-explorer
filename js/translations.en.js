@@ -23,7 +23,7 @@ window.translationsEn = {
   enterFolderName: "Enter Folder Name:",
   cancel: "Cancel",
   create: "Create",
-  folderSize: "TOTAL SIZE:",
+  folderSize: "Total size:",
   noFolderSelected: "No folder selected...",
   selected: "selected",
   items: "items",

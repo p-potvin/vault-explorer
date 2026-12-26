@@ -49,11 +49,11 @@ async function selectSubtitleTrack(trackIdx) {
         const idx = parseInt(opt.dataset.idx);
         if (idx === trackIdx) {
             opt.classList.add('active');
-            opt.style.color = 'var(--vault-accent)';
+            opt.style.color = 'var(--vwr-violet)';
             opt.style.fontWeight = '600';
         } else {
             opt.classList.remove('active');
-            opt.style.color = 'var(--vault-text)';
+            opt.style.color = 'var(--vwr-text)';
             opt.style.fontWeight = 'normal';
         }
     });
@@ -167,7 +167,7 @@ function refreshSubtitlesList() {
             const isActive = window._selectedSubtitleIdx === idx;
             if (isActive) {
                 opt.classList.add('active');
-                opt.style.color = 'var(--vault-accent)';
+                opt.style.color = 'var(--vwr-violet)';
                 opt.style.fontWeight = '600';
             }
 
@@ -186,12 +186,12 @@ function refreshSubtitlesList() {
             opt.type = 'button';
             opt.className = 'subtitle-option';
             opt.dataset.idx = i;
-            opt.style.cssText = 'padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:12px; color:var(--vault-text); transition:background 0.2s; background:transparent; border:none; width:100%;';
+            opt.style.cssText = 'padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--vwr-font-text); font-size:13px; color:var(--vwr-text); transition:background 0.2s; background:transparent; border:none; width:100%;';
             opt.textContent = track.label || `Track ${i + 1}`;
 
             if (track.mode === 'showing') {
                 opt.classList.add('active');
-                opt.style.color = 'var(--vault-accent)';
+                opt.style.color = 'var(--vwr-violet)';
                 opt.style.fontWeight = '600';
             }
 
@@ -209,7 +209,7 @@ function refreshSubtitlesList() {
         // Mirror the explicit selection: Off is active when nothing is picked.
         const offActive = window._selectedSubtitleIdx === -1 || window._selectedSubtitleIdx === undefined;
         offOption.classList.toggle('active', offActive);
-        offOption.style.color = offActive ? 'var(--vault-accent)' : 'var(--vault-text)';
+        offOption.style.color = offActive ? 'var(--vwr-violet)' : 'var(--vwr-text)';
         offOption.style.fontWeight = offActive ? '600' : 'normal';
         offOption.onclick = (e) => {
             e.stopPropagation();
@@ -237,15 +237,15 @@ function showAsrContextMenu(anchorEl, defaultLangs) {
         menu.id = 'asr-generation-context-menu';
         menu.style.cssText = `
             position: fixed;
-            background: var(--vault-card-bg, rgba(25, 20, 35, 0.95));
-            border: 1px solid var(--vault-border, rgba(255,255,255,0.08));
-            border-radius: 8px;
+            background: var(--vwr-surface);
+            border: 1px solid var(--vwr-line);
+            border-radius: var(--vwr-radius-card);
             padding: 12px;
             z-index: 10006;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: var(--vwr-shadow);
             backdrop-filter: blur(8px);
-            font-family: var(--font-body), sans-serif;
-            color: var(--vault-text, #fff);
+            font-family: var(--vwr-font-text), sans-serif;
+            color: var(--vwr-text);
             width: 240px;
             display: flex;
             flex-direction: column;
@@ -253,7 +253,7 @@ function showAsrContextMenu(anchorEl, defaultLangs) {
         `;
 
         const title = document.createElement('div');
-        title.style.cssText = 'font-size:10px; font-weight:700; text-transform:uppercase; color:var(--vault-gold); letter-spacing:0.05em; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.08); user-select:none;';
+        title.style.cssText = 'font-size:12px; font-weight:600; color:var(--vwr-violet); padding-bottom:6px; border-bottom:1px solid var(--vwr-line); user-select:none;';
         title.textContent = t.asrGenerateSubtitles || 'Generate Subtitles';
         menu.appendChild(title);
 
@@ -294,15 +294,15 @@ function showAsrContextMenu(anchorEl, defaultLangs) {
 
         function createLangItem(lang) {
             const item = document.createElement('label');
-            item.style.cssText = 'display:flex; align-items:center; gap:8px; cursor:pointer; font-size:11px; padding:4px 6px; border-radius:4px; transition:background 0.2s; user-select:none;';
-            item.addEventListener('mouseenter', () => item.style.background = 'rgba(255,255,255,0.06)');
+            item.style.cssText = 'display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; padding:4px 6px; border-radius:var(--vwr-radius-control); transition:background 0.2s; user-select:none;';
+            item.addEventListener('mouseenter', () => item.style.background = 'var(--vwr-raised)');
             item.addEventListener('mouseleave', () => item.style.background = 'transparent');
 
             const cb = document.createElement('input');
             cb.type = 'checkbox';
             cb.value = lang.code;
             cb.checked = selectedCodes.has(lang.code);
-            cb.style.cssText = 'accent-color:var(--vault-accent); width:12px; height:12px; margin:0; cursor:pointer;';
+            cb.style.cssText = 'accent-color:var(--vwr-violet); width:12px; height:12px; margin:0; cursor:pointer;';
             cb.addEventListener('change', () => {
                 if (cb.checked) {
                     selectedCodes.add(lang.code);
@@ -336,23 +336,23 @@ function showAsrContextMenu(anchorEl, defaultLangs) {
         renderList(initialList);
 
         const showMore = document.createElement('div');
-        showMore.style.cssText = 'font-size:10px; color:var(--vault-accent); cursor:pointer; text-align:center; padding:6px 0; border-top:1px dashed rgba(255,255,255,0.08); margin-top:4px; font-weight:600; user-select:none;';
+        showMore.style.cssText = 'font-size:12px; color:var(--vwr-violet); cursor:pointer; text-align:center; padding:6px 0; border-top:1px dashed var(--vwr-line); margin-top:4px; font-weight:600; user-select:none;';
         showMore.textContent = t.asrShowMore || 'Show more...';
         menu.appendChild(showMore);
 
         const boostWrap = document.createElement('div');
-        boostWrap.style.cssText = 'border-top:1px solid rgba(255,255,255,0.08); padding-top:8px; display:flex; flex-direction:column; gap:6px;';
+        boostWrap.style.cssText = 'border-top:1px solid var(--vwr-line); padding-top:8px; display:flex; flex-direction:column; gap:6px;';
 
         const boostLabel = document.createElement('label');
         boostLabel.htmlFor = 'asr-volume-boost';
-        boostLabel.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:10px; color:var(--vault-text); font-weight:700; text-transform:uppercase; user-select:none;';
+        boostLabel.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px; color:var(--vwr-text); font-weight:600; user-select:none;';
 
         const boostText = document.createElement('span');
         boostText.textContent = t.asrVolumeBoost || 'Voice boost';
 
         const boostValue = document.createElement('span');
         boostValue.id = 'asr-volume-boost-value';
-        boostValue.style.cssText = 'color:var(--vault-accent); font-family:var(--font-mono); white-space:nowrap;';
+        boostValue.style.cssText = 'color:var(--vwr-violet); font-family:var(--vwr-font-text); white-space:nowrap;';
 
         const formatBoost = (value) => `+${Math.round((value - 1) * 100)}%`;
         boostValue.textContent = formatBoost(volumeBoost);
@@ -368,7 +368,7 @@ function showAsrContextMenu(anchorEl, defaultLangs) {
         boostSlider.step = '0.1';
         boostSlider.value = String(volumeBoost);
         boostSlider.title = t.asrVolumeBoostHint || 'Boost mixed vocals for clearer subtitles';
-        boostSlider.style.cssText = 'width:100%; accent-color:var(--vault-accent); cursor:pointer;';
+        boostSlider.style.cssText = 'width:100%; accent-color:var(--vwr-violet); cursor:pointer;';
         boostSlider.addEventListener('input', () => {
             volumeBoost = clampVolumeBoost(boostSlider.value);
             boostValue.textContent = formatBoost(volumeBoost);
@@ -438,10 +438,10 @@ function showAsrContextMenu(anchorEl, defaultLangs) {
         });
 
         const btnRow = document.createElement('div');
-        btnRow.style.cssText = 'display:flex; justify-content:flex-end; gap:6px; border-top:1px solid rgba(255,255,255,0.08); padding-top:6px; margin-top:4px;';
+        btnRow.style.cssText = 'display:flex; justify-content:flex-end; gap:6px; border-top:1px solid var(--vwr-line); padding-top:6px; margin-top:4px;';
 
         const cancelBtn = document.createElement('button');
-        cancelBtn.style.cssText = 'background:transparent; border:1px solid var(--vault-border, rgba(255,255,255,0.15)); color:var(--vault-text, #fff); font-size:10px; font-weight:600; padding:4px 8px; border-radius:4px; cursor:pointer; font-family:var(--font-mono);';
+        cancelBtn.style.cssText = 'background:transparent; border:1px solid var(--vwr-line); color:var(--vwr-text); font-size:12px; font-weight:600; padding:4px 8px; border-radius:var(--vwr-radius-control); cursor:pointer; font-family:var(--vwr-font-text);';
         cancelBtn.textContent = t.cancel || 'Cancel';
 
         const cleanup = () => {
@@ -455,7 +455,7 @@ function showAsrContextMenu(anchorEl, defaultLangs) {
         });
 
         const applyBtn = document.createElement('button');
-        applyBtn.style.cssText = 'background:var(--vault-accent); color:var(--vault-accent-text, #0b0813); border:none; font-size:10px; font-weight:700; padding:4px 10px; border-radius:4px; cursor:pointer; font-family:var(--font-mono);';
+        applyBtn.style.cssText = 'background:var(--ve-act); color:var(--vwr-on-violet); border:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:var(--vwr-radius-control); cursor:pointer; font-family:var(--vwr-font-text);';
         applyBtn.textContent = t.generate || 'Generate';
         applyBtn.addEventListener('click', () => {
             const chosen = Array.from(selectedCodes);

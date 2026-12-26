@@ -207,7 +207,7 @@ function applyFilters() {
             : `<button style="margin-top:16px;" onclick="document.getElementById('path-display').click()">Browse Vault</button>`;
         el('file-grid').innerHTML = `
            <div class="empty-state" style="grid-column: 1 / -1;">
-               ${window.icons ? window.icons.search('', 'width: 48px; height: 48px; margin-bottom: 12px; color: var(--vault-slate);') : ''}
+               ${window.icons ? window.icons.search('', 'width: 48px; height: 48px; margin-bottom: 12px; color: var(--vwr-muted);') : ''}
                <h3>${window.translations[window.currentLang].noItemsFound}</h3>
                <p>${window.translations[window.currentLang].adjustFilters}</p>
                ${ctaButton}

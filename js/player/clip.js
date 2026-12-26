@@ -113,14 +113,14 @@ function createClipUIElements() {
         position: absolute;
         width: 6px;
         height: 20px;
-        background: var(--vault-accent);
-        border-radius: 2px;
+        background: var(--ve-act);
+        border-radius: var(--vwr-radius-control);
         top: -5px;
         left: 0;
         cursor: ew-resize;
         pointer-events: auto;
         border: 1px solid white;
-        box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        box-shadow: none;
         transition: transform 0.1s;
     `;
     startMarkerEl.title = 'Start of clip - drag to adjust';
@@ -133,14 +133,14 @@ function createClipUIElements() {
         position: absolute;
         width: 6px;
         height: 20px;
-        background: var(--vault-accent);
-        border-radius: 2px;
+        background: var(--ve-act);
+        border-radius: var(--vwr-radius-control);
         top: -5px;
         left: 0;
         cursor: ew-resize;
         pointer-events: auto;
         border: 1px solid white;
-        box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        box-shadow: none;
         transition: transform 0.1s;
     `;
     endMarkerEl.title = 'End of clip - drag to adjust';
@@ -152,8 +152,8 @@ function createClipUIElements() {
     clipRegionEl.style.cssText = `
         position: absolute;
         height: 6px;
-        background: rgba(245, 185, 41, 0.3);
-        border-radius: 3px;
+        background: var(--vwr-violet-soft);
+        border-radius: var(--vwr-radius-control);
         top: 8px;
         left: 0;
         pointer-events: none;
@@ -171,10 +171,10 @@ function createClipUIElements() {
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        border: 2px solid var(--vault-accent);
-        border-radius: 6px;
-        box-shadow: 0 15px 40px rgba(0,0,0,0.7);
-        background: #000;
+        border: 2px solid var(--vwr-violet);
+        border-radius: var(--vwr-radius-control);
+        box-shadow: var(--vwr-shadow);
+        background: var(--vwr-media);
         z-index: 3400;
         display: none;
         pointer-events: none;
@@ -190,17 +190,17 @@ function createClipUIElements() {
         bottom: 28px;
         left: calc(50% + 15px);
         transform: translateX(-50%);
-        background: var(--vault-accent);
-        color: #0b0813;
+        background: var(--ve-act);
+        color: var(--vwr-on-violet);
         padding: 4px 12px;
-        border-radius: 4px;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        font-weight: 700;
+        border-radius: var(--vwr-radius-control);
+        font-family: var(--vwr-font-text);
+        font-size: 12px;
+        font-weight: 600;
         z-index: 15;
         display: none;
         pointer-events: none;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        box-shadow: var(--vwr-shadow);
     `;
     clipMarkersContainer.appendChild(clipDurationDisplay);
     
@@ -360,7 +360,7 @@ function startClipMode() {
     vp.pause();
     const btnPlayEl = document.getElementById('btn-playpause');
     if (btnPlayEl) {
-        btnPlayEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px; height:16px; display:block;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+        btnPlayEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px; height:16px; display:block;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
     }
     
     console.log('[Clip] Video paused, setting up markers');
@@ -438,7 +438,7 @@ function cancelClipMode() {
         vp.play().catch(() => {});
         const btnPlayEl = document.getElementById('btn-playpause');
         if (btnPlayEl) {
-            btnPlayEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px; height:16px; display:block;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+            btnPlayEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px; height:16px; display:block;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
         }
     }
     window.showToast('Clip mode cancelled', 'warning');
@@ -532,7 +532,7 @@ function updateClipPreviewFrame() {
 }
 
 // ============================================================================
-// CLIP MODE TOOLBAR
+// Clip mode TOOLBAR
 // ============================================================================
 
 function showClipToolbar() {
@@ -549,13 +549,13 @@ function showClipToolbar() {
         align-items: center;
         gap: 12px;
         padding: 8px 18px;
-        background: rgba(11, 8, 19, 0.92);
-        border: 1px solid var(--vault-accent);
-        border-radius: 8px;
-        box-shadow: 0 8px 30px rgba(245, 185, 41, 0.15), 0 0 0 1px rgba(245, 185, 41, 0.1);
+        background: var(--vwr-surface);
+        border: 1px solid var(--vwr-violet);
+        border-radius: var(--vwr-radius-card);
+        box-shadow: none;
         backdrop-filter: blur(12px);
         z-index: 10500;
-        font-family: var(--font-mono);
+        font-family: var(--vwr-font-text);
         animation: clipToolbarIn 0.25s ease-out;
     `;
     
@@ -575,32 +575,28 @@ function showClipToolbar() {
     // Clip mode label
     const label = document.createElement('span');
     label.style.cssText = `
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--vault-accent);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--vwr-violet);
         display: flex;
         align-items: center;
         gap: 6px;
     `;
     label.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-        </svg>
-        CLIP MODE
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:12px;height:12px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Clip mode
     `;
     
     // Duration indicator (updated reactively)
     const durationSpan = document.createElement('span');
     durationSpan.id = 'clip-toolbar-duration';
     durationSpan.style.cssText = `
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 600;
-        color: var(--vault-text);
+        color: var(--vwr-text);
         padding: 2px 8px;
-        background: rgba(255,255,255,0.06);
-        border-radius: 4px;
+        background: var(--vwr-raised);
+        border-radius: var(--vwr-radius-control);
         min-width: 50px;
         text-align: center;
     `;
@@ -610,16 +606,14 @@ function showClipToolbar() {
     const saveBtn = document.createElement('button');
     saveBtn.id = 'clip-toolbar-save';
     saveBtn.style.cssText = `
-        background: var(--vault-accent);
-        color: #0b0813;
+        background: var(--ve-act);
+        color: var(--vwr-on-violet);
         border: none;
         padding: 5px 14px;
-        border-radius: 4px;
-        font-weight: 700;
-        font-size: 10px;
-        font-family: var(--font-mono);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        border-radius: var(--vwr-radius-control);
+        font-weight: 600;
+        font-size: 12px;
+        font-family: var(--vwr-font-text);
         cursor: pointer;
         transition: filter 0.15s;
         display: flex;
@@ -627,12 +621,8 @@ function showClipToolbar() {
         gap: 5px;
     `;
     saveBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:11px;height:11px;">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        Save Clip
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:11px;height:11px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Save clip
     `;
     saveBtn.onmouseenter = () => { saveBtn.style.filter = 'brightness(1.15)'; };
     saveBtn.onmouseleave = () => { saveBtn.style.filter = ''; };
@@ -643,25 +633,24 @@ function showClipToolbar() {
     cancelBtn.id = 'clip-toolbar-cancel';
     cancelBtn.style.cssText = `
         background: transparent;
-        color: var(--vault-slate);
-        border: 1px solid var(--vault-border);
+        color: var(--vwr-muted);
+        border: 1px solid var(--vwr-line);
         padding: 5px 12px;
-        border-radius: 4px;
+        border-radius: var(--vwr-radius-control);
         font-weight: 600;
-        font-size: 10px;
-        font-family: var(--font-mono);
-        text-transform: uppercase;
+        font-size: 12px;
+        font-family: var(--vwr-font-text);
         cursor: pointer;
         transition: all 0.15s;
     `;
     cancelBtn.textContent = 'Cancel';
     cancelBtn.onmouseenter = () => {
-        cancelBtn.style.borderColor = 'var(--vault-slate)';
-        cancelBtn.style.color = 'var(--vault-text)';
+        cancelBtn.style.borderColor = 'var(--vwr-muted)';
+        cancelBtn.style.color = 'var(--vwr-text)';
     };
     cancelBtn.onmouseleave = () => {
-        cancelBtn.style.borderColor = 'var(--vault-border)';
-        cancelBtn.style.color = 'var(--vault-slate)';
+        cancelBtn.style.borderColor = 'var(--vwr-line)';
+        cancelBtn.style.color = 'var(--vwr-muted)';
     };
     cancelBtn.onclick = () => { cancelClipMode(); };
     
@@ -749,7 +738,7 @@ function showClipEditingDialog(clipData) {
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.85);
+        background: var(--vwr-media-scrim);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -758,20 +747,20 @@ function showClipEditingDialog(clipData) {
     `;
     
     const dialogContent = document.createElement('div');
-    dialogContent.className = 'vw-console-shell'; // the player's palette: light-theme text on its dark card was unreadable
+    dialogContent.className = 'vw-dialog';
     dialogContent.style.cssText = `
-        background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
-        border-radius: 8px;
+        background: var(--vwr-surface);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
+        border-radius: var(--vwr-radius-card);
         padding: 24px;
         width: 600px;
         max-width: 90vw;
         max-height: 85vh;
         overflow-y: auto;
-        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.85);
-        font-family: var(--font-sans);
-        color: var(--vault-text);
+        box-shadow: var(--vwr-shadow);
+        font-family: var(--vwr-font-text);
+        color: var(--vwr-text);
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -783,34 +772,31 @@ function showClipEditingDialog(clipData) {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid var(--vault-border);
+        border-bottom: 1px solid var(--vwr-line);
         padding-bottom: 12px;
     `;
     
     const headerTitle = document.createElement('div');
     headerTitle.style.cssText = `
-        font-family: var(--font-mono);
-        font-size: 12px;
-        text-transform: uppercase;
-        color: var(--vault-accent);
+        font-family: var(--vwr-font-text);
+        font-size: 13px;
+        color: var(--vwr-violet);
         font-weight: bold;
         display: flex;
         align-items: center;
         gap: 8px;
     `;
     headerTitle.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         Edit Clip
     `;
     
     const closeBtn = document.createElement('button');
-    closeBtn.innerHTML = window.icons ? window.icons.close('width="14" height="14"') : '✕';
+    closeBtn.innerHTML = window.icons ? window.icons.close('width="14" height="14"') : '×';
     closeBtn.style.cssText = `
         background: transparent;
         border: none;
-        color: var(--vault-slate);
+        color: var(--vwr-muted);
         cursor: pointer;
         font-size: 18px;
         padding: 0;
@@ -831,13 +817,13 @@ function showClipEditingDialog(clipData) {
     
     const previewLabel = document.createElement('label');
     previewLabel.textContent = 'Clip Preview:';
-    previewLabel.style.cssText = `font-size: 11px; text-transform: uppercase; color: var(--vault-slate); font-weight: bold;`;
+    previewLabel.style.cssText = `font-size: 12px; color: var(--vwr-muted); font-weight: bold;`;
     
     const previewContainer = document.createElement('div');
     previewContainer.style.cssText = `
-        background: #000;
-        border: 1px solid var(--vault-border);
-        border-radius: 4px;
+        background: var(--vwr-media);
+        border: 1px solid var(--vwr-line);
+        border-radius: var(--vwr-radius-control);
         overflow: hidden;
         position: relative;
     `;
@@ -912,9 +898,9 @@ function showClipEditingDialog(clipData) {
     infoSection.style.cssText = `
         display: flex;
         gap: 16px;
-        font-size: 12px;
-        font-family: var(--font-mono);
-        color: var(--vault-slate);
+        font-size: 13px;
+        font-family: var(--vwr-font-text);
+        color: var(--vwr-muted);
         padding: 8px 0;
     `;
     
@@ -930,13 +916,13 @@ function showClipEditingDialog(clipData) {
         display: flex;
         flex-direction: column;
         gap: 12px;
-        border-top: 1px solid var(--vault-border);
+        border-top: 1px solid var(--vwr-line);
         padding-top: 16px;
     `;
     
     const optionsTitle = document.createElement('div');
     optionsTitle.textContent = 'Basic Editing Options:';
-    optionsTitle.style.cssText = `font-size: 11px; text-transform: uppercase; color: var(--vault-slate); font-weight: bold;`;
+    optionsTitle.style.cssText = `font-size: 12px; color: var(--vwr-muted); font-weight: bold;`;
     
     const optionsGrid = document.createElement('div');
     optionsGrid.style.cssText = `
@@ -947,11 +933,11 @@ function showClipEditingDialog(clipData) {
     
     // Add editing option buttons
     const editingButtons = [
-        { id: 'trim', name: 'Trim', icon: '✂️', action: adjustClipBounds },
-        { id: 'crop', name: 'Crop', icon: '🟪', action: showCropDialog },
-        { id: 'rotate', name: 'Rotate', icon: '🔄', action: rotateClip },
-        { id: 'filters', name: 'Filters', icon: '🎨', action: showFiltersDialog },
-        { id: 'speed', name: 'Speed', icon: '⚡', action: adjustPlaybackSpeed }
+        { id: 'trim', name: 'Trim', icon: 'film', action: adjustClipBounds },
+        { id: 'crop', name: 'Crop', icon: 'crop', action: showCropDialog },
+        { id: 'rotate', name: 'Rotate', icon: 'refresh', action: rotateClip },
+        { id: 'filters', name: 'Filters', icon: 'sliders', action: showFiltersDialog },
+        { id: 'speed', name: 'Speed', icon: 'zap', action: adjustPlaybackSpeed }
     ];
     
     editingButtons.forEach(btn => {
@@ -962,26 +948,26 @@ function showClipEditingDialog(clipData) {
             align-items: center;
             gap: 4px;
             padding: 10px 12px;
-            background: color-mix(in srgb, var(--vault-text) 6%, transparent);
-            border: 2px solid var(--vault-border);
-            border-radius: 6px;
+            background: color-mix(in srgb, var(--vwr-text) 6%, transparent);
+            border: 1px solid var(--vwr-line);
+            border-radius: var(--vwr-radius-control);
             cursor: pointer;
-            color: var(--vault-text);
+            color: var(--vwr-text);
             transition: all 0.2s;
-            font-family: var(--font-body);
-            font-size: 11px;
+            font-family: var(--vwr-font-text);
+            font-size: 12px;
             font-weight: 600;
         `;
-        button.innerHTML = `<span style="font-size: 18px;">${btn.icon}</span><span>${btn.name}</span>`;
+        button.innerHTML = `${window.icons[btn.icon]('', 'width:18px; height:18px;')}<span>${btn.name}</span>`;
         button.onclick = () => btn.action(clipData, button);
         // theme variables only: fixed colours were dark text on the dark theme (or the reverse)
         button.onmouseenter = () => {
-            button.style.background = 'color-mix(in srgb, var(--vault-text) 14%, transparent)';
-            button.style.borderColor = 'var(--vault-accent)';
+            button.style.background = 'color-mix(in srgb, var(--vwr-text) 14%, transparent)';
+            button.style.borderColor = 'var(--vwr-violet)';
         };
         button.onmouseleave = () => {
-            button.style.background = 'color-mix(in srgb, var(--vault-text) 6%, transparent)';
-            button.style.borderColor = 'var(--vault-border)';
+            button.style.background = 'color-mix(in srgb, var(--vwr-text) 6%, transparent)';
+            button.style.borderColor = 'var(--vwr-line)';
         };
         optionsGrid.appendChild(button);
     });
@@ -992,13 +978,13 @@ function showClipEditingDialog(clipData) {
     // AI Enhancements section
     const aiSection = document.createElement('div');
     aiSection.style.cssText = `
-        border-top: 1px solid var(--vault-border);
+        border-top: 1px solid var(--vwr-line);
         padding-top: 16px;
     `;
     
     const aiTitle = document.createElement('div');
     aiTitle.textContent = 'AI Enhancements (applied to the exported file):';
-    aiTitle.style.cssText = `font-size: 11px; text-transform: uppercase; color: var(--vault-slate); font-weight: bold; margin-bottom: 8px;`;
+    aiTitle.style.cssText = `font-size: 12px; color: var(--vwr-muted); font-weight: bold; margin-bottom: 8px;`;
     
     const aiOptionsGrid = document.createElement('div');
     aiOptionsGrid.style.cssText = `
@@ -1023,23 +1009,23 @@ function showClipEditingDialog(clipData) {
             align-items: center;
             gap: 4px;
             padding: 10px 12px;
-            background: linear-gradient(135deg, rgba(245, 185, 41, 0.2), rgba(245, 185, 41, 0.1));
-            border: 1px solid #F5B92B;
-            border-radius: 6px;
+            background: var(--vwr-raised);
+            border: 1px solid var(--vwr-line);
+            border-radius: var(--vwr-radius-control);
             cursor: pointer;
-            color: var(--vault-text);
+            color: var(--vwr-text);
             transition: all 0.2s;
-            font-family: var(--font-body);
-            font-size: 11px;
+            font-family: var(--vwr-font-text);
+            font-size: 12px;
             font-weight: 600;
         `;
-        button.innerHTML = `<span>${btn.name}</span><span style="font-size: 10px; opacity: 0.7;">${btn.description}</span>`;
+        button.innerHTML = `<span>${btn.name}</span><span style="font-size: 12px; opacity: 0.7;">${btn.description}</span>`;
         button.onclick = () => btn.action(clipData, button);
         button.onmouseenter = () => {
-            button.style.background = 'linear-gradient(135deg, rgba(245, 185, 41, 0.3), rgba(245, 185, 41, 0.2))';
+            button.style.background = 'var(--vwr-hover)';
         };
         button.onmouseleave = () => {
-            button.style.background = 'linear-gradient(135deg, rgba(245, 185, 41, 0.2), rgba(245, 185, 41, 0.1))';
+            button.style.background = 'var(--vwr-raised)';
         };
         aiOptionsGrid.appendChild(button);
     });
@@ -1052,7 +1038,7 @@ function showClipEditingDialog(clipData) {
     actionsSection.style.cssText = `
         display: flex;
         gap: 10px;
-        border-top: 1px solid var(--vault-border);
+        border-top: 1px solid var(--vwr-line);
         padding-top: 16px;
         justify-content: flex-end;
     `;
@@ -1060,34 +1046,32 @@ function showClipEditingDialog(clipData) {
     const cancelBtn = document.createElement('button');
     cancelBtn.textContent = 'Cancel';
     cancelBtn.style.cssText = `
-        background: color-mix(in srgb, var(--vault-text) 6%, transparent);
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
+        background: color-mix(in srgb, var(--vwr-text) 6%, transparent);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
         padding: 10px 20px;
-        border-radius: 4px;
+        border-radius: var(--vwr-radius-control);
         font-weight: 600;
         cursor: pointer;
-        font-size: 12px;
+        font-size: 13px;
         transition: all 0.2s;
-        font-family: var(--font-body);
+        font-family: var(--vwr-font-text);
     `;
     cancelBtn.onclick = () => dialogEl.remove();
     
     const proceedBtn = document.createElement('button');
     proceedBtn.textContent = 'Continue to Export';
     proceedBtn.style.cssText = `
-        background: var(--vault-accent);
-        color: var(--vt-primary);
+        background: var(--ve-act);
+        color: var(--vwr-on-violet);
         border: none;
         padding: 10px 20px;
-        border-radius: 4px;
-        font-weight: 700;
+        border-radius: var(--vwr-radius-control);
+        font-weight: 600;
         cursor: pointer;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        font-size: 13px;
         transition: all 0.2s;
-        font-family: var(--font-body);
+        font-family: var(--vwr-font-text);
     `;
     proceedBtn.onclick = () => {
         dialogEl.remove();
@@ -1120,8 +1104,8 @@ function _setBtnLabel(button, text, active) {
     if (button) {
         const span = button.querySelector('span:last-child');
         if (span) span.textContent = text;
-        button.style.borderColor = active ? 'var(--vault-accent)' : 'var(--vault-border)';
-        button.style.boxShadow = active ? '0 0 0 1px var(--vault-accent) inset' : '';
+        button.style.borderColor = active ? 'var(--vwr-violet)' : 'var(--vwr-line)';
+        button.style.boxShadow = active ? '0 0 0 1px var(--vwr-violet) inset' : '';
     }
     // Reflect the change on the live modal preview.
     if (typeof window._refreshClipPreview === 'function') window._refreshClipPreview();
@@ -1202,7 +1186,7 @@ function showClipExportDialog(clipData) {
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.85);
+        background: var(--vwr-media-scrim);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1211,20 +1195,20 @@ function showClipExportDialog(clipData) {
     `;
     
     const dialogContent = document.createElement('div');
-    dialogContent.className = 'vw-console-shell'; // the player's palette: light-theme text on its dark card was unreadable
+    dialogContent.className = 'vw-dialog';
     dialogContent.style.cssText = `
-        background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
-        border-radius: 8px;
+        background: var(--vwr-surface);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
+        border-radius: var(--vwr-radius-card);
         padding: 24px;
         width: 480px;
         max-width: 90vw;
         max-height: 85vh;
         overflow-y: auto;
-        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.85);
-        font-family: var(--font-sans);
-        color: var(--vault-text);
+        box-shadow: var(--vwr-shadow);
+        font-family: var(--vwr-font-text);
+        color: var(--vwr-text);
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -1236,34 +1220,31 @@ function showClipExportDialog(clipData) {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid var(--vault-border);
+        border-bottom: 1px solid var(--vwr-line);
         padding-bottom: 12px;
     `;
     
     const headerTitle = document.createElement('div');
     headerTitle.style.cssText = `
-        font-family: var(--font-mono);
-        font-size: 12px;
-        text-transform: uppercase;
-        color: var(--vault-accent);
+        font-family: var(--vwr-font-text);
+        font-size: 13px;
+        color: var(--vwr-violet);
         font-weight: bold;
         display: flex;
         align-items: center;
         gap: 8px;
     `;
     headerTitle.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         Export Clip
     `;
     
     const closeBtn = document.createElement('button');
-    closeBtn.innerHTML = window.icons ? window.icons.close('width="14" height="14"') : '✕';
+    closeBtn.innerHTML = window.icons ? window.icons.close('width="14" height="14"') : '×';
     closeBtn.style.cssText = `
         background: transparent;
         border: none;
-        color: var(--vault-slate);
+        color: var(--vwr-muted);
         cursor: pointer;
         font-size: 18px;
         padding: 0;
@@ -1277,9 +1258,9 @@ function showClipExportDialog(clipData) {
     // Clip info
     const clipInfo = document.createElement('div');
     clipInfo.style.cssText = `
-        font-size: 12px;
-        color: var(--vault-slate);
-        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--vwr-muted);
+        font-family: var(--vwr-font-text);
     `;
     clipInfo.textContent = `Duration: ${formatClipDuration(clipData.duration)} | Start: ${formatClipDuration(clipData.startTime)} | End: ${formatClipDuration(clipData.endTime)}`;
     
@@ -1289,18 +1270,18 @@ function showClipExportDialog(clipData) {
     
     const formatLabel = document.createElement('label');
     formatLabel.textContent = 'Export Format:';
-    formatLabel.style.cssText = `font-size: 11px; text-transform: uppercase; color: var(--vault-slate); font-weight: bold;`;
+    formatLabel.style.cssText = `font-size: 12px; color: var(--vwr-muted); font-weight: bold;`;
     
     const formatSelect = document.createElement('select');
     formatSelect.id = 'clip-format-select';
     formatSelect.style.cssText = `
-        background: var(--vt-primary);
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
+        background: var(--vwr-bg);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
         padding: 8px 12px;
-        border-radius: 4px;
-        font-family: var(--font-body);
-        font-size: 13px;
+        border-radius: var(--vwr-radius-control);
+        font-family: var(--vwr-font-text);
+        font-size: 14px;
         cursor: pointer;
         outline: none;
     `;
@@ -1322,18 +1303,18 @@ function showClipExportDialog(clipData) {
     
     const qualityLabel = document.createElement('label');
     qualityLabel.textContent = 'Quality:';
-    qualityLabel.style.cssText = `font-size: 11px; text-transform: uppercase; color: var(--vault-slate); font-weight: bold;`;
+    qualityLabel.style.cssText = `font-size: 12px; color: var(--vwr-muted); font-weight: bold;`;
     
     const qualitySelect = document.createElement('select');
     qualitySelect.id = 'clip-quality-select';
     qualitySelect.style.cssText = `
-        background: var(--vt-primary);
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
+        background: var(--vwr-bg);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
         padding: 8px 12px;
-        border-radius: 4px;
-        font-family: var(--font-body);
-        font-size: 13px;
+        border-radius: var(--vwr-radius-control);
+        font-family: var(--vwr-font-text);
+        font-size: 14px;
         cursor: pointer;
         outline: none;
     `;
@@ -1354,7 +1335,7 @@ function showClipExportDialog(clipData) {
     actionsSection.style.cssText = `
         display: flex;
         gap: 10px;
-        border-top: 1px solid var(--vault-border);
+        border-top: 1px solid var(--vwr-line);
         padding-top: 16px;
     `;
     
@@ -1364,18 +1345,16 @@ function showClipExportDialog(clipData) {
     exportBtn.title = `Saves to ${getClipsFolder()} (Settings › Default Folders)`;
     exportBtn.style.cssText = `
         flex: 1;
-        background: var(--vault-accent);
-        color: var(--vt-primary);
+        background: var(--ve-act);
+        color: var(--vwr-on-violet);
         border: none;
         padding: 10px 16px;
-        border-radius: 4px;
-        font-weight: 700;
+        border-radius: var(--vwr-radius-control);
+        font-weight: 600;
         cursor: pointer;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        font-size: 13px;
         transition: all 0.2s;
-        font-family: var(--font-body);
+        font-family: var(--vwr-font-text);
     `;
     exportBtn.onclick = () => {
         exportClipToDesktop(clipData, formatSelect.value, qualitySelect.value);
@@ -1387,16 +1366,16 @@ function showClipExportDialog(clipData) {
     shareBtn.textContent = 'Share...';
     shareBtn.style.cssText = `
         flex: 1;
-        background: color-mix(in srgb, var(--vault-text) 6%, transparent);
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
+        background: color-mix(in srgb, var(--vwr-text) 6%, transparent);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
         padding: 10px 16px;
-        border-radius: 4px;
+        border-radius: var(--vwr-radius-control);
         font-weight: 600;
         cursor: pointer;
-        font-size: 12px;
+        font-size: 13px;
         transition: all 0.2s;
-        font-family: var(--font-body);
+        font-family: var(--vwr-font-text);
     `;
     shareBtn.onclick = () => {
         dialog.remove();
@@ -1407,16 +1386,16 @@ function showClipExportDialog(clipData) {
     publishBtn.textContent = 'Publish...';
     publishBtn.style.cssText = `
         flex: 1;
-        background: color-mix(in srgb, var(--vault-text) 6%, transparent);
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
+        background: color-mix(in srgb, var(--vwr-text) 6%, transparent);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
         padding: 10px 16px;
-        border-radius: 4px;
+        border-radius: var(--vwr-radius-control);
         font-weight: 600;
         cursor: pointer;
-        font-size: 12px;
+        font-size: 13px;
         transition: all 0.2s;
-        font-family: var(--font-body);
+        font-family: var(--vwr-font-text);
     `;
     publishBtn.onclick = () => {
         dialog.remove();
@@ -1507,7 +1486,7 @@ function exportClipToDesktop(clipData, format, quality) {
         if (!elp) {
             elp = document.createElement('div');
             elp.id = 'clip-export-progress';
-            elp.style.cssText = 'position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:rgba(11,8,19,0.96); border:1px solid var(--vault-accent); color:var(--vault-text); padding:10px 18px; border-radius:8px; font-family:var(--font-mono); font-size:12px; z-index:11000; box-shadow:0 8px 30px rgba(0,0,0,0.5); min-width:220px; text-align:center;';
+            elp.style.cssText = 'position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--vwr-surface); border:1px solid var(--vwr-violet); color:var(--vwr-text); padding:10px 18px; border-radius:var(--vwr-radius-card); font-family:var(--vwr-font-text); font-size:13px; z-index:11000; box-shadow:var(--vwr-shadow); min-width:220px; text-align:center;';
             document.body.appendChild(elp);
         }
         const label = (pct != null) ? `${pct}%` : (t || '…');
@@ -1595,7 +1574,7 @@ function showShareDialogUI(clipData, format, quality) {
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.85);
+        background: var(--vwr-media-scrim);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1604,20 +1583,20 @@ function showShareDialogUI(clipData, format, quality) {
     `;
     
     const dialogContent = document.createElement('div');
-    dialogContent.className = 'vw-console-shell'; // the player's palette: light-theme text on its dark card was unreadable
+    dialogContent.className = 'vw-dialog';
     dialogContent.style.cssText = `
-        background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
-        border-radius: 8px;
+        background: var(--vwr-surface);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
+        border-radius: var(--vwr-radius-card);
         padding: 24px;
         width: 520px;
         max-width: 90vw;
         max-height: 85vh;
         overflow-y: auto;
-        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.85);
-        font-family: var(--font-sans);
-        color: var(--vault-text);
+        box-shadow: var(--vwr-shadow);
+        font-family: var(--vwr-font-text);
+        color: var(--vwr-text);
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -1629,36 +1608,31 @@ function showShareDialogUI(clipData, format, quality) {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid var(--vault-border);
+        border-bottom: 1px solid var(--vwr-line);
         padding-bottom: 12px;
     `;
     
     const headerTitle = document.createElement('div');
     headerTitle.style.cssText = `
-        font-family: var(--font-mono);
-        font-size: 12px;
-        text-transform: uppercase;
-        color: var(--vault-accent);
+        font-family: var(--vwr-font-text);
+        font-size: 13px;
+        color: var(--vwr-violet);
         font-weight: bold;
         display: flex;
         align-items: center;
         gap: 8px;
     `;
     headerTitle.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;">
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-            <polyline points="16,6 12,2 8,6"/>
-            <line x1="12" y1="2" x2="12" y2="15"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M3.4 12 A2.6 2.6 0 1 0 8.6 12 A2.6 2.6 0 1 0 3.4 12"/><path d="M15.4 5 A2.6 2.6 0 1 0 20.6 5 A2.6 2.6 0 1 0 15.4 5"/><path d="M15.4 19 A2.6 2.6 0 1 0 20.6 19 A2.6 2.6 0 1 0 15.4 19"/><path d="M8.3 10.7 L15.7 6.3"/><path d="M8.3 13.3 L15.7 17.7"/></svg>
         Share Clip
     `;
     
     const closeBtn = document.createElement('button');
-    closeBtn.innerHTML = window.icons ? window.icons.close('width="14" height="14"') : '✕';
+    closeBtn.innerHTML = window.icons ? window.icons.close('width="14" height="14"') : '×';
     closeBtn.style.cssText = `
         background: transparent;
         border: none;
-        color: var(--vault-slate);
+        color: var(--vwr-muted);
         cursor: pointer;
         font-size: 18px;
         padding: 0;
@@ -1675,19 +1649,19 @@ function showShareDialogUI(clipData, format, quality) {
     
     const messageLabel = document.createElement('label');
     messageLabel.textContent = 'Message (Optional):';
-    messageLabel.style.cssText = `font-size: 11px; text-transform: uppercase; color: var(--vault-slate); font-weight: bold;`;
+    messageLabel.style.cssText = `font-size: 12px; color: var(--vwr-muted); font-weight: bold;`;
     
     const messageInput = document.createElement('textarea');
     messageInput.id = 'share-message-input';
     messageInput.placeholder = 'Add a message to share with your clip...';
     messageInput.style.cssText = `
-        background: var(--vt-primary);
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
+        background: var(--vwr-bg);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
         padding: 10px 12px;
-        border-radius: 4px;
-        font-family: var(--font-body);
-        font-size: 13px;
+        border-radius: var(--vwr-radius-control);
+        font-family: var(--vwr-font-text);
+        font-size: 14px;
         cursor: pointer;
         outline: none;
         resize: vertical;
@@ -1704,7 +1678,7 @@ function showShareDialogUI(clipData, format, quality) {
     
     const platformsLabel = document.createElement('label');
     platformsLabel.textContent = 'Share to:';
-    platformsLabel.style.cssText = `font-size: 11px; text-transform: uppercase; color: var(--vault-slate); font-weight: bold;`;
+    platformsLabel.style.cssText = `font-size: 12px; color: var(--vwr-muted); font-weight: bold;`;
     
     const platformsGrid = document.createElement('div');
     platformsGrid.style.cssText = `
@@ -1729,14 +1703,14 @@ function showShareDialogUI(clipData, format, quality) {
             align-items: center;
             gap: 6px;
             padding: 12px;
-            background: color-mix(in srgb, var(--vault-text) 6%, transparent);
-            border: 1px solid var(--vault-border);
-            border-radius: 6px;
+            background: color-mix(in srgb, var(--vwr-text) 6%, transparent);
+            border: 1px solid var(--vwr-line);
+            border-radius: var(--vwr-radius-control);
             cursor: pointer;
-            color: var(--vault-text);
+            color: var(--vwr-text);
             transition: all 0.2s;
-            font-family: var(--font-body);
-            font-size: 11px;
+            font-family: var(--vwr-font-text);
+            font-size: 12px;
             font-weight: 600;
         `;
         btn.innerHTML = `${platform.icon}<span>${platform.name}</span>`;
@@ -1746,12 +1720,12 @@ function showShareDialogUI(clipData, format, quality) {
             dialog.remove();
         };
         btn.onmouseenter = () => {
-            btn.style.background = 'color-mix(in srgb, var(--vault-text) 12%, transparent)';
+            btn.style.background = 'color-mix(in srgb, var(--vwr-text) 12%, transparent)';
             btn.style.borderColor = platform.color;
         };
         btn.onmouseleave = () => {
-            btn.style.background = 'color-mix(in srgb, var(--vault-text) 6%, transparent)';
-            btn.style.borderColor = 'var(--vault-border)';
+            btn.style.background = 'color-mix(in srgb, var(--vwr-text) 6%, transparent)';
+            btn.style.borderColor = 'var(--vwr-line)';
         };
         platformsGrid.appendChild(btn);
     });
@@ -1830,7 +1804,7 @@ function showPublishDialogUI(clipData, format, quality) {
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.85);
+        background: var(--vwr-media-scrim);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1839,20 +1813,20 @@ function showPublishDialogUI(clipData, format, quality) {
     `;
     
     const dialogContent = document.createElement('div');
-    dialogContent.className = 'vw-console-shell'; // the player's palette: light-theme text on its dark card was unreadable
+    dialogContent.className = 'vw-dialog';
     dialogContent.style.cssText = `
-        background: var(--vault-card-bg, var(--vt-surface, #1a1a24));
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
-        border-radius: 8px;
+        background: var(--vwr-surface);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
+        border-radius: var(--vwr-radius-card);
         padding: 24px;
         width: 520px;
         max-width: 90vw;
         max-height: 85vh;
         overflow-y: auto;
-        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.85);
-        font-family: var(--font-sans);
-        color: var(--vault-text);
+        box-shadow: var(--vwr-shadow);
+        font-family: var(--vwr-font-text);
+        color: var(--vwr-text);
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -1864,36 +1838,31 @@ function showPublishDialogUI(clipData, format, quality) {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid var(--vault-border);
+        border-bottom: 1px solid var(--vwr-line);
         padding-bottom: 12px;
     `;
     
     const headerTitle = document.createElement('div');
     headerTitle.style.cssText = `
-        font-family: var(--font-mono);
-        font-size: 12px;
-        text-transform: uppercase;
-        color: var(--vault-accent);
+        font-family: var(--vwr-font-text);
+        font-size: 13px;
+        color: var(--vwr-violet);
         font-weight: bold;
         display: flex;
         align-items: center;
         gap: 8px;
     `;
     headerTitle.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;">
-            <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5" /><path d="M12 10.5 L12 16.5"/><path d="M9 13.5 L15 13.5"/>
-
-
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 Z"/><path d="M12 10.5 L12 16.5"/><path d="M9 13.5 L15 13.5"/></svg>
         Publish Clip
     `;
     
     const closeBtn = document.createElement('button');
-    closeBtn.innerHTML = window.icons ? window.icons.close('width="14" height="14"') : '✕';
+    closeBtn.innerHTML = window.icons ? window.icons.close('width="14" height="14"') : '×';
     closeBtn.style.cssText = `
         background: transparent;
         border: none;
-        color: var(--vault-slate);
+        color: var(--vwr-muted);
         cursor: pointer;
         font-size: 18px;
         padding: 0;
@@ -1910,19 +1879,19 @@ function showPublishDialogUI(clipData, format, quality) {
     
     const captionLabel = document.createElement('label');
     captionLabel.textContent = 'Caption:';
-    captionLabel.style.cssText = `font-size: 11px; text-transform: uppercase; color: var(--vault-slate); font-weight: bold;`;
+    captionLabel.style.cssText = `font-size: 12px; color: var(--vwr-muted); font-weight: bold;`;
     
     const captionInput = document.createElement('textarea');
     captionInput.id = 'publish-caption-input';
     captionInput.placeholder = 'Add a caption for your clip...';
     captionInput.style.cssText = `
-        background: var(--vt-primary);
-        color: var(--vault-text);
-        border: 1px solid var(--vault-border);
+        background: var(--vwr-bg);
+        color: var(--vwr-text);
+        border: 1px solid var(--vwr-line);
         padding: 10px 12px;
-        border-radius: 4px;
-        font-family: var(--font-body);
-        font-size: 13px;
+        border-radius: var(--vwr-radius-control);
+        font-family: var(--vwr-font-text);
+        font-size: 14px;
         cursor: pointer;
         outline: none;
         resize: vertical;
@@ -1939,7 +1908,7 @@ function showPublishDialogUI(clipData, format, quality) {
     
     const platformsLabel = document.createElement('label');
     platformsLabel.textContent = 'Publish to:';
-    platformsLabel.style.cssText = `font-size: 11px; text-transform: uppercase; color: var(--vault-slate); font-weight: bold;`;
+    platformsLabel.style.cssText = `font-size: 12px; color: var(--vwr-muted); font-weight: bold;`;
     
     const platformsGrid = document.createElement('div');
     platformsGrid.style.cssText = `
@@ -1966,14 +1935,14 @@ function showPublishDialogUI(clipData, format, quality) {
             align-items: center;
             gap: 6px;
             padding: 12px;
-            background: color-mix(in srgb, var(--vault-text) 6%, transparent);
-            border: 1px solid var(--vault-border);
-            border-radius: 6px;
+            background: color-mix(in srgb, var(--vwr-text) 6%, transparent);
+            border: 1px solid var(--vwr-line);
+            border-radius: var(--vwr-radius-control);
             cursor: pointer;
-            color: var(--vault-text);
+            color: var(--vwr-text);
             transition: all 0.2s;
-            font-family: var(--font-body);
-            font-size: 11px;
+            font-family: var(--vwr-font-text);
+            font-size: 12px;
             font-weight: 600;
         `;
         btn.innerHTML = `${platform.icon}<span>${platform.name}</span>`;
@@ -1983,12 +1952,12 @@ function showPublishDialogUI(clipData, format, quality) {
             dialog.remove();
         };
         btn.onmouseenter = () => {
-            btn.style.background = 'color-mix(in srgb, var(--vault-text) 12%, transparent)';
+            btn.style.background = 'color-mix(in srgb, var(--vwr-text) 12%, transparent)';
             btn.style.borderColor = platform.color;
         };
         btn.onmouseleave = () => {
-            btn.style.background = 'color-mix(in srgb, var(--vault-text) 6%, transparent)';
-            btn.style.borderColor = 'var(--vault-border)';
+            btn.style.background = 'color-mix(in srgb, var(--vwr-text) 6%, transparent)';
+            btn.style.borderColor = 'var(--vwr-line)';
         };
         platformsGrid.appendChild(btn);
     });

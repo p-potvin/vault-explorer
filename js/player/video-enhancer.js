@@ -128,7 +128,7 @@
         try {
             const data = await window.electronAPI.getVideoEnhancementDetails(filePath);
             if (!data || !data.success) {
-                statusBox.innerHTML = '<div style="color:var(--vault-slate); font-size:11px;">No sidecar metadata found.</div>';
+                statusBox.innerHTML = '<div style="color:var(--vwr-muted); font-size:12px;">No sidecar metadata found.</div>';
                 return;
             }
 
@@ -137,9 +137,9 @@
 
             if (enhancedPath) {
                 items.push(`
-                    <div style="background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); border-radius:4px; padding:6px 8px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-size:11px; font-weight:600; color:#4ade80;">Active Enhanced File</span>
-                        <button class="enh-revert-btn" data-action="video" style="background:#ef4444; color:#fff; border:none; border-radius:3px; padding:2px 8px; font-size:10px; font-weight:600; cursor:pointer;">Revert All</button>
+                    <div style="background:var(--vwr-success-soft); border:1px solid var(--vwr-success); border-radius:var(--vwr-radius-control); padding:6px 8px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px; font-weight:600; color:var(--vwr-success);">Active Enhanced File</span>
+                        <button class="enh-revert-btn" data-action="video" style="background:var(--vwr-danger); color:var(--vwr-on-violet); border:none; border-radius:var(--vwr-radius-control); padding:2px 8px; font-size:12px; font-weight:600; cursor:pointer;">Revert All</button>
                     </div>
                 `);
             }
@@ -189,7 +189,7 @@
             }
 
             if (items.length === 0) {
-                statusBox.innerHTML = '<div style="color:var(--vault-slate); font-size:11px; font-style:italic;">Original source file (no enhancements baked in yet).</div>';
+                statusBox.innerHTML = '<div style="color:var(--vwr-muted); font-size:12px; font-style:italic;">Original source file (no enhancements baked in yet).</div>';
             } else {
                 statusBox.innerHTML = items.join('');
                 statusBox.querySelectorAll('.enh-revert-btn').forEach(btn => {
@@ -205,7 +205,7 @@
                 });
             }
         } catch (err) {
-            statusBox.innerHTML = `<div style="color:#ef4444; font-size:11px;">Error reading status: ${err.message}</div>`;
+            statusBox.innerHTML = `<div style="color:var(--vwr-danger); font-size:12px;">Error reading status: ${err.message}</div>`;
         }
     }
 
@@ -235,10 +235,10 @@
             if (gpuBadge) {
                 if (status && status.available) {
                     gpuBadge.textContent = 'NVIDIA RTX NVENC READY';
-                    gpuBadge.style.background = '#10b981';
+                    gpuBadge.style.cssText += '; color:var(--vwr-success); background:var(--vwr-success-soft)';
                 } else {
                     gpuBadge.textContent = 'NVEncC Not Found (Check Path)';
-                    gpuBadge.style.background = '#ef4444';
+                    gpuBadge.style.cssText += '; color:var(--vwr-danger); background:var(--vwr-danger-soft)';
                 }
             }
         } catch (_) {}
@@ -321,7 +321,7 @@
             const res = await window.electronAPI.enhanceVideoCustom(options);
             if (res && res.success) {
                 if (progressBar) progressBar.style.width = '100%';
-                if (progressLabel) progressLabel.textContent = '✨ Complete! Enhanced video saved.';
+                if (progressLabel) progressLabel.textContent = 'Complete! Enhanced video saved.';
                 window.showToast('AI Video Enhancement completed successfully!', 'success');
                 await refreshSidecarStatus(currentVideoPath);
 
@@ -345,7 +345,7 @@
         } finally {
             isEnhancing = false;
             window.electronAPI.offNormalizeProgress();
-            if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = '🪄 Apply Enhancement Pipeline'; }
+            if (applyBtn) { applyBtn.disabled = false; (applyBtn.querySelector('span') || applyBtn).textContent = 'Apply enhancements'; }
         }
     }
 

@@ -62,15 +62,15 @@ window.switchTab = function (tabName, options = {}) {
         if (!btn) return;
         if (name === tabName) {
             btn.classList.add('active');
-            btn.style.background = 'var(--vault-accent)';
-            btn.style.color = 'var(--vt-primary)';
+            btn.style.background = 'var(--ve-act)';
+            btn.style.color = 'var(--vwr-on-violet)';
             btn.style.border = '1px solid transparent';
             btn.style.opacity = '1';
         } else {
             btn.classList.remove('active');
             btn.style.background = 'transparent';
-            btn.style.color = 'var(--vault-text)';
-            btn.style.border = '1px solid var(--vault-border)';
+            btn.style.color = 'var(--vwr-text)';
+            btn.style.border = '1px solid var(--vwr-line)';
             btn.style.opacity = '0.8';
         }
     });
@@ -165,15 +165,15 @@ window.switchFilesSubtab = function (subtab) {
         const targetId = `subtab-files-${subtab}`;
         if (id === targetId) {
             pill.classList.add('active');
-            pill.style.background = 'var(--vault-accent)';
-            pill.style.color = 'var(--vt-primary)';
+            pill.style.background = 'var(--ve-act)';
+            pill.style.color = 'var(--vwr-on-violet)';
             pill.style.border = 'none';
             pill.style.opacity = '1';
         } else {
             pill.classList.remove('active');
             pill.style.background = 'transparent';
-            pill.style.color = 'var(--vault-text)';
-            pill.style.border = '1px solid var(--vault-border)';
+            pill.style.color = 'var(--vwr-text)';
+            pill.style.border = '1px solid var(--vwr-line)';
             pill.style.opacity = '0.8';
         }
     });

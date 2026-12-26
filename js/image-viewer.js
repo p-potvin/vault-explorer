@@ -35,7 +35,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(11, 8, 19, 0.92);
+            background: var(--vwr-media);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             z-index: 99999;
@@ -43,8 +43,8 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            color: #ffffff;
-            font-family: var(--font-body, system-ui, sans-serif);
+            color: var(--vwr-title);
+            font-family: var(--vwr-font-text);
             user-select: none;
             opacity: 0;
             transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -62,29 +62,29 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0));
+            background: linear-gradient(to bottom, var(--vwr-media-scrim), transparent);
             z-index: 10;
             box-sizing: border-box;
         }
 
         .iv-filename {
             font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            color: var(--vault-accent, #B07CFF);
+            font-weight: 600;
+            color: var(--vwr-on-media);
             max-width: 65%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            font-family: var(--font-mono, monospace);
+            font-family: var(--vwr-font-text);
         }
 
         .iv-close-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: #ffffff;
+            background: var(--vwr-media-scrim);
+            border: 1px solid var(--vwr-line);
+            color: var(--vwr-title);
             border-radius: 50%;
             width: 36px;
+            padding: 0;
             height: 36px;
             display: flex;
             align-items: center;
@@ -94,9 +94,8 @@
         }
 
         .iv-close-btn:hover {
-            background: var(--vault-danger, #FF6B7A);
+            background: var(--vwr-danger);
             border-color: transparent;
-            transform: scale(1.05);
         }
 
         .iv-main-container {
@@ -128,8 +127,8 @@
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-            border-radius: 8px;
+            box-shadow: var(--vwr-shadow);
+            border-radius: var(--vwr-radius-card);
             pointer-events: none;
             transition: transform 0.2s ease;
         }
@@ -138,9 +137,9 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #ffffff;
+            background: var(--vwr-media-scrim);
+            border: 1px solid var(--vwr-line);
+            color: var(--vwr-title);
             width: 50px;
             height: 50px;
             border-radius: 50%;
@@ -154,11 +153,11 @@
         }
 
         .iv-nav-btn:hover {
-            background: var(--vault-accent);
+            background: var(--ve-act);
             border-color: transparent;
-            color: var(--vt-primary, #0b0813);
+            color: var(--vwr-on-violet);
             opacity: 1;
-            transform: translateY(-50%) scale(1.08);
+            transform: translateY(-50%);
         }
 
         .iv-prev-btn { left: 24px; }
@@ -167,7 +166,7 @@
         .iv-bottom-bar {
             width: 100%;
             padding: 16px 24px 20px;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+            background: linear-gradient(to top, var(--vwr-media-scrim), transparent);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -180,46 +179,46 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(19, 16, 28, 0.85);
-            border: 1px solid var(--vault-border, rgba(255, 255, 255, 0.1));
+            background: var(--vwr-surface);
+            border: 1px solid var(--vwr-line);
             padding: 6px 14px;
             border-radius: 30px;
             backdrop-filter: blur(12px);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            box-shadow: var(--vwr-shadow);
         }
 
         .iv-tool-btn {
             background: transparent;
             border: none;
-            color: #ffffff;
+            color: var(--vwr-title);
             padding: 6px 10px;
-            border-radius: 16px;
+            border-radius: var(--vwr-radius-window);
             cursor: pointer;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             display: flex;
             align-items: center;
             gap: 5px;
             transition: all 0.15s ease;
             opacity: 0.85;
-            font-family: var(--font-body);
+            font-family: var(--vwr-font-text);
         }
 
         .iv-tool-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
+            background: var(--vwr-raised);
             opacity: 1;
         }
 
         .iv-tool-btn.active {
-            background: var(--vault-accent);
-            color: var(--vt-primary, #0b0813);
+            background: var(--ve-act);
+            color: var(--vwr-on-violet);
             opacity: 1;
         }
 
         .iv-divider {
             width: 1px;
             height: 18px;
-            background: rgba(255,255,255,0.15);
+            background: var(--vwr-hover);
             margin: 0 2px;
         }
 
@@ -230,35 +229,33 @@
         }
 
         .iv-ai-badge {
-            background: linear-gradient(135deg, #a855f7, #6366f1);
-            color: #ffffff;
-            font-size: 8px;
-            font-weight: 800;
-            text-transform: uppercase;
+            background: var(--ve-act);
+            color: var(--vwr-on-violet);
+            font-size: 12px;
+            font-weight: 600;
             padding: 2px 6px;
-            border-radius: 4px;
-            letter-spacing: 0.05em;
+            border-radius: var(--vwr-radius-control);
         }
 
         .iv-ai-btn {
-            background: rgba(168, 85, 247, 0.15);
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            color: #d8b4fe;
-            border-radius: 16px;
+            background: var(--vwr-violet-soft);
+            border: 1px solid var(--vwr-violet);
+            color: var(--vwr-violet);
+            border-radius: var(--vwr-radius-window);
             padding: 5px 11px;
             cursor: pointer;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             transition: all 0.2s ease;
             position: relative;
-            font-family: var(--font-body);
+            font-family: var(--vwr-font-text);
         }
 
         .iv-ai-btn:hover {
-            background: rgba(168, 85, 247, 0.35);
-            border-color: #a855f7;
-            color: #ffffff;
-            box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+            background: var(--vwr-violet-soft);
+            border-color: var(--vwr-violet);
+            color: var(--vwr-title);
+            box-shadow: none;
         }
 
         .iv-ai-btn.processing {
@@ -275,8 +272,8 @@
             height: 10px;
             margin-top: -5px;
             margin-left: -5px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-top-color: #ffffff;
+            border: 2px solid var(--vwr-line-strong);
+            border-top-color: var(--vwr-violet);
             border-radius: 50%;
             animation: iv-spin 0.8s linear infinite;
         }
@@ -285,9 +282,9 @@
         }
 
         .iv-stats {
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.5);
-            font-family: var(--font-mono, monospace);
+            font-size: 12px;
+            color: var(--vwr-muted);
+            font-family: var(--vwr-font-text);
         }
     `;
     document.head.appendChild(styleEl);
@@ -305,13 +302,13 @@
             <div class="iv-top-bar">
                 <div class="iv-filename" id="iv-filename-lbl">image.png</div>
                 <button class="iv-close-btn" id="iv-btn-close" title="Close (Esc)">
-                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
 
             <div class="iv-main-container">
                 <button class="iv-nav-btn iv-prev-btn" id="iv-btn-prev" title="Previous Image (Left Arrow)">
-                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
                 </button>
 
                 <div class="iv-image-wrapper" id="iv-img-wrapper">
@@ -319,34 +316,34 @@
                 </div>
 
                 <button class="iv-nav-btn iv-next-btn" id="iv-btn-next" title="Next Image (Right Arrow)">
-                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
             </div>
 
             <div class="iv-bottom-bar">
                 <div class="iv-toolbar">
                     <button class="iv-tool-btn" id="iv-btn-zoomin" title="Zoom In (+)">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 A7 7 0 1 0 17.5 10.5 A7 7 0 1 0 3.5 10.5"/><path d="M15.6 15.6 L20.5 20.5"/><path d="M10.5 7.5 L10.5 13.5"/><path d="M7.5 10.5 L13.5 10.5"/></svg>
                         Zoom In
                     </button>
                     <button class="iv-tool-btn" id="iv-btn-zoomout" title="Zoom Out (-)">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 A7 7 0 1 0 17.5 10.5 A7 7 0 1 0 3.5 10.5"/><path d="M15.6 15.6 L20.5 20.5"/><path d="M7.5 10.5 L13.5 10.5"/></svg>
                         Zoom Out
                     </button>
                     <button class="iv-tool-btn" id="iv-btn-zoomreset" title="Reset View">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                         Reset
                     </button>
 
                     <div class="iv-divider"></div>
 
                     <button class="iv-tool-btn" id="iv-btn-slideshow" title="Toggle Auto Slideshow">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                         Slideshow
                     </button>
 
                     <button class="iv-tool-btn" id="iv-btn-open-editor" title="Open in Canvas Photo Editor">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                         Edit Photo
                     </button>
 
@@ -354,7 +351,7 @@
 
                     <div class="iv-ai-section">
                         <span class="iv-ai-badge">AI Core</span>
-                        <button class="iv-ai-btn" id="iv-btn-ai-upscale" title="Real-ESRGAN AI Super-Resolution (4x)">Super-Res 🪄</button>
+                        <button class="iv-ai-btn" id="iv-btn-ai-upscale" title="Real-ESRGAN AI Super-Resolution (4x)">Super-Res</button>
                         <button class="iv-ai-btn" id="iv-btn-ai-denoise" title="ImageMagick Median Denoise">Denoise</button>
                         <button class="iv-ai-btn" id="iv-btn-ai-edge" title="ImageMagick Edge Detection">Edge Detect</button>
                     </div>
@@ -412,9 +409,9 @@
                 img.onload = () => {
                     clearAiVisuals();
                     button.classList.add('applied');
-                    button.style.boxShadow = '0 0 14px rgba(176, 124, 255, 0.8)';
-                    button.style.background = 'rgba(176, 124, 255, 0.35)';
-                    button.style.borderColor = 'var(--vault-accent, #B07CFF)';
+                    button.style.boxShadow = 'none';
+                    button.style.background = 'var(--vwr-violet-soft)';
+                    button.style.borderColor = 'var(--vwr-violet)';
                     _activeAiBtn = button;
                     updateTransform();
                     if (window.showToast) window.showToast(`Applied cached ${successLabel} ✓`, 'success');
@@ -435,9 +432,9 @@
                     img.onload = () => {
                         clearAiVisuals();
                         button.classList.add('applied');
-                        button.style.boxShadow = '0 0 14px rgba(176, 124, 255, 0.8)';
-                        button.style.background = 'rgba(176, 124, 255, 0.35)';
-                        button.style.borderColor = 'var(--vault-accent, #B07CFF)';
+                        button.style.boxShadow = 'none';
+                        button.style.background = 'var(--vwr-violet-soft)';
+                        button.style.borderColor = 'var(--vwr-violet)';
                         _activeAiBtn = button;
                         updateTransform();
                         if (window.showToast) window.showToast(`${successLabel} complete! ✓`, 'success');

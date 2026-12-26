@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-screen="computer">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vault Explorer</title>
-  <!-- v4.6.2 -->
-  <link href="themes.css" rel="stylesheet">
+  <!-- v4.7.0 -->
   <link href="index.css" rel="stylesheet">
-  <script src="themes.js" defer></script>
   <!-- Load client-side JS modular services -->
   <script src="js/translations.en.js" defer></script>
   <script src="js/translations.qc.js" defer></script>
   <script src="js/translations.js" defer></script>
   <script src="js/utils.js" defer></script>
   <script src="js/icons.js" defer></script>
-  <script src="js/settings/theme.js" defer></script>
   <script src="js/settings/pill-tags.js" defer></script>
   <script src="js/settings/benchmark.js" defer></script>
   <script src="js/settings/core.js" defer></script>
@@ -51,48 +48,42 @@
   <script src="js/tooltip.js" defer></script>
 </head>
 
-<body class="vw-console-shell">
+<body>
   <div class="titlebar">
     <img id="titlebar-logo" src="build/favicon.png" alt="" width="20" height="20" draggable="false"
       style="margin-right:8px; flex-shrink:0; border-radius:50%; display:block;" />
-    <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.1em; opacity: 0.75; margin-right: 16px;">Vault
+    <span style="font: 500 15px/1 var(--vwr-font-title); color: var(--vwr-title); margin-right: 16px; white-space: nowrap;">Vault
       Explorer</span>
 
     <!-- Top-level navigation tabs -->
     <div class="top-tabs"
       style="display: flex; gap: 4px; align-items: center; -webkit-app-region: no-drag; margin-left: 12px; margin-right: auto; height: 100%;">
       <button id="tab-files" class="top-tab active"
-        style="background: var(--vault-accent); color: var(--vt-primary); font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; text-transform: uppercase; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; letter-spacing: 0.05em; transition: all 0.2s; display:inline-flex; align-items:center; justify-content:center; gap:4px; height: 24px; vertical-align: middle;"><svg
-          class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; flex-shrink:0;">
-          <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5"/>
-        </svg>Files</button>
+        style="background: var(--ve-act); color: var(--vwr-on-violet); font-family: var(--vwr-font-text); font-size: 12px; font-weight: 600; border: none; padding: 4px 10px; border-radius: var(--vwr-radius-control); cursor: pointer; transition: all 0.2s; display:inline-flex; align-items:center; justify-content:center; gap:4px; height: 24px; vertical-align: middle;"><svg
+          class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Files</button>
       <button id="tab-debrids" class="top-tab"
-        style="background: transparent; color: var(--vault-text); font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; text-transform: uppercase; border: 1px solid var(--vault-border); padding: 4.5px 10px; border-radius: 4px; cursor: pointer; opacity: 0.8; letter-spacing: 0.05em; transition: all 0.2s; display:inline-flex; align-items:center; justify-content:center; gap:4px; height: 24px; vertical-align: middle;"><svg
-          class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; flex-shrink:0;">
-          <path d="M4 15 L4 20 L9.6 20 M14.4 20 L20 20 L20 15"/><path d="M12 3.5 L12 14.5"/><path d="M7.5 10 L12 14.5 L16.5 10"/>
-        </svg>Debrids</button>
+        style="background: transparent; color: var(--vwr-text); font-family: var(--vwr-font-text); font-size: 12px; font-weight: 600; border: 1px solid var(--vwr-line); padding: 4.5px 10px; border-radius: var(--vwr-radius-control); cursor: pointer; opacity: 0.8; transition: all 0.2s; display:inline-flex; align-items:center; justify-content:center; gap:4px; height: 24px; vertical-align: middle;"><svg
+          class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; flex-shrink:0;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Debrids</button>
 
     </div>
 
     <span id="task-badge"
-      style="display:none; font-size:10px; font-weight:700; color:var(--vt-primary); background:var(--vault-accent); padding:2px 8px; border-radius:10px; text-transform:uppercase; letter-spacing:0.05em; align-items:center; gap:5px; margin-left: 10px; animation: fadeInScale 0.2s ease; vertical-align: middle;">
+      style="display:none; font-size:12px; font-weight:600; color:var(--vwr-on-violet); background:var(--ve-act); padding:2px 8px; border-radius:var(--vwr-radius-card); align-items:center; gap:5px; margin-left: 10px; animation: fadeInScale 0.2s ease; vertical-align: middle;">
       <span
-        style="width:8px; height:8px; border:1px solid rgba(0,0,0,0.3); border-top-color:#000; border-radius:50%; display:inline-block; animation:spin 0.8s linear infinite;"></span>
+        style="width:8px; height:8px; border:1px solid var(--vwr-line-strong); border-top-color:var(--vwr-on-violet); border-radius:50%; display:inline-block; animation:spin 0.8s linear infinite;"></span>
       <span>Generating Previews: <span id="task-percent">0%</span></span>
     </span>
     <span id="titlebar-video-title"
-      style="margin-left: 20px; font-size:11px; font-weight:600; color:var(--vault-accent); display:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:400px; text-transform: none; font-family: var(--font-body); letter-spacing: 0.02em;"></span>
+      style="margin-left: 20px; font-size:12px; font-weight:600; color:var(--vwr-violet); display:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:400px; text-transform: none; font-family: var(--vwr-font-text);"></span>
     <div id="titlebar-menus"
       style="display: flex; gap: 8px; align-items: center; -webkit-app-region: no-drag; margin-left: auto; transition: opacity 0.25s ease;">
       <div style="position:relative;">
         <button id="settings-trigger" class="theme-trigger" aria-label="Open Settings">
           <span class="settings-led"></span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" style="margin-right:3px;">
-            <path d="M14.08 5.93 L14.07 5.42 L15.19 5.88 L16.88 4.2 L19.8 7.12 L18.12 8.81 L18.58 9.93 L20.96 9.93 L20.96 14.07 L18.58 14.07 L18.12 15.19 L19.8 16.88 L16.88 19.8 L15.19 18.12 L14.07 18.58 L14.07 20.96 L9.93 20.96 L9.93 18.58 L8.81 18.12 L7.12 19.8 L4.2 16.88 L5.88 15.19 L5.42 14.07 L3.04 14.07 L3.04 9.93 L5.42 9.93 L5.88 8.81 L4.2 7.12 L7.12 4.2 L8.81 5.88 L9.93 5.42 L9.93 3.04 L14.07 3.04 L14.07 2.53"/><path d="M9 12 A3 3 0 1 0 15 12 A3 3 0 1 0 9 12"/>
-          </svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" style="margin-right:3px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span id="settings-btn-text">Settings</span>
         </button>
       </div>
@@ -101,73 +92,61 @@
   <div class="toolbar" style="display:flex; gap:12px; align-items:center; padding:12px 24px;">
     <button id="btn-back" title="No folder selected" aria-label="Back"
       style="width:32px; height:32px; padding:0; display:none; align-items:center; justify-content:center; flex-shrink:0;"
-      disabled><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 L15.68 12 M10.88 12 L4 12"/><path d="M10 6 L4 12 L10 18"/></svg></button>
+      disabled><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 L4 12"/><path d="M10 6 L4 12 L10 18"/></svg></button>
     <div class="settings-folder-input"
       style="position: relative; cursor: pointer; display: flex; align-items: center; flex-shrink: 0; max-width: 150px;">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"
         stroke-linecap="round" stroke-linejoin="round"
-        style="position: absolute; left: 8px; color: var(--vault-slate); pointer-events: none;">
-        <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5"/>
-      </svg>
+        style="position: absolute; left: 8px; color: var(--vwr-muted); pointer-events: none;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
       <div id="path-display" class="path-display"
-        style="cursor:pointer; font-size: 11px; padding: 6px 8px 6px 28px; flex-shrink:0;"
+        style="cursor:pointer; font-size: 12px; padding: 6px 8px 6px 28px; flex-shrink:0;"
         title="Click to browse for a folder">No folder selected...</div>
     </div>
 
     <button id="btn-new-folder"
-      style="display:none; align-items:center; gap:4px; flex-shrink:0; font-family:var(--font-mono); font-size:11px; font-weight:800; padding:6px 12px; border-radius:4px; border:1px solid var(--vault-accent); background:transparent; color:var(--vault-accent); cursor:pointer; transition:all 0.2s;"
+      style="display:none; align-items:center; gap:4px; flex-shrink:0; font-family:var(--vwr-font-text); font-size:12px; font-weight:600; padding:6px 12px; border-radius:var(--vwr-radius-control); border:1px solid var(--vwr-violet); background:transparent; color:var(--vwr-violet); cursor:pointer; transition:all 0.2s;"
       title="Create Virtual Folder">
-      <span style="font-size:13px; font-weight:800; margin-top:-1px;">+</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-        stroke-linejoin="round" style="width:12px; height:12px;">
-        <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5"></path>
-      </svg>
+      <span style="font-size:14px; font-weight:600; margin-top:-1px;">+</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" style="width:12px; height:12px;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
     </button>
 
     <button id="btn-refresh"
       style="width:32px; height:32px; padding:0; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;"
       title="No folder selected" disabled>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
-      </svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
     </button>
 
     <div class="search-wrapper"
-      style="display:flex; align-items:center; background:var(--vt-primary); border:1px solid var(--vault-border); border-radius:4px; height:32px; flex:1; min-width:150px; margin:0 4px; position:relative; overflow:hidden;">
+      style="display:flex; align-items:center; background:var(--vwr-bg); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); height:32px; flex:1; min-width:150px; margin:0 4px; position:relative; overflow:hidden;">
       <div class="search-icon-container"
-        style="display:flex; align-items:center; justify-content:center; padding:0 8px; color:var(--vault-slate); border-right:1px solid var(--vault-border); height:100%;">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8.15 3.91 A7 7 0 1 1 3.91 8.15"/><path d="M15.6 15.6 L20.5 20.5"/>
-        </svg>
+        style="display:flex; align-items:center; justify-content:center; padding:0 8px; color:var(--vwr-muted); border-right:1px solid var(--vwr-line); height:100%;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </div>
       <input type="text" id="search-box" class="search-box" placeholder="Search files... (Ctrl/Cmd+F)"
         aria-label="Search files"
-        style="flex:1; border:none !important; background:transparent !important; color:var(--vault-text); outline:none; font-size:13px; padding:0 30px 0 8px; height:100%; margin:0;">
+        style="flex:1; border:none !important; background:transparent !important; color:var(--vwr-text); outline:none; font-size:14px; padding:0 30px 0 8px; height:100%; margin:0;">
       <button id="search-clear-btn"
-        style="position:absolute; right:8px; background:transparent; border:none; color:var(--vault-slate); cursor:pointer; font-size:12px; display:none; align-items:center; justify-content:center; padding:0; width:16px; height:16px;"
-        title="Clear Search"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
+        style="position:absolute; right:8px; background:transparent; border:none; color:var(--vwr-muted); cursor:pointer; font-size:13px; display:none; align-items:center; justify-content:center; padding:0; width:16px; height:16px;"
+        title="Clear Search"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <!-- Ask bar: a sentence, answered by moments, subtitles and titles (js/ask.js) -->
     <div id="ask-wrapper" class="ask-wrapper" role="search">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" aria-hidden="true">
-        <path d="M12.6 4.2 A5 5 0 1 1 8.2 5.6"/><path d="M5.2 12.3 A4.2 4.2 0 1 0 9.6 14.2"/><path d="M18.8 13.1 A4 4 0 1 1 15.4 13.6"/>
-      </svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" aria-hidden="true"><path d="M12 3 L13.8 10.2 L21 12 L13.8 13.8 L12 21 L10.2 13.8 L3 12 L10.2 10.2 Z"/></svg>
       <input type="text" id="ask-box" autocomplete="off" spellcheck="false" maxlength="300">
-      <button id="ask-clear-btn" type="button" hidden><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
+      <button id="ask-clear-btn" type="button" hidden><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <div
-      style="display:inline-flex; align-items:center; background:var(--vault-card-bg); border:1px solid var(--vault-border); border-radius:4px; height:32px; padding:0 8px; gap:6px; flex-shrink:0;">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" style="color:var(--vault-slate); flex-shrink:0;">
-        <path d="M14.7 4 L21 4 L14 12.5 L14 20 L10 18 L10 12.5 L3 4 L9.3 4"/>
-      </svg>
+      style="display:inline-flex; align-items:center; background:var(--vwr-surface); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); height:32px; padding:0 8px; gap:6px; flex-shrink:0;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" stroke-linejoin="round" style="color:var(--vwr-muted); flex-shrink:0;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
       <select id="filter-type" aria-label="Filter files by type"
-        style="height:100%; padding:0; border:none; background:transparent; color:var(--vault-text); outline:none; font-size:12px; cursor:pointer;">
+        style="height:100%; padding:0; border:none; background:transparent; color:var(--vwr-text); outline:none; font-size:13px; cursor:pointer;">
         <option value="video">Videos</option>
         <option value="image">Images</option>
         <option value="audio">Music</option>
@@ -189,35 +168,33 @@
     <div class="sort-menu-container" style="position:relative; display:inline-block; flex-shrink:0;">
       <button id="btn-sort-menu-trigger"
         style="display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px;" title="Sort Options">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 20 L7 16.8 M7 12 L7 4"/><path d="M3.5 7.5 L7 4 L10.5 7.5"/><path d="M17 4 L17 20"/><path d="M13.5 16.5 L17 20 L20.5 16.5"/>
-        </svg>
-        <span id="sort-btn-label">Date Modified</span> ▾
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round"><path d="M7 20 L7 4"/><path d="M3.5 7.5 L7 4 L10.5 7.5"/><path d="M17 4 L17 20"/><path d="M13.5 16.5 L17 20 L20.5 16.5"/></svg>
+        <span id="sort-btn-label">Date Modified</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div id="sort-dropdown-menu"
-        style="display:none; position:absolute; top:36px; right:0; background:var(--vault-card-bg); border:1px solid var(--vault-border); border-radius:4px; padding:4px 0; z-index:210; min-width:140px; box-shadow:0 4px 15px rgba(0,0,0,0.15);">
+        style="display:none; position:absolute; top:36px; right:0; background:var(--vwr-surface); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); padding:4px 0; z-index:210; min-width:140px; box-shadow:var(--vwr-shadow);">
         <div class="sort-option active" data-field="mtime"
-          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:12px; color:var(--vault-accent); font-weight:600; transition:background 0.2s;">
+          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:13px; color:var(--vwr-violet); font-weight:600; transition:background 0.2s;">
           Date Modified</div>
         <div class="sort-option" data-field="name"
-          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:12px; color:var(--vault-text); transition:background 0.2s;">
+          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:13px; color:var(--vwr-text); transition:background 0.2s;">
           Name</div>
         <div class="sort-option" data-field="size"
-          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:12px; color:var(--vault-text); transition:background 0.2s;">
+          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:13px; color:var(--vwr-text); transition:background 0.2s;">
           Size</div>
         <div class="sort-option" data-field="type"
-          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:12px; color:var(--vault-text); transition:background 0.2s;">
+          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:13px; color:var(--vwr-text); transition:background 0.2s;">
           Type</div>
         <div class="sort-option" data-field="duration"
-          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:12px; color:var(--vault-text); transition:background 0.2s;">
+          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:13px; color:var(--vwr-text); transition:background 0.2s;">
           Duration</div>
-        <div style="height:1px; background:var(--vault-border); margin:4px 0;"></div>
+        <div style="height:1px; background:var(--vwr-line); margin:4px 0;"></div>
         <div class="sort-order-option" data-order="asc"
-          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:12px; color:var(--vault-text); transition:background 0.2s;">
+          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:13px; color:var(--vwr-text); transition:background 0.2s;">
           Ascending</div>
         <div class="sort-order-option active" data-order="desc"
-          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:12px; color:var(--vault-accent); font-weight:600; transition:background 0.2s;">
+          style="padding:6px 12px; cursor:pointer; text-align:left; font-size:13px; color:var(--vwr-violet); font-weight:600; transition:background 0.2s;">
           Descending</div>
       </div>
     </div>
@@ -225,20 +202,18 @@
 
   <!-- Unified Secondary Sub-Navigation Pill Bar -->
   <div id="sub-nav-bar" class="sub-nav-bar"
-    style="display: flex; gap: 8px; align-items: center; padding: 10px 24px; background: var(--vault-acrylic); border-bottom: 1px solid var(--vault-border); z-index: 9; flex-shrink: 0; -webkit-app-region: no-drag;">
+    style="display: flex; gap: 8px; align-items: center; padding: 10px 24px; background: var(--vwr-surface); border-bottom: 1px solid var(--vwr-line); z-index: 9; flex-shrink: 0; -webkit-app-region: no-drag;">
     <!-- Files Tab Subcategories -->
     <div id="sub-nav-files" style="display: flex; gap: 8px; align-items: center; width: 100%;">
       <button id="subtab-files-all" class="sub-nav-pill active"
-        style="font-size: 10.5px; font-weight: 700; color: var(--vt-primary); background: var(--vault-accent); border: none; padding: 5px 12px; border-radius: 20px; cursor: pointer; text-transform: uppercase; font-family: var(--font-mono); letter-spacing: 0.05em; transition: all 0.2s;">All
+        style="font-size: 12px; font-weight: 600; color: var(--vwr-on-violet); background: var(--ve-act); border: none; padding: 5px 12px; border-radius: 20px; cursor: pointer; font-family: var(--vwr-font-text); transition: all 0.2s;">All
         Files</button>
       <button id="subtab-files-collections" class="sub-nav-pill"
-        style="font-size: 10.5px; font-weight: 700; color: var(--vault-text); background: transparent; border: 1px solid var(--vault-border); padding: 5px 12px; border-radius: 20px; cursor: pointer; text-transform: uppercase; font-family: var(--font-mono); letter-spacing: 0.05em; transition: all 0.2s; opacity: 0.8;">Collections</button>
+        style="font-size: 12px; font-weight: 600; color: var(--vwr-text); background: transparent; border: 1px solid var(--vwr-line); padding: 5px 12px; border-radius: 20px; cursor: pointer; font-family: var(--vwr-font-text); transition: all 0.2s; opacity: 0.8;">Collections</button>
       <button id="subtab-files-favorites" class="sub-nav-pill"
-        style="font-size: 10.5px; font-weight: 700; color: var(--vault-text); background: transparent; border: 1px solid var(--vault-border); padding: 5px 12px; border-radius: 20px; cursor: pointer; text-transform: uppercase; font-family: var(--font-mono); letter-spacing: 0.05em; transition: all 0.2s; opacity: 0.8;">★
-        Favorites</button>
+        style="font-size: 12px; font-weight: 600; color: var(--vwr-text); background: transparent; border: 1px solid var(--vwr-line); padding: 5px 12px; border-radius: 20px; cursor: pointer; font-family: var(--vwr-font-text); transition: all 0.2s; opacity: 0.8;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Favorites</button>
       <button id="subtab-files-clips" class="sub-nav-pill" title="Clips you exported from the player"
-        style="font-size: 10.5px; font-weight: 700; color: var(--vault-text); background: transparent; border: 1px solid var(--vault-border); padding: 5px 12px; border-radius: 20px; cursor: pointer; text-transform: uppercase; font-family: var(--font-mono); letter-spacing: 0.05em; transition: all 0.2s; opacity: 0.8;">✂
-        Clips</button>
+        style="font-size: 12px; font-weight: 600; color: var(--vwr-text); background: transparent; border: 1px solid var(--vwr-line); padding: 5px 12px; border-radius: 20px; cursor: pointer; font-family: var(--vwr-font-text); transition: all 0.2s; opacity: 0.8;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 12h18M3 8h4.5M3 16h4.5M16.5 8H21M16.5 16H21"/></svg>Clips</button>
     </div>
   </div>
 
@@ -248,23 +223,21 @@
       <div class="spinner"></div>
       <span id="loading-text">Scanning directory... this may take a moment.</span>
       <div id="loading-progress-container"
-        style="display:none; width:220px; height:4px; background:var(--vault-border); border-radius:2px; margin-top:12px; overflow:hidden;">
+        style="display:none; width:220px; height:4px; background:var(--vwr-line); border-radius:var(--vwr-radius-control); margin-top:12px; overflow:hidden;">
         <div id="loading-progress-bar"
-          style="width:0%; height:100%; background:var(--vault-accent); transition:width 0.1s ease;"></div>
+          style="width:0%; height:100%; background:var(--ve-act); transition:width 0.1s ease;"></div>
       </div>
       <div id="loading-progress-text"
-        style="display:none; font-size:10px; font-family:var(--font-body); color:var(--vault-slate); margin-top:4px;">
+        style="display:none; font-size:12px; font-family:var(--vwr-font-text); color:var(--vwr-muted); margin-top:4px;">
         0%</div>
       <button id="btn-bypass-loading"
-        style="display:none; margin-top:16px; background:rgba(255,255,255,0.06); color:var(--vault-accent); border:1px solid var(--vault-border); padding:6px 14px; border-radius:4px; font-weight:600; font-family:var(--font-body); cursor:pointer; font-size:11px; transition: all 0.2s;"
+        style="display:none; margin-top:16px; background:var(--vwr-raised); color:var(--vwr-violet); border:1px solid var(--vwr-line); padding:6px 14px; border-radius:var(--vwr-radius-control); font-weight:600; font-family:var(--vwr-font-text); cursor:pointer; font-size:12px; transition: all 0.2s;"
         type="button">Bypass &amp; Reset Default Folder</button>
     </div>
     <div id="file-grid" class="file-grid">
       <div class="empty-state">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-          stroke-linejoin="round" aria-hidden="true">
-          <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5"></path>
-        </svg>
+          stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
         <h3>Your Vault is Empty</h3>
         <p>Click "Browse Vault" above to select a folder and start exploring.</p>
         <button style="margin-top:16px;" onclick="document.getElementById('path-display').click()">Browse
@@ -279,10 +252,7 @@
     <div id="favorites-grid" class="file-grid" style="display:none;">
       <div class="empty-state">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-          stroke-linejoin="round" style="width: 48px; height: 48px; margin-bottom: 12px; color: var(--vault-gold);">
-          <polygon
-            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
+          stroke-linejoin="round" style="width: 48px; height: 48px; margin-bottom: 12px; color: var(--vwr-violet);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <h3>No Favorites Yet</h3>
         <p>Click the star icon on any video or image in your Vault to save it here for fast access.</p>
       </div>
@@ -304,27 +274,25 @@
       <!-- Single Playlist Video Streams Grid -->
       <div id="debrids-playlist-view" style="display: none; width: 100%;">
         <div id="debrids-playlist-header"
-          style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--vault-border);">
+          style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--vwr-line);">
           <div style="display:flex; align-items:center; gap:14px;">
             <button id="btn-back-to-debrids"
-              style="background: transparent; border: 1px solid var(--vault-border); color: var(--vault-text); padding: 6px 12px; border-radius: 4px; font-size: 11px; font-family: var(--font-mono); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 5 L9.34 10.66 M9.34 13.34 L15 19"/>
-              </svg>
+              style="background: transparent; border: 1px solid var(--vwr-line); color: var(--vwr-text); padding: 6px 12px; border-radius: var(--vwr-radius-control); font-size: 12px; font-family: var(--vwr-font-text); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
               Back to Playlists
             </button>
             <div>
               <h3 id="debrids-playlist-title"
-                style="margin: 0; font-size: 15px; font-weight: 700; color: var(--vault-text); font-family: var(--font-sans); letter-spacing: 0.02em;">
+                style="margin: 0; font-size: 15px; font-weight: 600; color: var(--vwr-text); font-family: var(--vwr-font-text);">
                 Playlist</h3>
-              <p id="debrids-playlist-count" style="margin: 2px 0 0; font-size: 11px; color: var(--vault-slate); font-family: var(--font-mono);">0 Videos</p>
+              <p id="debrids-playlist-count" style="margin: 2px 0 0; font-size: 12px; color: var(--vwr-muted); font-family: var(--vwr-font-text);">0 Videos</p>
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:12px;">
             <div id="debrids-type-filters" style="display:flex; align-items:center; gap:6px;"></div>
             <button id="btn-debrids-change-folder"
-              style="background: rgba(255,255,255,0.05); border: 1px solid var(--vault-border); color: var(--vault-slate); padding: 5px 10px; border-radius: 4px; font-size: 11px; font-family: var(--font-mono); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;">
-              📁 Change Folder
+              style="background: color-mix(in srgb, var(--vwr-raised) 50%, transparent); border: 1px solid var(--vwr-line); color: var(--vwr-muted); padding: 5px 10px; border-radius: var(--vwr-radius-control); font-size: 12px; font-family: var(--vwr-font-text); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Change folder
             </button>
           </div>
         </div>
@@ -338,14 +306,14 @@
   <div class="status-bar">
     <span id="status-items">0 items</span>
     <span class="status-delimiter" id="status-progress-delimiter"
-      style="margin: 0 12px; color: var(--vault-slate); opacity: 0.5; display: none;">|</span>
+      style="margin: 0 12px; color: var(--vwr-muted); opacity: 0.5; display: none;">|</span>
     <div id="status-progress-zone" style="display: none; align-items: center; gap: 8px;">
       <span id="status-progress-spinner" class="status-spinner" style="display: none;"></span>
-      <span id="status-progress-text" style="font-size: 11px; color: var(--vault-slate);"></span>
+      <span id="status-progress-text" style="font-size: 12px; color: var(--vwr-muted);"></span>
       <div id="status-progress-bar-container"
-        style="display: none; width: 80px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;">
+        style="display: none; width: 80px; height: 4px; background: var(--vwr-raised); border-radius: var(--vwr-radius-control); overflow: hidden;">
         <div id="status-progress-bar-fill"
-          style="width: 0%; height: 100%; background: var(--vault-accent); transition: width 0.1s ease;"></div>
+          style="width: 0%; height: 100%; background: var(--ve-act); transition: width 0.1s ease;"></div>
       </div>
     </div>
     <span id="status-size" style="margin-left:auto; margin-right:20px;"></span>
@@ -353,104 +321,102 @@
   </div>
   </div>
 
-  <div id="fake-folder-dialog" class="vw-warm-card" role="dialog" aria-modal="true"
+  <div id="fake-folder-dialog" class="vw-dialog" role="dialog" aria-modal="true"
     aria-label="New Virtual Folder Dialog"
-    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:20px 24px; border:1px solid var(--vault-border); z-index: 3050; box-shadow: 0 10px 30px rgba(0,0,0,0.15); font-family: var(--font-sans); width: 320px; color: var(--vault-text);">
+    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:20px 24px; border:1px solid var(--vwr-line); z-index: 3050; box-shadow: var(--vwr-shadow); font-family: var(--vwr-font-text); width: 320px; color: var(--vwr-text);">
     <label for="fake-folder-name" style="display:block; margin-bottom:8px;" id="fake-folder-dialog-label">Enter Folder
       Name:</label>
     <input type="text" id="fake-folder-name" class="search-box"
-      style="width:100%; margin-bottom:12px; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none;" />
+      style="width:100%; margin-bottom:12px; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none;" />
 
     <label for="fake-folder-type"
-      style="display:block; margin-bottom:8px; font-size:11px; text-transform:uppercase; color:var(--vault-slate); font-weight:700;">Folder
+      style="display:block; margin-bottom:8px; font-size:12px; color:var(--vwr-muted); font-weight:600;">Folder
       Type:</label>
     <select id="fake-folder-type"
-      style="width:100%; margin-bottom:16px; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px; font-size:12px;">
+      style="width:100%; margin-bottom:16px; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control); font-size:13px;">
       <option value="collection">Video Collection</option>
     </select>
 
     <div style="display:flex; justify-content:flex-end; gap:10px;">
       <button id="btn-cancel-folder"
-        style="background:transparent; border:1px solid var(--vault-border); padding:6px 12px; border-radius:4px; font-weight:600; font-family:var(--font-body); cursor:pointer; color:var(--vault-text);">Cancel</button>
+        style="background:transparent; border:1px solid var(--vwr-line); padding:6px 12px; border-radius:var(--vwr-radius-control); font-weight:600; font-family:var(--vwr-font-text); cursor:pointer; color:var(--vwr-text);">Cancel</button>
       <button id="btn-create-folder"
-        style="background:var(--vault-accent); color:var(--vault-accent-text); border:none; padding:6px 12px; border-radius:4px; font-weight:600; font-family:var(--font-body); cursor:pointer;"
+        style="background:var(--ve-act); color:var(--vwr-on-violet); border:none; padding:6px 12px; border-radius:var(--vwr-radius-control); font-weight:600; font-family:var(--vwr-font-text); cursor:pointer;"
         disabled>Create</button>
     </div>
   </div>
 
-  <div id="crypto-dialog" class="vw-warm-card" role="dialog" aria-modal="true" aria-label="Decryption Password Dialog"
-    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:20px 24px; border:1px solid var(--vault-border); z-index: 3000; box-shadow: 0 10px 30px rgba(0,0,0,0.15); font-family: var(--font-sans); width: 320px; color: var(--vault-text);">
+  <div id="crypto-dialog" class="vw-dialog" role="dialog" aria-modal="true" aria-label="Decryption Password Dialog"
+    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:20px 24px; border:1px solid var(--vwr-line); z-index: 3000; box-shadow: var(--vwr-shadow); font-family: var(--vwr-font-text); width: 320px; color: var(--vwr-text);">
     <label for="crypto-password" style="display:block; margin-bottom:10px;" id="crypto-dialog-label">Enter
       Password:</label>
     <input type="password" id="crypto-password" class="search-box" placeholder="••••••••"
-      style="width:100%; margin-bottom:15px; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none;" />
+      style="width:100%; margin-bottom:15px; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none;" />
     <div style="display:flex; justify-content:flex-end; gap:10px;">
       <button id="btn-cancel-crypto"
-        style="background:transparent; border:1px solid var(--vault-border); padding:6px 12px; border-radius:4px; font-weight:600; font-family:var(--font-body); cursor:pointer; color:var(--vault-text);">Cancel</button>
+        style="background:transparent; border:1px solid var(--vwr-line); padding:6px 12px; border-radius:var(--vwr-radius-control); font-weight:600; font-family:var(--vwr-font-text); cursor:pointer; color:var(--vwr-text);">Cancel</button>
       <button id="btn-confirm-crypto"
-        style="background:var(--vault-accent); color:var(--vault-accent-text); border:none; padding:6px 12px; border-radius:4px; font-weight:600; font-family:var(--font-body); cursor:pointer;">Confirm</button>
+        style="background:var(--ve-act); color:var(--vwr-on-violet); border:none; padding:6px 12px; border-radius:var(--vwr-radius-control); font-weight:600; font-family:var(--vwr-font-text); cursor:pointer;">Confirm</button>
     </div>
   </div>
 
-  <div id="add-to-folder-dialog" class="vw-warm-card" role="dialog" aria-modal="true"
+  <div id="add-to-folder-dialog" class="vw-dialog" role="dialog" aria-modal="true"
     aria-label="Add to Virtual Folder Dialog"
-    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:20px 24px; border:1px solid var(--vault-border); z-index: 3060; box-shadow: 0 10px 30px rgba(0,0,0,0.15); font-family: var(--font-sans); width: 340px; color: var(--vault-text);">
+    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:20px 24px; border:1px solid var(--vwr-line); z-index: 3060; box-shadow: var(--vwr-shadow); font-family: var(--vwr-font-text); width: 340px; color: var(--vwr-text);">
     <h3 id="add-to-folder-dialog-title"
-      style="margin-top:0; margin-bottom:12px; font-size:14px; font-family:var(--font-mono); font-weight:700; color:var(--vault-accent); text-transform:uppercase;">
+      style="margin-top:0; margin-bottom:12px; font-size:14px; font-family:var(--vwr-font-text); font-weight:600; color:var(--vwr-violet);">
       Add to Virtual Folder</h3>
     <p id="add-to-folder-dialog-filename"
-      style="font-size:11px; color:var(--vault-slate); margin-bottom:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+      style="font-size:12px; color:var(--vwr-muted); margin-bottom:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
     </p>
 
     <label for="add-to-folder-select"
-      style="display:block; margin-bottom:8px; font-size:11px; text-transform:uppercase; color:var(--vault-slate); font-weight:700;">Select
+      style="display:block; margin-bottom:8px; font-size:12px; color:var(--vwr-muted); font-weight:600;">Select
       Folder:</label>
     <select id="add-to-folder-select"
-      style="width:100%; margin-bottom:16px; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6.5px; font-family:var(--font-body); outline:none; border-radius:4px; font-size:12px;"></select>
+      style="width:100%; margin-bottom:16px; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6.5px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control); font-size:13px;"></select>
 
     <div style="display:flex; justify-content:flex-end; gap:10px;">
       <button id="btn-cancel-add-to-folder"
-        style="background:transparent; border:1px solid var(--vault-border); padding:6px 12px; border-radius:4px; font-weight:600; font-family:var(--font-body); cursor:pointer; color:var(--vault-text);">Cancel</button>
+        style="background:transparent; border:1px solid var(--vwr-line); padding:6px 12px; border-radius:var(--vwr-radius-control); font-weight:600; font-family:var(--vwr-font-text); cursor:pointer; color:var(--vwr-text);">Cancel</button>
       <button id="btn-confirm-add-to-folder"
-        style="background:var(--vault-accent); color:var(--vault-accent-text); border:none; padding:6px 12px; border-radius:4px; font-weight:600; font-family:var(--font-body); cursor:pointer;">Assign</button>
+        style="background:var(--ve-act); color:var(--vwr-on-violet); border:none; padding:6px 12px; border-radius:var(--vwr-radius-control); font-weight:600; font-family:var(--vwr-font-text); cursor:pointer;">Assign</button>
     </div>
   </div>
 
   <!-- Custom Console Mode Deletion/Confirmation Dialog -->
-  <div id="custom-confirm-dialog" class="vw-console-shell" role="dialog" aria-modal="true"
+  <div id="custom-confirm-dialog" class="vw-dialog" role="dialog" aria-modal="true"
     aria-label="Confirmation Dialog"
-    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:20px 24px; border:1px solid var(--vault-console-border-subtle); background: var(--vault-console-bg); color: var(--vault-console-text); z-index: 3100; box-shadow: 0 20px 50px rgba(0,0,0,0.5); font-family: var(--font-sans); width: 360px; border-radius: 6px;">
+    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:20px 24px; border:1px solid var(--vwr-line); background: var(--vwr-bg); color: var(--vwr-muted); z-index: 3100; box-shadow: var(--vwr-shadow); font-family: var(--vwr-font-text); width: 360px; border-radius: var(--vwr-radius-control);">
     <div
-      style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--vault-signal-alert); margin-bottom: 12px; font-weight: bold; display: flex; align-items: center; gap: 8px;">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18.18 14.22 L21.5 20 L2.5 20 L12 3.5 L15.32 9.27"/><path d="M12 9 L12 13.5"/><circle cx="12" cy="16.8" r="1.15" fill="currentColor" stroke="none"/>
-      </svg>
+      style="font-family: var(--vwr-font-text); font-size: 12px; color: var(--vwr-danger); margin-bottom: 12px; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <span id="confirm-title">System Action Required</span>
     </div>
     <div id="confirm-message"
-      style="font-size: 13px; line-height: 1.5; margin-bottom: 20px; color: var(--vault-console-text-secondary); word-break: break-all;">
+      style="font-size: 14px; line-height: 1.5; margin-bottom: 20px; color: var(--vwr-text); word-break: break-all;">
       Are you sure you want to proceed?</div>
     <div style="display:flex; justify-content:flex-end; gap:10px;">
       <button id="btn-confirm-cancel"
-        style="background:transparent; border:1px solid var(--vault-console-raised); color: var(--vault-console-text); padding:6px 12px; border-radius:4px; font-weight:600; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; cursor:pointer; transition: background 0.2s;">Cancel</button>
+        style="background:transparent; border:1px solid var(--vwr-raised); color: var(--vwr-muted); padding:6px 12px; border-radius:var(--vwr-radius-control); font-weight:600; font-family:var(--vwr-font-text); font-size:12px; cursor:pointer; transition: background 0.2s;">Cancel</button>
       <button id="btn-confirm-ok"
-        style="background:var(--vault-signal-alert); color:#0b0813; border:none; padding:6px 12px; border-radius:4px; font-weight:700; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; cursor:pointer; transition: filter 0.2s;">Confirm</button>
+        style="background:var(--vwr-danger); color:var(--vwr-on-violet); border:none; padding:6px 12px; border-radius:var(--vwr-radius-control); font-weight:600; font-family:var(--vwr-font-text); font-size:12px; cursor:pointer; transition: filter 0.2s;">Confirm</button>
     </div>
   </div>
 
   <div id="settings-backdrop" class="settings-backdrop" aria-hidden="true"></div>
   <!-- Settings Panel Console Modal -->
-  <div id="settings-panel" class="vw-console-shell settings-panel" role="dialog" aria-modal="true"
+  <div id="settings-panel" class="vw-dialog settings-panel" role="dialog" aria-modal="true"
     aria-label="Settings Panel">
     <div class="settings-panel-header-bar">
       <div class="settings-panel-header-left">
-        <span class="settings-panel-cog" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.08 5.93 L14.07 5.42 L15.19 5.88 L16.88 4.2 L19.8 7.12 L18.12 8.81 L18.58 9.93 L20.96 9.93 L20.96 14.07 L18.58 14.07 L18.12 15.19 L19.8 16.88 L16.88 19.8 L15.19 18.12 L14.07 18.58 L14.07 20.96 L9.93 20.96 L9.93 18.58 L8.81 18.12 L7.12 19.8 L4.2 16.88 L5.88 15.19 L5.42 14.07 L3.04 14.07 L3.04 9.93 L5.42 9.93 L5.88 8.81 L4.2 7.12 L7.12 4.2 L8.81 5.88 L9.93 5.42 L9.93 3.04 L14.07 3.04 L14.07 2.53"/><path d="M9 12 A3 3 0 1 0 15 12 A3 3 0 1 0 9 12"/></svg></span>
+        <span class="settings-panel-cog" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
         <span class="settings-panel-header">Settings / Paramètres</span>
       </div>
       <div class="settings-panel-header-actions">
         <button id="settings-btn-save" type="button">Save</button>
-        <button id="settings-close" type="button" aria-label="Close Settings"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
+        <button id="settings-close" type="button" aria-label="Close Settings"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
     <div class="settings-section-tabs" role="tablist" aria-label="Settings sections">
@@ -462,7 +428,7 @@
     <div class="settings-panel-grid">
       <div>
         <label for="pill-tag-input-glob" id="glob-exclusions-label"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Glob
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Glob
           Exclusions:</label>
         <div class="pill-tag-container" id="pill-tag-container-glob"
           onclick="document.getElementById('pill-tag-input-glob').focus()">
@@ -474,35 +440,25 @@
 
       <div>
         <label for="settings-default-folder"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Default
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Default
           Opened Folder:</label>
         <div class="settings-folder-input" data-target="settings-default-folder"
           style="position: relative; cursor: pointer; display: flex; align-items: center;">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"
             stroke-linecap="round" stroke-linejoin="round"
-            style="position: absolute; left: 8px; color: var(--vault-slate); pointer-events: none;">
-            <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5" />
-          </svg>
+            style="position: absolute; left: 8px; color: var(--vwr-muted); pointer-events: none;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           <input type="text" id="settings-default-folder" class="search-box"
-            style="flex: 1; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6.5px 8px 6.5px 28px; font-family:var(--font-body); outline:none; border-radius:4px; font-size:12px; cursor: pointer;"
+            style="flex: 1; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6.5px 8px 6.5px 28px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control); font-size:13px; cursor: pointer;"
             placeholder="e.g. C:\MyVideos" readonly />
         </div>
       </div>
 
-      <div style="display:none;">
-        <label for="settings-default-theme"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Default
-          Theme:</label>
-        <select id="settings-default-theme"
-          style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;"></select>
-      </div>
-
       <div>
         <label for="settings-default-lang"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Default
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Default
           Language:</label>
         <select id="settings-default-lang"
-          style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+          style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
           <option value="en">English</option>
           <option value="fr">Québécois (QC)</option>
         </select>
@@ -510,10 +466,10 @@
 
       <div>
         <label for="settings-default-sub-lang"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Default
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Default
           Subtitle:</label>
         <select id="settings-default-sub-lang"
-          style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+          style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
           <option value="original">Original Language (Default)</option>
           <option value="und">None / Off</option>
           <option value="en">English (EN)</option>
@@ -524,10 +480,10 @@
 
       <div>
         <label for="settings-sub-font-size"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Subtitle
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Subtitle
           Font Size:</label>
         <select id="settings-sub-font-size"
-          style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+          style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
           <option value="16px">16px (Small)</option>
           <option value="20px">20px (Medium)</option>
           <option value="26px">26px (Large)</option>
@@ -537,9 +493,9 @@
 
       <div>
         <label for="settings-playback-sort" id="label-playback-sort"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Playback Folder Order:</label>
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Playback Folder Order:</label>
         <select id="settings-playback-sort"
-          style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+          style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
           <option value="mtime-desc">Date Modified (Newest First)</option>
           <option value="created-desc">Date Created (Newest First)</option>
           <option value="mtime-asc">Date Modified (Oldest First)</option>
@@ -554,92 +510,88 @@
       </div>
 
       <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
-        <span style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate);">Remember
+        <span style="font-size: 12px; font-weight: 600; color: var(--vwr-muted);">Remember
           Playback Pos:</span>
         <input type="checkbox" id="settings-remember-position"
-          style="accent-color: var(--vault-accent); width: 16px; height: 16px; cursor: pointer;" />
+          style="accent-color: var(--vwr-violet); width: 16px; height: 16px; cursor: pointer;" />
       </div>
 
       <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
         <span id="label-mute-previews"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate);">Mute Hover
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-muted);">Mute Hover
           Previews:</span>
         <input type="checkbox" id="settings-mute-previews"
-          style="accent-color: var(--vault-accent); width: 16px; height: 16px; cursor: pointer;" />
+          style="accent-color: var(--vwr-violet); width: 16px; height: 16px; cursor: pointer;" />
       </div>
 
       <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
-        <span style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate);">Minimize
+        <span style="font-size: 12px; font-weight: 600; color: var(--vwr-muted);">Minimize
           to System Tray:</span>
         <input type="checkbox" id="settings-minimize-to-tray"
-          style="accent-color: var(--vault-accent); width: 16px; height: 16px; cursor: pointer;" />
+          style="accent-color: var(--vwr-violet); width: 16px; height: 16px; cursor: pointer;" />
       </div>
 
       <div id="single-instance-setting" style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;"
         title="Close and reopen Vault Explorer after changing this setting.">
         <span id="label-single-instance"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate);">Open files in the existing window:</span>
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-muted);">Open files in the existing window:</span>
         <input type="checkbox" id="settings-single-instance"
-          style="accent-color: var(--vault-accent); width: 16px; height: 16px; cursor: pointer;" />
+          style="accent-color: var(--vwr-violet); width: 16px; height: 16px; cursor: pointer;" />
       </div>
 
       <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;"
         title="Show all toasts and console logs. When off, only errors and essential notifications appear.">
-        <span style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate);">Dev Mode
+        <span style="font-size: 12px; font-weight: 600; color: var(--vwr-muted);">Dev Mode
           (verbose toasts/logs):</span>
         <input type="checkbox" id="settings-dev-mode"
-          style="accent-color: var(--vault-accent); width: 16px; height: 16px; cursor: pointer;" />
+          style="accent-color: var(--vwr-violet); width: 16px; height: 16px; cursor: pointer;" />
       </div>
 
 
 
       <div>
         <label for="settings-default-home-tab" id="label-default-home-tab"
-          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Default
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Default
           Homepage Tab:</label>
         <select id="settings-default-home-tab"
-          style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+          style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
           <option value="files">Vault Files</option>
 
         </select>
       </div>
 
       <div
-        style="border-top: 1px solid var(--vault-warm-border-subtle); margin-top: 8px; padding-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+        style="border-top: 1px solid var(--vwr-line); margin-top: 8px; padding-top: 8px; display: flex; flex-direction: column; gap: 8px;">
         <span id="label-tab-folders-heading"
-          style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--vault-accent); display: block; margin-bottom: 2px; letter-spacing: 0.05em;">Default
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-violet); display: block; margin-bottom: 2px;">Default
           Folders</span>
-        <p id="library-settings-description" style="font-size: 10px; color: var(--vault-slate); font-family: var(--font-mono); margin: 0;">Vault Files
+        <p id="library-settings-description" style="font-size: 12px; color: var(--vwr-muted); font-family: var(--vwr-font-text); margin: 0;">Vault Files
           starts on the selected homepage tab. Set the folders that each library tab opens here.</p>
         <div>
           <label for="settings-default-folder-debrids"
-            style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Debrids
+            style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Debrids
             Playlists:</label>
           <div class="settings-folder-input" data-target="settings-default-folder-debrids"
             style="position: relative; cursor: pointer; display: flex; align-items: center;">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round"
-              style="position: absolute; left: 8px; color: var(--vault-slate); pointer-events: none;">
-              <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5" />
-            </svg>
+              style="position: absolute; left: 8px; color: var(--vwr-muted); pointer-events: none;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
             <input type="text" id="settings-default-folder-debrids" class="search-box"
-              style="flex: 1; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px 8px 6px 28px; font-family:var(--font-body); outline:none; border-radius:4px; font-size:12px; cursor: pointer;"
+              style="flex: 1; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px 8px 6px 28px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control); font-size:13px; cursor: pointer;"
               placeholder="python-zipper/playlists" readonly />
           </div>
         </div>
         <div>
           <label for="settings-clips-folder"
-            style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Exported
+            style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Exported
             Clips:</label>
           <div class="settings-folder-input" data-target="settings-clips-folder"
             style="position: relative; cursor: pointer; display: flex; align-items: center;">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round"
-              style="position: absolute; left: 8px; color: var(--vault-slate); pointer-events: none;">
-              <path d="M9.3 19.5 L3 19.5 L3 5 L9 5 L11 7.5 L21 7.5 L21 19.5 L14.7 19.5" />
-            </svg>
+              style="position: absolute; left: 8px; color: var(--vwr-muted); pointer-events: none;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
             <input type="text" id="settings-clips-folder" class="search-box"
-              style="flex: 1; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px 8px 6px 28px; font-family:var(--font-body); outline:none; border-radius:4px; font-size:12px; cursor: pointer;"
+              style="flex: 1; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px 8px 6px 28px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control); font-size:13px; cursor: pointer;"
               placeholder="D:\VaultExplorer-Clips" readonly />
           </div>
         </div>
@@ -647,16 +599,16 @@
 
 
       <div
-        style="border-top: 1px solid var(--vault-warm-border-subtle); margin-top: 8px; padding-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+        style="border-top: 1px solid var(--vwr-line); margin-top: 8px; padding-top: 8px; display: flex; flex-direction: column; gap: 8px;">
         <span
-          style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--vault-accent); display: block; margin-bottom: 2px; letter-spacing: 0.05em;">AI
+          style="font-size: 12px; font-weight: 600; color: var(--vwr-violet); display: block; margin-bottom: 2px;">AI
           Video Upscaler & VSR (NVEnc)</span>
 
         <div>
           <label for="settings-vsr-algo"
-            style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Super Resolution Engine:</label>
+            style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Super Resolution Engine:</label>
           <select id="settings-vsr-algo"
-            style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+            style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
             <option value="ngx-vsr" selected>NVIDIA RTX NGX-VSR (Tensor Core)</option>
             <option value="libplacebo-spline36">Libplacebo Spline36 (Ultra Sharp)</option>
             <option value="fsr1">AMD FidelityFX Super Res (FSR1)</option>
@@ -667,9 +619,9 @@
 
         <div>
           <label for="settings-vsr-quality"
-            style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">VSR Quality Level:</label>
+            style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">VSR Quality Level:</label>
           <select id="settings-vsr-quality"
-            style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+            style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
             <option value="4">Level 4 (Ultra Quality - High VRAM)</option>
             <option value="3" selected>Level 3 (High Quality - Recommended)</option>
             <option value="2">Level 2 (Medium Quality)</option>
@@ -683,9 +635,9 @@
 
         <div>
           <label for="settings-vsr-scale"
-            style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Scale / Resolution Target:</label>
+            style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Scale / Resolution Target:</label>
           <select id="settings-vsr-scale"
-            style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+            style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
             <option value="2" selected>2× Native Resolution</option>
             <option value="1.5">1.5× Native Resolution</option>
             <option value="3">3× Native Resolution</option>
@@ -698,9 +650,9 @@
 
         <div>
           <label for="settings-vsr-codec"
-            style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">NVENC Hardware Codec:</label>
+            style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">NVENC Hardware Codec:</label>
           <select id="settings-vsr-codec"
-            style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+            style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
             <option value="hevc" selected>HEVC / H.265 (Hardware Accelerated)</option>
             <option value="av1">AV1 (Hardware Accelerated)</option>
             <option value="h264">H.264 / AVC (Hardware Accelerated)</option>
@@ -709,9 +661,9 @@
 
         <div>
           <label for="settings-vsr-bitrate"
-            style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Max Bitrate / Target:</label>
+            style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Max Bitrate / Target:</label>
           <select id="settings-vsr-bitrate"
-            style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+            style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
             <option value="12M">12 Mbps (Standard)</option>
             <option value="16M">16 Mbps (High)</option>
             <option value="20M">20 Mbps (Very High)</option>
@@ -721,28 +673,28 @@
 
         <div>
           <label for="settings-vsr-chroma"
-            style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Chroma
+            style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Chroma
             Format:</label>
           <select id="settings-vsr-chroma"
-            style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+            style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
             <option value="yuv420p" selected>4:2:0 (smaller files)</option>
             <option value="yuv444p">4:4:4 (better color fidelity)</option>
           </select>
         </div>
 
-        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--vault-warm-border-subtle);">
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--vwr-line);">
           <label id="label-ai-separator" for="settings-ai-separator"
-            style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--vault-slate); display: block; margin-bottom: 4px;">Subtitle
+            style="font-size: 12px; font-weight: 600; color: var(--vwr-muted); display: block; margin-bottom: 4px;">Subtitle
             Audio Cleanup:</label>
           <select id="settings-ai-separator"
-            style="width: 100%; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); padding:6px; font-family:var(--font-body); outline:none; border-radius:4px;">
+            style="width: 100%; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); padding:6px; font-family:var(--vwr-font-text); outline:none; border-radius:var(--vwr-radius-control);">
             <option value="rnnoise" selected>RNNoise (fast noise filter)</option>
             <option value="mel_band_roformer">Mel-Band RoFormer (vocal separation)</option>
             <option value="bs_roformer">BS-RoFormer (vocal separation)</option>
             <option value="htdemucs">HTDemucs (vocal separation)</option>
             <option value="none">None (raw audio)</option>
           </select>
-          <span id="hint-ai-separator" style="font-size: 10px; color: var(--vault-text-muted); display: block; margin-top: 4px;">Applied to the audio before Generate Subtitles transcribes it. Separation models are slower but cope better with music.</span>
+          <span id="hint-ai-separator" style="font-size: 12px; color: var(--vwr-muted); display: block; margin-top: 4px;">Applied to the audio before Generate Subtitles transcribes it. Separation models are slower but cope better with music.</span>
         </div>
       </div>
 
@@ -754,44 +706,44 @@
 
   <!-- NVEnc AI Video Studio & Enhancement Modal (Experimental) -->
   <div id="video-enhancer-backdrop" class="settings-backdrop" style="display:none; z-index:20000;"></div>
-  <div id="video-enhancer-modal" class="vw-console-shell video-enhancer-modal" role="dialog" aria-modal="true"
+  <div id="video-enhancer-modal" class="vw-dialog video-enhancer-modal" role="dialog" aria-modal="true"
     aria-label="NVEnc AI Video Studio"
-    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); width:880px; max-width:95vw; height:85vh; max-height:850px; background:var(--vt-primary, #0c0d12); border:1px solid var(--vault-border, #27272a); border-radius:8px; z-index:20001; flex-direction:column; box-shadow:0 25px 50px -12px rgba(0,0,0,0.85); overflow:hidden;">
+    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); width:880px; max-width:95vw; height:85vh; max-height:850px; background:var(--vwr-bg); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-card); z-index:20001; flex-direction:column; box-shadow:var(--vwr-shadow); overflow:hidden;">
     
     <!-- Modal Header -->
-    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid var(--vault-border, #27272a); background:rgba(255,255,255,0.02);">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid var(--vwr-line); background:color-mix(in srgb, var(--vwr-raised) 50%, transparent);">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-size:16px;">✨</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M4 20 L15 9"/><path d="M13 7 L17 11"/><path d="M18 3v3M16.5 4.5h3M20 9v2M19 10h2"/></svg>
         <div>
-          <div style="font-size:13px; font-weight:700; color:var(--vault-text, #fff); letter-spacing:0.02em; display:flex; align-items:center; gap:8px;">
-            NVEnc AI Video Studio <span style="font-size:9px; background:rgba(168,85,247,0.2); color:#c084fc; border:1px solid rgba(168,85,247,0.4); padding:1px 6px; border-radius:10px; font-weight:700; text-transform:uppercase;">Experimental</span>
+          <div style="font-size:14px; font-weight:600; color:var(--vwr-text); display:flex; align-items:center; gap:8px;">
+            NVEnc AI Video Studio <span style="font-size:12px; background:var(--vwr-violet-soft); color:var(--vwr-violet); border:1px solid var(--vwr-violet); padding:1px 6px; border-radius:var(--vwr-radius-card); font-weight:600;">Experimental</span>
           </div>
-          <div id="enh-file-name" style="font-size:11px; color:var(--vault-slate, #94a3b8); font-family:var(--font-mono, monospace); max-width:550px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">video.mp4</div>
+          <div id="enh-file-name" style="font-size:12px; color:var(--vwr-muted); font-family:var(--vwr-font-text); max-width:550px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">video.mp4</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
-        <span id="enh-gpu-badge" style="font-size:10px; font-weight:700; color:#fff; background:#10b981; padding:3px 8px; border-radius:4px; font-family:var(--font-mono, monospace);">NVIDIA RTX NVENC READY</span>
-        <button id="enh-modal-close" type="button" aria-label="Close Studio" style="background:transparent; border:none; color:var(--vault-text, #fff); cursor:pointer; padding:4px 8px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
+        <span id="enh-gpu-badge" style="font-size:12px; font-weight:600; color:var(--vwr-success); background:var(--vwr-success-soft); padding:3px 8px; border-radius:var(--vwr-radius-control); font-family:var(--vwr-font-text);">NVIDIA RTX NVENC READY</span>
+        <button id="enh-modal-close" type="button" aria-label="Close Studio" style="background:transparent; border:none; color:var(--vwr-text); cursor:pointer; padding:4px 8px; border-radius:var(--vwr-radius-control); display:inline-flex; align-items:center; justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
 
     <!-- Modal Body: Split 2 Columns -->
     <div style="display:flex; flex:1; overflow:hidden;">
       <!-- Left Column: Controls & Effect Cards -->
-      <div style="flex:1.2; padding:16px; overflow-y:auto; border-right:1px solid var(--vault-border, #27272a); display:flex; flex-direction:column; gap:14px;">
+      <div style="flex:1.2; padding:16px; overflow-y:auto; border-right:1px solid var(--vwr-line); display:flex; flex-direction:column; gap:14px;">
         
         <!-- 1. Super Resolution Card -->
         <div class="enh-card">
           <div class="enh-card-header">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; font-weight:700; color:var(--vault-text, #fff);">
-              <input type="checkbox" id="enh-vsr-toggle" checked style="accent-color:var(--vault-accent, #6366f1); width:15px; height:15px;" />
-              🚀 AI Super Resolution & Scaling
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:600; color:var(--vwr-text);">
+              <input type="checkbox" id="enh-vsr-toggle" checked style="accent-color:var(--vwr-violet); width:15px; height:15px;" />
+              AI Super Resolution & Scaling
             </label>
-            <span style="font-size:10px; color:#818cf8; font-family:var(--font-mono, monospace);">Tensor Core VSR</span>
+            <span style="font-size:12px; color:var(--vwr-violet); font-family:var(--vwr-font-text);">Tensor Core VSR</span>
           </div>
           <div class="enh-card-body" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
             <div>
-              <label style="font-size:10px; font-weight:600; text-transform:uppercase; color:var(--vault-slate, #94a3b8); display:block; margin-bottom:3px;">Upscaling Engine</label>
+              <label style="font-size:12px; font-weight:600; color:var(--vwr-muted); display:block; margin-bottom:3px;">Upscaling Engine</label>
               <select id="enh-vsr-algo" class="enh-select">
                 <option value="ngx-vsr" selected>NVIDIA RTX NGX-VSR (AI)</option>
                 <option value="libplacebo-spline36">Libplacebo Spline36 (Ultra Sharp)</option>
@@ -801,7 +753,7 @@
               </select>
             </div>
             <div>
-              <label style="font-size:10px; font-weight:600; text-transform:uppercase; color:var(--vault-slate, #94a3b8); display:block; margin-bottom:3px;">VSR Quality Level</label>
+              <label style="font-size:12px; font-weight:600; color:var(--vwr-muted); display:block; margin-bottom:3px;">VSR Quality Level</label>
               <select id="enh-vsr-quality" class="enh-select">
                 <option value="4">Level 4 (Ultra Quality)</option>
                 <option value="3" selected>Level 3 (High Quality)</option>
@@ -810,7 +762,7 @@
               </select>
             </div>
             <div style="grid-column:1 / -1;">
-              <label style="font-size:10px; font-weight:600; text-transform:uppercase; color:var(--vault-slate, #94a3b8); display:block; margin-bottom:3px;">Target Resolution</label>
+              <label style="font-size:12px; font-weight:600; color:var(--vwr-muted); display:block; margin-bottom:3px;">Target Resolution</label>
               <select id="enh-vsr-res" class="enh-select">
                 <option value="2x" selected>2× Native Resolution</option>
                 <option value="1920x1080">1080p Full HD (1920×1080)</option>
@@ -824,30 +776,30 @@
         <!-- 2. RTX TrueHDR Card -->
         <div class="enh-card">
           <div class="enh-card-header">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; font-weight:700; color:var(--vault-text, #fff);">
-              <input type="checkbox" id="enh-hdr-toggle" style="accent-color:var(--vault-accent, #6366f1); width:15px; height:15px;" />
-              🌈 RTX Video TrueHDR (SDR → HDR10)
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:600; color:var(--vwr-text);">
+              <input type="checkbox" id="enh-hdr-toggle" style="accent-color:var(--vwr-violet); width:15px; height:15px;" />
+              RTX Video TrueHDR (SDR → HDR10)
             </label>
-            <span style="font-size:10px; color:#f472b6; font-family:var(--font-mono, monospace);">AI Tone Mapping</span>
+            <span style="font-size:12px; color:var(--vwr-danger); font-family:var(--vwr-font-text);">AI Tone Mapping</span>
           </div>
           <div class="enh-card-body" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--vault-slate, #94a3b8);">
-                <span>Contrast:</span> <strong id="enh-hdr-contrast-val" style="color:var(--vault-text, #fff);">125</strong>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--vwr-muted);">
+                <span>Contrast:</span> <strong id="enh-hdr-contrast-val" style="color:var(--vwr-text);">125</strong>
               </div>
-              <input type="range" id="enh-hdr-contrast" min="0" max="200" value="125" style="width:100%; accent-color:var(--vault-accent, #6366f1);" />
+              <input type="range" id="enh-hdr-contrast" min="0" max="200" value="125" style="width:100%; accent-color:var(--vwr-violet);" />
             </div>
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--vault-slate, #94a3b8);">
-                <span>Saturation:</span> <strong id="enh-hdr-sat-val" style="color:var(--vault-text, #fff);">75</strong>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--vwr-muted);">
+                <span>Saturation:</span> <strong id="enh-hdr-sat-val" style="color:var(--vwr-text);">75</strong>
               </div>
-              <input type="range" id="enh-hdr-sat" min="0" max="200" value="75" style="width:100%; accent-color:var(--vault-accent, #6366f1);" />
+              <input type="range" id="enh-hdr-sat" min="0" max="200" value="75" style="width:100%; accent-color:var(--vwr-violet);" />
             </div>
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--vault-slate, #94a3b8);">
-                <span>Peak Luminance:</span> <strong id="enh-hdr-nits-val" style="color:var(--vault-text, #fff);">1000 nits</strong>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--vwr-muted);">
+                <span>Peak Luminance:</span> <strong id="enh-hdr-nits-val" style="color:var(--vwr-text);">1000 nits</strong>
               </div>
-              <input type="range" id="enh-hdr-nits" min="400" max="2000" step="50" value="1000" style="width:100%; accent-color:var(--vault-accent, #6366f1);" />
+              <input type="range" id="enh-hdr-nits" min="400" max="2000" step="50" value="1000" style="width:100%; accent-color:var(--vwr-violet);" />
             </div>
           </div>
         </div>
@@ -855,15 +807,15 @@
         <!-- 3. Detail & Edge Sharpening Card -->
         <div class="enh-card">
           <div class="enh-card-header">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; font-weight:700; color:var(--vault-text, #fff);">
-              <input type="checkbox" id="enh-sharp-toggle" checked style="accent-color:var(--vault-accent, #6366f1); width:15px; height:15px;" />
-              🗡️ Detail & Edge Sharpening
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:600; color:var(--vwr-text);">
+              <input type="checkbox" id="enh-sharp-toggle" checked style="accent-color:var(--vwr-violet); width:15px; height:15px;" />
+              Detail & Edge Sharpening
             </label>
-            <span style="font-size:10px; color:#38bdf8; font-family:var(--font-mono, monospace);">CUDA VPP</span>
+            <span style="font-size:12px; color:var(--vwr-info); font-family:var(--vwr-font-text);">CUDA VPP</span>
           </div>
           <div class="enh-card-body" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
             <div>
-              <label style="font-size:10px; font-weight:600; text-transform:uppercase; color:var(--vault-slate, #94a3b8); display:block; margin-bottom:3px;">Sharpen Mode</label>
+              <label style="font-size:12px; font-weight:600; color:var(--vwr-muted); display:block; margin-bottom:3px;">Sharpen Mode</label>
               <select id="enh-sharp-mode" class="enh-select">
                 <option value="unsharp" selected>Unsharp Masking (CUDA)</option>
                 <option value="edgelevel">EdgeLevel Boost</option>
@@ -872,16 +824,16 @@
               </select>
             </div>
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--vault-slate, #94a3b8);">
-                <span>Radius:</span> <strong id="enh-unsharp-radius-val" style="color:var(--vault-text, #fff);">3</strong>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--vwr-muted);">
+                <span>Radius:</span> <strong id="enh-unsharp-radius-val" style="color:var(--vwr-text);">3</strong>
               </div>
-              <input type="range" id="enh-unsharp-radius" min="1" max="9" value="3" style="width:100%; accent-color:var(--vault-accent, #6366f1);" />
+              <input type="range" id="enh-unsharp-radius" min="1" max="9" value="3" style="width:100%; accent-color:var(--vwr-violet);" />
             </div>
             <div style="grid-column:1 / -1;">
-              <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--vault-slate, #94a3b8);">
-                <span>Weight / Strength:</span> <strong id="enh-unsharp-weight-val" style="color:var(--vault-text, #fff);">0.5</strong>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--vwr-muted);">
+                <span>Weight / Strength:</span> <strong id="enh-unsharp-weight-val" style="color:var(--vwr-text);">0.5</strong>
               </div>
-              <input type="range" id="enh-unsharp-weight" min="0.1" max="1.0" step="0.05" value="0.5" style="width:100%; accent-color:var(--vault-accent, #6366f1);" />
+              <input type="range" id="enh-unsharp-weight" min="0.1" max="1.0" step="0.05" value="0.5" style="width:100%; accent-color:var(--vwr-violet);" />
               <input type="hidden" id="enh-edge-strength" value="5.0" />
             </div>
           </div>
@@ -890,23 +842,23 @@
         <!-- 4. Deband & Denoise Card -->
         <div class="enh-card">
           <div class="enh-card-header">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; font-weight:700; color:var(--vault-text, #fff);">
-              <input type="checkbox" id="enh-deband-toggle" checked style="accent-color:var(--vault-accent, #6366f1); width:15px; height:15px;" />
-              🧼 Deband & Artifact Removal
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:600; color:var(--vwr-text);">
+              <input type="checkbox" id="enh-deband-toggle" checked style="accent-color:var(--vwr-violet); width:15px; height:15px;" />
+              Deband & Artifact Removal
             </label>
-            <span style="font-size:10px; color:#34d399; font-family:var(--font-mono, monospace);">Gradient Smooth</span>
+            <span style="font-size:12px; color:var(--vwr-success); font-family:var(--vwr-font-text);">Gradient Smooth</span>
           </div>
           <div class="enh-card-body" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
             <div>
-              <label style="font-size:10px; font-weight:600; text-transform:uppercase; color:var(--vault-slate, #94a3b8); display:block; margin-bottom:3px;">Deband Engine</label>
+              <label style="font-size:12px; font-weight:600; color:var(--vwr-muted); display:block; margin-bottom:3px;">Deband Engine</label>
               <select id="enh-deband-mode" class="enh-select">
                 <option value="libplacebo" selected>Libplacebo 2-Pass (HQ)</option>
                 <option value="spatial">Spatial Deband</option>
               </select>
             </div>
             <div>
-              <label style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--vault-text, #fff); margin-top:14px; cursor:pointer;">
-                <input type="checkbox" id="enh-denoise-toggle" style="accent-color:var(--vault-accent, #6366f1);" />
+              <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--vwr-text); margin-top:14px; cursor:pointer;">
+                <input type="checkbox" id="enh-denoise-toggle" style="accent-color:var(--vwr-violet);" />
                 Enable FFT3D Denoise
               </label>
               <input type="hidden" id="enh-denoise-mode" value="fft3d" />
@@ -918,15 +870,15 @@
         <!-- 5. Motion Smoothing & Codec Output -->
         <div class="enh-card">
           <div class="enh-card-header">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; font-weight:700; color:var(--vault-text, #fff);">
-              <input type="checkbox" id="enh-fruc-toggle" style="accent-color:var(--vault-accent, #6366f1); width:15px; height:15px;" />
-              ⚡ Motion Smoothing (Optical Flow FRUC)
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:600; color:var(--vwr-text);">
+              <input type="checkbox" id="enh-fruc-toggle" style="accent-color:var(--vwr-violet); width:15px; height:15px;" />
+              Motion Smoothing (Optical Flow FRUC)
             </label>
-            <span style="font-size:10px; color:#fbbf24; font-family:var(--font-mono, monospace);">NvOFFRUC</span>
+            <span style="font-size:12px; color:var(--vwr-violet); font-family:var(--vwr-font-text);">NvOFFRUC</span>
           </div>
           <div class="enh-card-body" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
             <div>
-              <label style="font-size:10px; font-weight:600; text-transform:uppercase; color:var(--vault-slate, #94a3b8); display:block; margin-bottom:3px;">Hardware Codec</label>
+              <label style="font-size:12px; font-weight:600; color:var(--vwr-muted); display:block; margin-bottom:3px;">Hardware Codec</label>
               <select id="enh-codec" class="enh-select">
                 <option value="hevc" selected>HEVC / H.265 (NVENC)</option>
                 <option value="av1">AV1 (NVENC RTX 40+)</option>
@@ -934,7 +886,7 @@
               </select>
             </div>
             <div>
-              <label style="font-size:10px; font-weight:600; text-transform:uppercase; color:var(--vault-slate, #94a3b8); display:block; margin-bottom:3px;">Rate Control</label>
+              <label style="font-size:12px; font-weight:600; color:var(--vwr-muted); display:block; margin-bottom:3px;">Rate Control</label>
               <select id="enh-rate-control" class="enh-select">
                 <option value="vbr" selected>VBR High Quality (25 Mbps)</option>
                 <option value="cqp">CQP Quality (Constant QP 22)</option>
@@ -946,35 +898,35 @@
       </div>
 
       <!-- Right Column: Live Status, Sidecar Details & Command Preview -->
-      <div style="flex:0.95; padding:16px; background:rgba(0,0,0,0.25); display:flex; flex-direction:column; gap:14px; overflow-y:auto;">
+      <div style="flex:0.95; padding:16px; background:var(--vwr-sunken); display:flex; flex-direction:column; gap:14px; overflow-y:auto;">
         
         <!-- Sidecar State Panel -->
-        <div style="background:var(--vault-card-bg, #18181b); border:1px solid var(--vault-border, #27272a); border-radius:6px; padding:12px;">
-          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--vault-accent, #6366f1); margin-bottom:8px; letter-spacing:0.05em; display:flex; justify-content:space-between; align-items:center;">
+        <div style="background:var(--vwr-surface); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); padding:12px;">
+          <div style="font-size:12px; font-weight:600; color:var(--vwr-violet); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
             <span>Current Sidecar State</span>
-            <span style="font-size:9px; color:var(--vault-slate, #94a3b8); font-family:var(--font-mono, monospace);">.meta.json</span>
+            <span style="font-size:12px; color:var(--vwr-muted); font-family:var(--vwr-font-text);">.meta.json</span>
           </div>
-          <div id="enh-sidecar-status-list" style="font-size:11px; display:flex; flex-direction:column; gap:4px;">
-            <div style="color:var(--vault-slate, #94a3b8); font-style:italic;">Scanning sidecar…</div>
+          <div id="enh-sidecar-status-list" style="font-size:12px; display:flex; flex-direction:column; gap:4px;">
+            <div style="color:var(--vwr-muted); font-style:italic;">Scanning sidecar…</div>
           </div>
         </div>
 
         <!-- NVEnc CLI Command Generator Preview -->
-        <div style="flex:1; display:flex; flex-direction:column; background:var(--vault-card-bg, #18181b); border:1px solid var(--vault-border, #27272a); border-radius:6px; padding:12px;">
-          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--vault-slate, #94a3b8); margin-bottom:8px; letter-spacing:0.05em; display:flex; justify-content:space-between; align-items:center;">
+        <div style="flex:1; display:flex; flex-direction:column; background:var(--vwr-surface); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); padding:12px;">
+          <div style="font-size:12px; font-weight:600; color:var(--vwr-muted); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
             <span>Generated NVEncC CLI Command</span>
-            <span style="font-size:9px; background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:3px; font-family:var(--font-mono, monospace);">rigaya vpp</span>
+            <span style="font-size:12px; background:var(--vwr-raised); padding:2px 6px; border-radius:var(--vwr-radius-control); font-family:var(--vwr-font-text);">rigaya vpp</span>
           </div>
-          <pre id="enh-cmd-preview" style="flex:1; margin:0; font-family:var(--font-mono, monospace); font-size:10.5px; color:#38bdf8; background:rgba(0,0,0,0.4); padding:10px; border-radius:4px; overflow-x:auto; white-space:pre-wrap; border:1px solid rgba(255,255,255,0.05); line-height:1.4;"></pre>
+          <pre id="enh-cmd-preview" style="flex:1; margin:0; font-family:var(--vwr-font-text); font-size:12px; color:var(--vwr-info); background:var(--vwr-sunken); padding:10px; border-radius:var(--vwr-radius-control); overflow-x:auto; white-space:pre-wrap; border:1px solid var(--vwr-line); line-height:1.4;"></pre>
         </div>
 
         <!-- Progress Box -->
-        <div id="enh-progress-box" style="display:none; background:var(--vault-card-bg, #18181b); border:1px solid var(--vault-border, #27272a); border-radius:6px; padding:12px;">
+        <div id="enh-progress-box" style="display:none; background:var(--vwr-surface); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); padding:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span id="enh-progress-label" style="font-size:11px; font-weight:600; color:var(--vault-text, #fff);">Enhancing video...</span>
+            <span id="enh-progress-label" style="font-size:12px; font-weight:600; color:var(--vwr-text);">Enhancing video...</span>
           </div>
-          <div style="width:100%; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
-            <div id="enh-progress-bar" style="width:0%; height:100%; background:var(--vault-accent, #6366f1); transition:width 0.2s ease;"></div>
+          <div style="width:100%; height:6px; background:var(--vwr-raised); border-radius:var(--vwr-radius-control); overflow:hidden;">
+            <div id="enh-progress-bar" style="width:0%; height:100%; background:var(--ve-act); transition:width 0.2s ease;"></div>
           </div>
         </div>
 
@@ -982,11 +934,11 @@
     </div>
 
     <!-- Modal Footer -->
-    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-top:1px solid var(--vault-border, #27272a); background:rgba(255,255,255,0.02);">
-      <button id="enh-btn-revert" type="button" style="background:transparent; border:1px solid #ef4444; color:#ef4444; padding:6px 14px; border-radius:4px; font-size:11px; font-weight:600; cursor:pointer;">🔄 Revert All Enhancements</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-top:1px solid var(--vwr-line); background:color-mix(in srgb, var(--vwr-raised) 50%, transparent);">
+      <button id="enh-btn-revert" type="button" style="background:transparent; border:1px solid var(--vwr-danger); color:var(--vwr-danger); padding:6px 14px; border-radius:var(--vwr-radius-control); font-size:12px; font-weight:600; cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Revert all enhancements</button>
       <div style="display:flex; gap:10px;">
-        <button id="enh-btn-close-footer" type="button" style="background:transparent; border:1px solid var(--vault-border, #27272a); color:var(--vault-text, #fff); padding:6px 14px; border-radius:4px; font-size:11px; font-weight:600; cursor:pointer;">Cancel</button>
-        <button id="enh-btn-apply" type="button" style="background:var(--vault-accent, #6366f1); border:none; color:#fff; padding:6px 18px; border-radius:4px; font-size:11px; font-weight:700; cursor:pointer; letter-spacing:0.02em; box-shadow:0 4px 12px rgba(99,102,241,0.3);">🪄 Apply Enhancement Pipeline</button>
+        <button id="enh-btn-close-footer" type="button" style="background:transparent; border:1px solid var(--vwr-line); color:var(--vwr-text); padding:6px 14px; border-radius:var(--vwr-radius-control); font-size:12px; font-weight:600; cursor:pointer;">Cancel</button>
+        <button id="enh-btn-apply" type="button" style="background:var(--ve-act); border:none; color:var(--vwr-on-violet); padding:6px 18px; border-radius:var(--vwr-radius-control); font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M4 20 L15 9"/><path d="M13 7 L17 11"/><path d="M18 3v3M16.5 4.5h3M20 9v2M19 10h2"/></svg> <span>Apply enhancements</span></button>
       </div>
     </div>
 
@@ -994,9 +946,9 @@
 
 
   <!-- Premium VaultWares Visual ASR Benchmark Dialog Modal -->
-  <div id="benchmark-dialog" class="vw-console-shell" role="dialog" aria-modal="true"
+  <div id="benchmark-dialog" class="vw-dialog" role="dialog" aria-modal="true"
     aria-label="ASR Engine Benchmarking Panel"
-    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:24px; border:1px solid var(--vault-console-border-subtle); background: var(--vault-console-bg); color: var(--vault-console-text); z-index: 3200; box-shadow: 0 30px 100px rgba(0,0,0,0.85), 0 0 50px rgba(176,124,255,0.15); font-family: var(--font-sans); width: 620px; border-radius: 8px; max-height: 90vh; overflow-y: auto; user-select: text !important;">
+    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); padding:24px; border:1px solid var(--vwr-line); background: var(--vwr-bg); color: var(--vwr-muted); z-index: 3200; box-shadow: var(--vwr-shadow); font-family: var(--vwr-font-text); width: 620px; border-radius: var(--vwr-radius-card); max-height: 90vh; overflow-y: auto; user-select: text !important;">
 
     <style>
       @keyframes led-pulse {
@@ -1022,93 +974,81 @@
       }
 
       .telemetry-led.pulse-green {
-        background-color: var(--vault-signal-online, #6BE675);
-        color: var(--vault-signal-online, #6BE675);
+        background-color: var(--vwr-success);
+        color: var(--vwr-success);
         animation: led-pulse 1.8s infinite ease-in-out;
       }
 
       .telemetry-led.pulse-purple {
-        background-color: var(--vault-signal-sync, #B07CFF);
-        color: var(--vault-signal-sync, #B07CFF);
+        background-color: var(--vwr-violet);
+        color: var(--vwr-violet);
         animation: led-pulse 1.5s infinite ease-in-out;
       }
 
       .telemetry-led.pulse-yellow {
-        background-color: var(--vault-signal-warning, #F0B94B);
-        color: var(--vault-signal-warning, #F0B94B);
+        background-color: var(--vwr-warning);
+        color: var(--vwr-warning);
         animation: led-pulse 2.2s infinite ease-in-out;
       }
 
       .telemetry-led.pulse-red {
-        background-color: var(--vault-signal-alert, #FF6B7A);
-        color: var(--vault-signal-alert, #FF6B7A);
+        background-color: var(--vwr-danger);
+        color: var(--vwr-danger);
         animation: led-pulse 1.2s infinite ease-in-out;
       }
     </style>
 
     <div
-      style="font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; color: var(--vault-gold); margin-bottom: 16px; font-weight: bold; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--vault-console-raised); padding-bottom: 10px; user-select: none;">
+      style="font-family: var(--vwr-font-text); font-size: 13px; color: var(--vwr-violet); margin-bottom: 16px; font-weight: bold; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--vwr-raised); padding-bottom: 10px; user-select: none;">
       <div style="display: flex; align-items: center; gap: 8px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
-          <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
-          <line x1="6" y1="6" x2="6.01" y2="6" />
-          <line x1="6" y1="18" x2="6.01" y2="18" />
-        </svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
         <span>ASR Speech & Translation Benchmark</span>
       </div>
       <button id="btn-close-benchmark"
-        style="background: transparent; border: none; color: var(--vault-console-text-secondary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; user-select: none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
+        style="background: transparent; border: none; color: var(--vwr-text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; user-select: none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <!-- Toggle Hardware / Sim Mode -->
     <div
-      style="background: var(--vault-console-surface); border: 1px solid var(--vault-console-raised); border-radius: 6px; padding: 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; user-select: none;">
+      style="background: var(--vwr-surface); border: 1px solid var(--vwr-raised); border-radius: var(--vwr-radius-control); padding: 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; user-select: none;">
       <div>
         <div
-          style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--vault-console-text); margin-bottom: 2px;">
+          style="font-size: 13px; font-weight: 600; color: var(--vwr-muted); margin-bottom: 2px;">
           Hardware Engine Strategy:</div>
-        <div style="font-size: 11px; color: var(--vault-console-text-secondary);" id="benchmark-mode-desc">
+        <div style="font-size: 12px; color: var(--vwr-text);" id="benchmark-mode-desc">
           Execute
           on
           native NVIDIA CUDA RTX 3060 hardware</div>
       </div>
       <div
-        style="display: flex; gap: 6px; background: rgba(0,0,0,0.35); border-radius: 6px; padding: 4px; border: 1px solid var(--vault-console-raised);">
+        style="display: flex; gap: 6px; background: var(--vwr-sunken); border-radius: var(--vwr-radius-control); padding: 4px; border: 1px solid var(--vwr-raised);">
         <button id="mode-btn-native" class="ctrl-btn-sm"
-          style="background: var(--vault-console-elevated); color: var(--vault-gold); font-family: var(--font-mono); font-size: 10px; border: 1px solid var(--vault-gold); padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; box-shadow: 0 0 8px rgba(245, 185, 41, 0.2); transition: all 0.2s;">NATIVE
+          style="background: var(--vwr-hover); color: var(--vwr-violet); font-family: var(--vwr-font-text); font-size: 12px; border: 1px solid var(--vwr-violet); padding: 5px 10px; border-radius: var(--vwr-radius-control); cursor: pointer; font-weight: bold; box-shadow: none; transition: all 0.2s;">NATIVE
           GPU</button>
         <button id="mode-btn-sim" class="ctrl-btn-sm"
-          style="background: transparent; color: var(--vault-console-text-secondary); font-family: var(--font-mono); font-size: 10px; border: 1px solid transparent; padding: 5px 10px; border-radius: 4px; cursor: pointer; transition: all 0.2s;">SIMULATOR</button>
+          style="background: transparent; color: var(--vwr-text); font-family: var(--vwr-font-text); font-size: 12px; border: 1px solid transparent; padding: 5px 10px; border-radius: var(--vwr-radius-control); cursor: pointer; transition: all 0.2s;">Simulator</button>
       </div>
     </div>
 
     <!-- React-style Dynamic Telemetry Component with Wave Graph -->
     <div
-      style="background: var(--vault-console-surface); border: 1px solid var(--vault-console-raised); border-radius: 8px; padding: 18px; margin-bottom: 16px; box-shadow: inset 0 1px 3px rgba(255,255,255,0.03); font-family: var(--font-mono);">
+      style="background: var(--vwr-surface); border: 1px solid var(--vwr-raised); border-radius: var(--vwr-radius-card); padding: 18px; margin-bottom: 16px; box-shadow: inset 0 1px 3px var(--vwr-line); font-family: var(--vwr-font-text);">
       <!-- Top Title and LEDs Header -->
       <div
         style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; user-select: none;">
         <div style="display: flex; align-items: center; gap: 10px;">
           <!-- Circular Node Icon -->
           <div
-            style="background: rgba(0,0,0,0.3); border-radius: 6px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.08);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--vault-gold)" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="5" r="3" />
-              <circle cx="5" cy="19" r="3" />
-              <circle cx="19" cy="19" r="3" />
-              <line x1="8.5" y1="16.5" x2="10.5" y2="7.5" />
-              <line x1="15.5" y1="16.5" x2="13.5" y2="7.5" />
-              <line x1="8.5" y1="19" x2="15.5" y2="19" />
-            </svg>
+            style="background: var(--vwr-sunken); border-radius: var(--vwr-radius-control); width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--vwr-line);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--vwr-violet)" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 H14 A1 1 0 0 1 15 3.5 V6.5 A1 1 0 0 1 14 7.5 H10 A1 1 0 0 1 9 6.5 V3.5 A1 1 0 0 1 10 2.5 Z"/><path d="M3.5 16.5 H7.5 A1 1 0 0 1 8.5 17.5 V20.5 A1 1 0 0 1 7.5 21.5 H3.5 A1 1 0 0 1 2.5 20.5 V17.5 A1 1 0 0 1 3.5 16.5 Z"/><path d="M16.5 16.5 H20.5 A1 1 0 0 1 21.5 17.5 V20.5 A1 1 0 0 1 20.5 21.5 H16.5 A1 1 0 0 1 15.5 20.5 V17.5 A1 1 0 0 1 16.5 16.5 Z"/><path d="M5.5 16.5 L5.5 12 L18.5 12 L18.5 16.5"/><path d="M12 7.5 L12 12"/></svg>
           </div>
           <div>
             <div
-              style="font-size: 12.5px; font-weight: bold; color: #fff; text-transform: uppercase; letter-spacing: 0.05em;">
+              style="font-size: 13px; font-weight: bold; color: var(--vwr-title);">
               Telemetry</div>
-            <div style="font-size: 9.5px; color: var(--vault-console-text-secondary);">LED-driven health +
+            <div style="font-size: 12px; color: var(--vwr-text);">LED-driven health +
               signals
             </div>
           </div>
@@ -1116,7 +1056,7 @@
 
         <!-- Glowing LED nodes using --signal-* equivalents -->
         <div
-          style="display: flex; gap: 6px; background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+          style="display: flex; gap: 6px; background: var(--vwr-sunken); padding: 4px 8px; border-radius: 20px; border: 1px solid var(--vwr-line);">
           <span class="telemetry-led pulse-green" title="Signal OK (Active)"></span>
           <span class="telemetry-led pulse-purple" title="Relay Pipeline Linked"></span>
           <span class="telemetry-led pulse-yellow" id="led-warning" style="opacity: 0.3;"
@@ -1127,18 +1067,18 @@
 
       <!-- Animated VRAM & Memory Waveform -->
       <div
-        style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.03); border-radius: 6px; padding: 12px; margin-bottom: 12px; position: relative; overflow: hidden; height: 110px;">
+        style="background: var(--vwr-sunken); border: 1px solid var(--vwr-line); border-radius: var(--vwr-radius-control); padding: 12px; margin-bottom: 12px; position: relative; overflow: hidden; height: 110px;">
         <div
           style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; user-select: none;">
           <div
-            style="font-size: 9.5px; font-weight: bold; color: var(--vault-console-text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">
-            VRAM & HARDWARE FLOW (DYNAMIC)</div>
-          <div style="display: flex; gap: 8px; font-size: 8.5px;">
+            style="font-size: 12px; font-weight: bold; color: var(--vwr-text);">
+            VRAM and hardware flow</div>
+          <div style="display: flex; gap: 8px; font-size: 12px;">
             <span
-              style="display: flex; align-items: center; gap: 3px; color: var(--vault-signal-online, #6BE675);"><span
+              style="display: flex; align-items: center; gap: 3px; color: var(--vwr-success);"><span
                 style="width: 4px; height: 4px; border-radius: 50%; background: currentColor;"></span>ok</span>
             <span
-              style="display: flex; align-items: center; gap: 3px; color: var(--vault-signal-warning, #F0B94B);"><span
+              style="display: flex; align-items: center; gap: 3px; color: var(--vwr-warning);"><span
                 style="width: 4px; height: 4px; border-radius: 50%; background: currentColor;"></span>warn</span>
           </div>
         </div>
@@ -1148,59 +1088,59 @@
           preserveAspectRatio="none">
           <defs>
             <linearGradient id="wave-gradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="var(--vault-signal-sync, #B07CFF)" />
-              <stop offset="50%" stop-color="var(--vault-signal-warning, #F0B94B)" />
-              <stop offset="100%" stop-color="var(--vault-signal-online, #6BE675)" />
+              <stop offset="0%" stop-color="var(--vwr-violet)" />
+              <stop offset="50%" stop-color="var(--vwr-warning)" />
+              <stop offset="100%" stop-color="var(--vwr-success)" />
             </linearGradient>
           </defs>
-          <line x1="0" y1="18" x2="540" y2="18" stroke="rgba(255,255,255,0.03)" stroke-dasharray="3,3" />
-          <line x1="0" y1="36" x2="540" y2="36" stroke="rgba(255,255,255,0.03)" stroke-dasharray="3,3" />
-          <line x1="0" y1="54" x2="540" y2="54" stroke="rgba(255,255,255,0.02)" />
+          <line x1="0" y1="18" x2="540" y2="18" stroke="var(--vwr-line)" stroke-dasharray="3,3" />
+          <line x1="0" y1="36" x2="540" y2="36" stroke="var(--vwr-line)" stroke-dasharray="3,3" />
+          <line x1="0" y1="54" x2="540" y2="54" stroke="var(--vwr-line)" />
 
           <path id="telemetry-wave-path" d="M 0 50 Q 45 40, 90 48 T 180 30 T 270 55 T 360 25 T 450 48 T 540 40"
             fill="none" stroke="url(#wave-gradient)" stroke-width="2.5"
-            style="filter: drop-shadow(0 0 4px rgba(176, 124, 255, 0.45)); transition: d 0.25s ease;" />
+            style="transition: d 0.25s ease;" />
         </svg>
       </div>
 
       <!-- Live Micro-Indicators Grid matching Screenshot 2 -->
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; user-select: none;">
         <div
-          style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.03); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; min-height: 52px; transition: border-color 0.2s;">
+          style="background: var(--vwr-sunken); border: 1px solid var(--vwr-line); border-radius: var(--vwr-radius-control); padding: 10px; display: flex; flex-direction: column; justify-content: space-between; min-height: 52px; transition: border-color 0.2s;">
           <div
-            style="display: flex; align-items: center; justify-content: space-between; font-size: 8.5px; color: var(--vault-console-text-secondary); text-transform: uppercase;">
-            <span>INSPECT</span>
+            style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--vwr-text);">
+            <span>Inspect</span>
             <span
-              style="width: 5px; height: 5px; border-radius: 50%; background: var(--vault-signal-online, #6BE675); box-shadow: 0 0 6px var(--vault-signal-online, #6BE675);"></span>
+              style="width: 5px; height: 5px; border-radius: 50%; background: var(--vwr-success); box-shadow: 0 0 6px var(--vwr-success);"></span>
           </div>
           <div id="telemetry-inspect-val"
-            style="font-size: 18px; font-weight: bold; color: #fff; margin-top: 4px; font-family: var(--font-mono);">
+            style="font-size: 18px; font-weight: bold; color: var(--vwr-title); margin-top: 4px; font-family: var(--vwr-font-text);">
             93
           </div>
         </div>
         <div
-          style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.03); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; min-height: 52px;">
+          style="background: var(--vwr-sunken); border: 1px solid var(--vwr-line); border-radius: var(--vwr-radius-control); padding: 10px; display: flex; flex-direction: column; justify-content: space-between; min-height: 52px;">
           <div
-            style="display: flex; align-items: center; justify-content: space-between; font-size: 8.5px; color: var(--vault-console-text-secondary); text-transform: uppercase;">
-            <span>RELAY</span>
+            style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--vwr-text);">
+            <span>Relay</span>
             <span
-              style="width: 5px; height: 5px; border-radius: 50%; background: var(--vault-signal-sync, #B07CFF); box-shadow: 0 0 6px var(--vault-signal-sync, #B07CFF);"></span>
+              style="width: 5px; height: 5px; border-radius: 50%; background: var(--vwr-violet); box-shadow: 0 0 6px var(--vwr-violet);"></span>
           </div>
           <div id="telemetry-relay-val"
-            style="font-size: 18px; font-weight: bold; color: #fff; margin-top: 4px; font-family: var(--font-mono);">
+            style="font-size: 18px; font-weight: bold; color: var(--vwr-title); margin-top: 4px; font-family: var(--vwr-font-text);">
             67
           </div>
         </div>
         <div
-          style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.03); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; min-height: 52px;">
+          style="background: var(--vwr-sunken); border: 1px solid var(--vwr-line); border-radius: var(--vwr-radius-control); padding: 10px; display: flex; flex-direction: column; justify-content: space-between; min-height: 52px;">
           <div
-            style="display: flex; align-items: center; justify-content: space-between; font-size: 8.5px; color: var(--vault-console-text-secondary); text-transform: uppercase;">
-            <span>ALERTS</span>
+            style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--vwr-text);">
+            <span>Alerts</span>
             <span id="telemetry-alerts-led"
-              style="width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.15);"></span>
+              style="width: 5px; height: 5px; border-radius: 50%; background: var(--vwr-hover);"></span>
           </div>
           <div id="telemetry-alerts-val"
-            style="font-size: 18px; font-weight: bold; color: #fff; margin-top: 4px; font-family: var(--font-mono);">
+            style="font-size: 18px; font-weight: bold; color: var(--vwr-title); margin-top: 4px; font-family: var(--vwr-font-text);">
             0
           </div>
         </div>
@@ -1209,62 +1149,62 @@
 
     <!-- Telemetry Log Terminal -->
     <div
-      style="font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; color: var(--vault-console-text-secondary); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; user-select: none;">
-      <span>ASR TELEMETRY CONSOLE:</span>
+      style="font-family: var(--vwr-font-text); font-size: 12px; color: var(--vwr-text); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; user-select: none;">
+      <span>Telemetry:</span>
       <span id="benchmark-status-indicator"
-        style="color: var(--vault-gold); font-weight: bold; letter-spacing: 0.05em;">READY</span>
+        style="color: var(--vwr-violet); font-weight: bold;">READY</span>
     </div>
     <div id="benchmark-console"
-      style="background: var(--vault-console-surface); border: 1px solid var(--vault-console-raised); border-radius: 6px; height: 130px; overflow-y: auto; padding: 12px; font-family: var(--font-mono); font-size: 11px; line-height: 1.5; color: #10b981; display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px; white-space: pre-wrap; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5); user-select: text !important;">
+      style="background: var(--vwr-surface); border: 1px solid var(--vwr-raised); border-radius: var(--vwr-radius-control); height: 130px; overflow-y: auto; padding: 12px; font-family: var(--vwr-font-text); font-size: 12px; line-height: 1.5; color: var(--vwr-success); display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px; white-space: pre-wrap; box-shadow: none; user-select: text !important;">
       [Console Idle] Waiting for telemetry initiation...
     </div>
 
     <!-- Dynamic Metrics Dashboard Panel -->
     <div
-      style="font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; color: var(--vault-console-text-secondary); margin-bottom: 8px; user-select: none;">
-      PERFORMANCE INSIGHTS:</div>
+      style="font-family: var(--vwr-font-text); font-size: 12px; color: var(--vwr-text); margin-bottom: 8px; user-select: none;">
+      Performance:</div>
     <div
       style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; user-select: none;">
       <div
-        style="background: var(--vault-console-surface); border: 1px solid var(--vault-console-raised); border-radius: 6px; padding: 12px; text-align: center;">
+        style="background: var(--vwr-surface); border: 1px solid var(--vwr-raised); border-radius: var(--vwr-radius-control); padding: 12px; text-align: center;">
         <div
-          style="font-family: var(--font-mono); font-size: 10px; color: var(--vault-console-text-secondary); text-transform: uppercase; margin-bottom: 4px;">
+          style="font-family: var(--vwr-font-text); font-size: 12px; color: var(--vwr-text); margin-bottom: 4px;">
           Initialization Latency</div>
         <div id="metric-init-time"
-          style="font-size: 20px; font-weight: bold; color: #fff; font-family: var(--font-mono);">—</div>
-        <div style="font-size: 9px; color: var(--vault-console-text-secondary); margin-top: 2px;">ASR model
+          style="font-size: 20px; font-weight: bold; color: var(--vwr-title); font-family: var(--vwr-font-text);">—</div>
+        <div style="font-size: 12px; color: var(--vwr-text); margin-top: 2px;">ASR model
           warm-load
           time</div>
       </div>
       <div
-        style="background: var(--vault-console-surface); border: 1px solid var(--vault-console-raised); border-radius: 6px; padding: 12px; text-align: center;">
+        style="background: var(--vwr-surface); border: 1px solid var(--vwr-raised); border-radius: var(--vwr-radius-control); padding: 12px; text-align: center;">
         <div
-          style="font-family: var(--font-mono); font-size: 10px; color: var(--vault-console-text-secondary); text-transform: uppercase; margin-bottom: 4px;">
+          style="font-family: var(--vwr-font-text); font-size: 12px; color: var(--vwr-text); margin-bottom: 4px;">
           Real-Time Factor (RTF)</div>
-        <div id="metric-rtf" style="font-size: 20px; font-weight: bold; color: #fff; font-family: var(--font-mono);">—
+        <div id="metric-rtf" style="font-size: 20px; font-weight: bold; color: var(--vwr-title); font-family: var(--vwr-font-text);">—
         </div>
-        <div style="font-size: 9px; color: var(--vault-console-text-secondary); margin-top: 2px;">Lower
+        <div style="font-size: 12px; color: var(--vwr-text); margin-top: 2px;">Lower
           represents
           higher throughput</div>
       </div>
       <div
-        style="background: var(--vault-console-surface); border: 1px solid var(--vault-console-raised); border-radius: 6px; padding: 12px; text-align: center;">
+        style="background: var(--vwr-surface); border: 1px solid var(--vwr-raised); border-radius: var(--vwr-radius-control); padding: 12px; text-align: center;">
         <div
-          style="font-family: var(--font-mono); font-size: 10px; color: var(--vault-console-text-secondary); text-transform: uppercase; margin-bottom: 4px;">
+          style="font-family: var(--vwr-font-text); font-size: 12px; color: var(--vwr-text); margin-bottom: 4px;">
           Translation RTF</div>
         <div id="metric-trans-rtf"
-          style="font-size: 20px; font-weight: bold; color: #fff; font-family: var(--font-mono);">—</div>
-        <div style="font-size: 9px; color: var(--vault-console-text-secondary); margin-top: 2px;">Québécois
+          style="font-size: 20px; font-weight: bold; color: var(--vwr-title); font-family: var(--vwr-font-text);">—</div>
+        <div style="font-size: 12px; color: var(--vwr-text); margin-top: 2px;">Québécois
           translating RTF</div>
       </div>
       <div
-        style="background: var(--vault-console-surface); border: 1px solid var(--vault-console-raised); border-radius: 6px; padding: 12px; text-align: center;">
+        style="background: var(--vwr-surface); border: 1px solid var(--vwr-raised); border-radius: var(--vwr-radius-control); padding: 12px; text-align: center;">
         <div
-          style="font-family: var(--font-mono); font-size: 10px; color: var(--vault-console-text-secondary); text-transform: uppercase; margin-bottom: 4px;">
+          style="font-family: var(--vwr-font-text); font-size: 12px; color: var(--vwr-text); margin-bottom: 4px;">
           GPU VRAM Allocated</div>
-        <div id="metric-vram" style="font-size: 20px; font-weight: bold; color: #fff; font-family: var(--font-mono);">—
+        <div id="metric-vram" style="font-size: 20px; font-weight: bold; color: var(--vwr-title); font-family: var(--vwr-font-text);">—
         </div>
-        <div style="font-size: 9px; color: var(--vault-console-text-secondary); margin-top: 2px;">Peak hardware
+        <div style="font-size: 12px; color: var(--vwr-text); margin-top: 2px;">Peak hardware
           weight
           footprint</div>
       </div>
@@ -1273,11 +1213,9 @@
     <!-- Actions Row -->
     <div style="display: flex; gap: 12px; justify-content: flex-end; user-select: none;">
       <button id="btn-run-benchmark"
-        style="background: var(--vault-gold); color: #0b0813; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(245, 185, 41, 0.3); transition: all 0.2s;">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="5 3 19 12 5 21 5 3" />
-        </svg>
+        style="background: var(--ve-act); color: var(--vwr-on-violet); border: none; padding: 10px 20px; border-radius: var(--vwr-radius-control); font-weight: bold; font-family: var(--vwr-font-text); font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: none; transition: all 0.2s;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         <span>Initiate Hardware Benchmark</span>
       </button>
     </div>
@@ -1285,48 +1223,44 @@
 
   <input type="file" id="subtitle-file-input" accept=".srt,.vtt,.ass,.ssa" style="display:none;">
 
-  <div id="video-modal" class="vw-console-shell" role="dialog" aria-modal="true" aria-label="Video Player Modal"
+  <div id="video-modal" role="dialog" aria-modal="true" aria-label="Video Player Modal"
     tabindex="-1">
     <div id="player-topbar">
       <span class="player-title" id="player-title">—</span>
       <div class="player-corner-btns">
         <button class="player-corner-btn" id="minimize-modal" aria-label="Picture-in-Picture"
-          title="Picture-in-Picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="11" y="9" width="9" height="7" rx="1"/></svg></button>
-        <button class="player-corner-btn" id="close-modal" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
+          title="Picture-in-Picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><rect x="12" y="11.5" width="6.5" height="5" rx="1"/></svg></button>
+        <button class="player-corner-btn" id="close-modal" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
     <button id="pip-close-btn" aria-label="Close" title="Close"
-      style="display:none; position:absolute; top:6px; right:8px; z-index:203; background:rgba(0,0,0,0.5); border:none; color:#fff; border-radius:50%; width:20px; height:20px; font-size:12px; align-items:center; justify-content:center; cursor:pointer; padding:0; line-height:1;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px; height:11px; display:block;"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
+      style="display:none; position:absolute; top:6px; right:8px; z-index:203; background:var(--vwr-media-scrim); border:none; color:var(--vwr-title); border-radius:50%; width:20px; height:20px; font-size:13px; align-items:center; justify-content:center; cursor:pointer; padding:0; line-height:1;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:11px; height:11px; display:block;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div class="video-wrapper">
       <video id="video-player" autoplay></video>
       <!-- PiP Controls Hover Overlay -->
       <div id="pip-controls-overlay">
-        <button id="pip-btn-prev" class="pip-ctrl-btn" title="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><path d="M20 9.75 L20 4.5 L9 12 L20 19.5 L20 14.25"/><path d="M5 4.5 L5 19.5"/></svg></button>
-        <button id="pip-btn-play" class="pip-ctrl-btn" title="Play/Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><path d="M5.5 9.45 L5.5 3.5 L20 12 L5.5 20.5 L5.5 14.55"/></svg></button>
-        <button id="pip-btn-next" class="pip-ctrl-btn" title="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><path d="M4 9.75 L4 4.5 L15 12 L4 19.5 L4 14.25"/><path d="M19 4.5 L19 19.5"/></svg></button>
+        <button id="pip-btn-prev" class="pip-ctrl-btn" title="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+        <button id="pip-btn-play" class="pip-ctrl-btn" title="Play/Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+        <button id="pip-btn-next" class="pip-ctrl-btn" title="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; display:block;"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
       </div>
       <div id="video-ended-overlay"
-        style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(7, 8, 10, 0.95); z-index:100; align-items:center; justify-content:center; flex-direction:column; color:var(--console-text); font-family:var(--vault-font-mono), monospace;">
+        style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:var(--vwr-scrim); z-index:100; align-items:center; justify-content:center; flex-direction:column; color:var(--vwr-muted); font-family:var(--vwr-font-text), monospace;">
         <div style="display: flex; gap: 20px; margin-bottom: 24px;">
           <div
-            style="cursor:pointer; display:flex; align-items:center; justify-content:center; width:56px; height:56px; background:rgba(255,255,255,0.05); border:1px solid var(--console-border); border-radius:50%; transition:all 0.2s ease-in-out;"
+            style="cursor:pointer; display:flex; align-items:center; justify-content:center; width:56px; height:56px; background:color-mix(in srgb, var(--vwr-raised) 50%, transparent); border:1px solid var(--vwr-line); border-radius:50%; transition:all 0.2s ease-in-out;"
             id="ended-play-btn" class="ctrl-btn-sm" title="Play Next">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" style="width:22px; height:22px; margin-left: 2px;">
-              <path d="M 8 5 L 19 12 L 8 19 Z" />
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" style="width:22px; height:22px; margin-left: 2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           </div>
           <div
-            style="cursor:pointer; display:flex; align-items:center; justify-content:center; width:56px; height:56px; background:rgba(255,255,255,0.05); border:1px solid var(--console-border); border-radius:50%; transition:all 0.2s ease-in-out;"
+            style="cursor:pointer; display:flex; align-items:center; justify-content:center; width:56px; height:56px; background:color-mix(in srgb, var(--vwr-raised) 50%, transparent); border:1px solid var(--vwr-line); border-radius:50%; transition:all 0.2s ease-in-out;"
             id="ended-replay-btn" class="ctrl-btn-sm" title="Replay Current">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" style="width:22px; height:22px;">
-              <path d="M23 4v6h-6M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" style="width:22px; height:22px;"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
           </div>
         </div>
         <div id="ended-countdown"
-          style="font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-weight:600; color:#fff;">
+          style="font-size:14px; font-weight:600; color:var(--vwr-title);">
           Next
           video in 5 seconds...</div>
       </div>
@@ -1336,46 +1270,32 @@
           <!-- Left controls: Prev, Play, Next, Volume -->
           <div class="controls-left">
             <button id="btn-prev" class="ctrl-btn" title="Previous" aria-label="Previous">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" style="width:16px; height:16px; display:block;">
-                <path d="M20 9.75 L20 4.5 L9 12 L20 19.5 L20 14.25"/>
-                <path d="M5 4.5 L5 19.5"/>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" style="width:16px; height:16px; display:block;"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
             </button>
             <button id="btn-playpause" class="ctrl-btn" title="Play/Pause (Space)" aria-label="Play or Pause">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" style="width:16px; height:16px; display:block;">
-                <path d="M5.5 9.6 L5.5 5.5 A1.5 1.5 0 0 1 7 4 L8.5 4 A1.5 1.5 0 0 1 10 5.5 L10 18.5 A1.5 1.5 0 0 1 8.5 20 L7 20 A1.5 1.5 0 0 1 5.5 18.5 L5.5 14.4"/><path d="M15.5 4 H17 A1.5 1.5 0 0 1 18.5 5.5 V18.5 A1.5 1.5 0 0 1 17 20 H15.5 A1.5 1.5 0 0 1 14 18.5 V5.5 A1.5 1.5 0 0 1 15.5 4 Z"/>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" style="width:16px; height:16px; display:block;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
             </button>
             <button id="btn-next" class="ctrl-btn" title="Next" aria-label="Next">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" style="width:16px; height:16px; display:block;">
-                <path d="M4 9.75 L4 4.5 L15 12 L4 19.5 L4 14.25"/>
-                <path d="M19 4.5 L19 19.5"/>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" style="width:16px; height:16px; display:block;"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
             </button>
             <button id="btn-clip" class="ctrl-btn" title="Create Clip (C)" aria-label="Create Clip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" style="width:16px; height:16px; display:block;">
-                <path d="M16.35 14.35 L19.5 10.5 L12.5 10.5 L13 2.5 L4.5 13.5 L11.5 13.5 L10.5 21.5 L13.65 17.65"/>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" style="width:16px; height:16px; display:block;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </button>
             <div class="volume-container"
               style="position:relative; display:flex; align-items:center; cursor:pointer; height:30px;">
               <button class="ctrl-btn" id="btn-volume-icon" style="padding:6px 10px;" title="Volume"
                 aria-label="Volume">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" style="width:16px; height:16px; display:block;">
-                  <path d="M3 9.5 L7.5 9.5 L13 5 L13 19 L7.5 14.5 L3 14.5 Z" />
-                  <path d="M16.5 9 A4 4 0 0 1 16.5 15" />
-                  <path d="M19 6.5 A8 8 0 0 1 19 17.5" />
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" style="width:16px; height:16px; display:block;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
               </button>
               <div class="volume-slider-wrapper"
-                style="position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:none; background:rgba(0,0,0,0.8); padding:15px 10px; border-radius:4px; z-index:205;">
+                style="position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:none; background:var(--vwr-media-scrim); padding:15px 10px; border-radius:var(--vwr-radius-control); z-index:205;">
                 <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1.0"
-                  style="writing-mode: bt-lr; -webkit-appearance: slider-vertical; appearance: slider-vertical; width:8px; height:80px; accent-color:var(--console-active); cursor:pointer;"
+                  style="writing-mode: bt-lr; -webkit-appearance: slider-vertical; appearance: slider-vertical; width:8px; height:80px; accent-color:var(--vwr-hover); cursor:pointer;"
                   title="Volume (Up/Down)" aria-label="Volume">
               </div>
             </div>
@@ -1386,15 +1306,15 @@
             <span id="time-elapsed" class="seek-time-lbl">0:00</span>
             <div id="seek-area"
               style="position:relative; flex-grow:1; height:20px; cursor:pointer; display:flex; align-items:center;">
-              <div style="width:100%; height:6px; background:var(--console-raised); border-radius:3px;" id="seek-bg">
+              <div style="width:100%; height:6px; background:var(--vwr-raised); border-radius:var(--vwr-radius-control);" id="seek-bg">
                 <div id="seek-fill"
-                  style="width:0%; height:100%; background:var(--console-active); border-radius:3px; pointer-events:none;">
+                  style="width:0%; height:100%; background:var(--vwr-hover); border-radius:var(--vwr-radius-control); pointer-events:none;">
                 </div>
               </div>
               <canvas id="seek-hover-preview"
-                style="position:absolute; bottom:30px; left:0; width:160px; height:90px; border:2px solid var(--vault-accent); box-shadow:0 10px 30px rgba(0,0,0,0.6); border-radius:6px; display:none; pointer-events:none; transform:translateX(-50%); background:#000; z-index:99;"></canvas>
+                style="position:absolute; bottom:30px; left:0; width:160px; height:90px; border:2px solid var(--vwr-violet); box-shadow:var(--vwr-shadow); border-radius:var(--vwr-radius-control); display:none; pointer-events:none; transform:translateX(-50%); background:var(--vwr-media); z-index:99;"></canvas>
               <div id="seek-time-tooltip"
-                style="position:absolute; bottom:128px; left:0; transform:translateX(-50%); background:var(--vault-accent); color:#0b0813; padding:4px 8px; font-size:11px; font-weight:700; font-family:var(--font-mono); border-radius:4px; display:none; pointer-events:none; z-index:100; border:1px solid var(--vault-accent); box-shadow:0 5px 15px rgba(0,0,0,0.3); white-space:nowrap;">
+                style="position:absolute; bottom:128px; left:0; transform:translateX(-50%); background:var(--ve-act); color:var(--vwr-on-violet); padding:4px 8px; font-size:12px; font-weight:600; font-family:var(--vwr-font-text); border-radius:var(--vwr-radius-control); display:none; pointer-events:none; z-index:100; border:1px solid var(--vwr-violet); box-shadow:var(--vwr-shadow); white-space:nowrap;">
                 0:00</div>
             </div>
             <span id="time-total" class="seek-time-lbl">0:00</span>
@@ -1403,11 +1323,11 @@
           <!-- Right controls: Consolidated Time Display, Autoplay, Speed, Subtitles, AI Upscaling, Fullscreen -->
           <div class="controls-right">
             <span id="time-display"
-              style="font-size:11px; opacity:0.8; margin-right:4px; font-family:var(--vault-font-mono), monospace;">0:00
+              style="font-size:12px; opacity:0.8; margin-right:4px; font-family:var(--vwr-font-text), monospace;">0:00
               / 0:00</span>
 
             <button id="btn-autoplay" class="ctrl-btn-sm" title="Toggle Autoplay" aria-label="Toggle Autoplay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                 stroke-linejoin="round" style="width:16px; height:16px; display:block;">
                 <path
                   d="M 9 7 L 17 7 C 19.8 7 22 9.2 22 12 C 22 14.8 19.8 17 17 17 L 7 17 C 4.2 17 2 14.8 2 12 C 2 9.8 3.7 8 6 7.1" />
@@ -1420,7 +1340,7 @@
             <div class="speed-dropdown-container" style="display:none; position:relative; -webkit-app-region: no-drag;">
               <button id="btn-speed" class="ctrl-btn-sm" title="Playback speed" aria-label="Playback speed"
                 style="display:none;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                   stroke-linejoin="round" style="width:16px; height:16px; display:block;">
                   <path d="M 4 17 A 8 8 0 0 1 18 7" />
                   <path d="M 20 10 A 8 8 0 0 1 20 17" />
@@ -1442,17 +1362,13 @@
               style="position:relative; display:none; -webkit-app-region: no-drag;">
               <button id="btn-quality" class="ctrl-btn-sm" title="Stream quality" aria-label="Stream quality"
                 style="display:inline-flex; align-items:center; gap:5px;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" style="width:14px; height:14px; display:block;">
-                  <rect x="3" y="6" width="18" height="12" rx="2" />
-                  <path d="M 8 10 H 16" />
-                  <path d="M 8 14 H 12" />
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" style="width:14px; height:14px; display:block;"><path d="M4.5 5 H19.5 A2 2 0 0 1 21.5 7 V17 A2 2 0 0 1 19.5 19 H4.5 A2 2 0 0 1 2.5 17 V7 A2 2 0 0 1 4.5 5 Z"/><path d="M6 12.5 L10 12.5"/><path d="M12.5 12.5 L18 12.5"/><path d="M6 15.5 L14 15.5"/></svg>
                 <span id="quality-btn-text"
-                  style="font-family:var(--font-mono); font-size:11px; font-weight:700;">AUTO</span> ▾
+                  style="font-family:var(--vwr-font-text); font-size:12px; font-weight:600;">AUTO</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div id="quality-menu"
-                style="display:none; position:absolute; bottom:38px; right:0; background:var(--vt-surface); border:1px solid var(--vault-border); border-radius:4px; padding:4px 0; z-index:210; min-width:160px; box-shadow:0 4px 15px rgba(0,0,0,0.5);">
+                style="display:none; position:absolute; bottom:38px; right:0; background:var(--vwr-surface); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); padding:4px 0; z-index:210; min-width:160px; box-shadow:var(--vwr-shadow);">
               </div>
             </div>
 
@@ -1460,99 +1376,88 @@
               style="position:relative; display:inline-block; -webkit-app-region: no-drag;">
               <button id="btn-subtitles" class="ctrl-btn-sm" title="Subtitles (CC)" aria-label="Subtitles"
                 style="display:inline-flex; align-items:center; gap:6px;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" style="width:14px; height:14px; display:block;">
-                  <path d="M14.85 5 L19.5 5 A2 2 0 0 1 21.5 7 L21.5 17 A2 2 0 0 1 19.5 19 L4.5 19 A2 2 0 0 1 2.5 17 L2.5 7 A2 2 0 0 1 4.5 5 L9.15 5"/><path d="M6 12.5 L10 12.5"/><path d="M12.5 12.5 L18 12.5"/><path d="M6 15.5 L14 15.5"/>
-                </svg>
-                <span id="subtitles-btn-text">CC</span> ▾
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" style="width:14px; height:14px; display:block;"><path d="M4.5 5 H19.5 A2 2 0 0 1 21.5 7 V17 A2 2 0 0 1 19.5 19 H4.5 A2 2 0 0 1 2.5 17 V7 A2 2 0 0 1 4.5 5 Z"/><path d="M6 12.5 L10 12.5"/><path d="M12.5 12.5 L18 12.5"/><path d="M6 15.5 L14 15.5"/></svg>
+                <span id="subtitles-btn-text">CC</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div id="subtitles-menu"
-                style="display:none; position:absolute; bottom:38px; right:0; background:var(--vt-surface); border:1px solid var(--vault-border); border-radius:4px; padding:4px 0; z-index:210; min-width:180px; box-shadow:0 4px 15px rgba(0,0,0,0.5);">
+                style="display:none; position:absolute; bottom:38px; right:0; background:var(--vwr-surface); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); padding:4px 0; z-index:210; min-width:180px; box-shadow:var(--vwr-shadow);">
                 <div class="subtitle-option active" data-idx="-1"
-                  style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:12px; color:var(--vault-accent); font-weight:600; transition:background 0.2s;">
+                  style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--vwr-font-text); font-size:13px; color:var(--vwr-violet); font-weight:600; transition:background 0.2s;">
                   Off</div>
-                <div class="subtitle-divider" style="height:1px; background:var(--vault-border); margin:4px 0;">
+                <div class="subtitle-divider" style="height:1px; background:var(--vwr-line); margin:4px 0;">
                 </div>
                 <div id="subtitle-tracks-list" style="max-height: 160px; overflow-y: auto;"></div>
-                <div class="subtitle-divider" style="height:1px; background:var(--vault-border); margin:4px 0;">
+                <div class="subtitle-divider" style="height:1px; background:var(--vwr-line); margin:4px 0;">
                 </div>
                 <div id="unused-subtitle-menu"
-                  style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:11px; color:var(--vault-slate); transition:background 0.2s; display:flex; align-items:center; justify-content:space-between;"
+                  style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--vwr-font-text); font-size:12px; color:var(--vwr-muted); transition:background 0.2s; display:flex; align-items:center; justify-content:space-between;"
                   style="display:none;"><span>More subtitles…</span><span id="more-subs-caret"
-                    style="font-size:10px;">▸</span></div>
+                    style="font-size:12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg></span></div>
                 <div id="subtitles-more-panel" style="display:none;">
                   <div
-                    style="padding:2px 12px 2px; font-size:9px; font-family:var(--font-mono); font-weight:700; text-transform:uppercase; color:var(--vault-slate); letter-spacing:0.05em;">
+                    style="padding:2px 12px 2px; font-size:12px; font-family:var(--vwr-font-text); font-weight:600; color:var(--vwr-muted);">
                     Search Removed setting</div>
                   <div class="subtitle-quick-lang" data-lang="en"
-                    style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:12px; color:var(--vault-text); transition:background 0.2s; display:flex; align-items:center; justify-content:space-between;">
-                    <span>🇬🇧 English</span><span style="font-size:10px; color:var(--vault-slate);">EN</span>
+                    style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--vwr-font-text); font-size:13px; color:var(--vwr-text); transition:background 0.2s; display:flex; align-items:center; justify-content:space-between;">
+                    <span>🇬🇧 English</span><span style="font-size:12px; color:var(--vwr-muted);">EN</span>
                   </div>
                   <div class="subtitle-quick-lang" data-lang="qc"
-                    style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:12px; color:var(--vault-text); transition:background 0.2s; display:flex; align-items:center; justify-content:space-between;">
-                    <span>🇨🇦 Québécois (QC)</span><span style="font-size:10px; color:var(--vault-slate);">QC</span>
+                    style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--vwr-font-text); font-size:13px; color:var(--vwr-text); transition:background 0.2s; display:flex; align-items:center; justify-content:space-between;">
+                    <span>🇨🇦 Québécois (QC)</span><span style="font-size:12px; color:var(--vwr-muted);">QC</span>
                   </div>
                   <div class="subtitle-quick-lang" data-lang="fr"
-                    style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:12px; color:var(--vault-text); transition:background 0.2s; display:flex; align-items:center; justify-content:space-between;">
-                    <span>🇨🇦 Québécois</span><span style="font-size:10px; color:var(--vault-slate);">QC</span>
+                    style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--vwr-font-text); font-size:13px; color:var(--vwr-text); transition:background 0.2s; display:flex; align-items:center; justify-content:space-between;">
+                    <span>🇨🇦 Québécois</span><span style="font-size:12px; color:var(--vwr-muted);">QC</span>
                   </div>
                 </div>
-                <div class="subtitle-divider" style="height:1px; background:var(--vault-border); margin:4px 0;">
+                <div class="subtitle-divider" style="height:1px; background:var(--vwr-line); margin:4px 0;">
                 </div>
                 <div id="subtitle-sync-row"
-                  style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 12px; font-family:var(--font-body); font-size:12px; color:var(--vault-text); user-select:none;">
+                  style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 12px; font-family:var(--vwr-font-text); font-size:13px; color:var(--vwr-text); user-select:none;">
                   <span title="Shift subtitle timing to fix A/V sync">Sync delay</span>
                   <div style="display:flex; align-items:center; gap:6px;">
                     <button id="subtitle-offset-minus" title="Subtitles earlier by 0.25s"
-                      style="background:transparent; border:1px solid var(--vault-border); color:var(--vault-text); border-radius:4px; padding:1px 7px; cursor:pointer; font-family:var(--font-mono); font-size:12px; line-height:1.3;">−0.25</button>
+                      style="background:transparent; border:1px solid var(--vwr-line); color:var(--vwr-text); border-radius:var(--vwr-radius-control); padding:1px 7px; cursor:pointer; font-family:var(--vwr-font-text); font-size:13px; line-height:1.3;">−0.25</button>
                     <span id="subtitle-offset-value"
-                      style="min-width:46px; text-align:center; font-family:var(--font-mono); color:var(--vault-accent);">+0.00s</span>
+                      style="min-width:46px; text-align:center; font-family:var(--vwr-font-text); color:var(--vwr-violet);">+0.00s</span>
                     <button id="subtitle-offset-plus" title="Subtitles later by 0.25s"
-                      style="background:transparent; border:1px solid var(--vault-border); color:var(--vault-text); border-radius:4px; padding:1px 7px; cursor:pointer; font-family:var(--font-mono); font-size:12px; line-height:1.3;">+0.25</button>
+                      style="background:transparent; border:1px solid var(--vwr-line); color:var(--vwr-text); border-radius:var(--vwr-radius-control); padding:1px 7px; cursor:pointer; font-family:var(--vwr-font-text); font-size:13px; line-height:1.3;">+0.25</button>
                   </div>
                 </div>
-                <div class="subtitle-divider" style="height:1px; background:var(--vault-border); margin:4px 0;">
+                <div class="subtitle-divider" style="height:1px; background:var(--vwr-line); margin:4px 0;">
                 </div>
                 <div class="subtitle-option-upload" id="opt-upload-subtitle"
-                  style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:12px; color:var(--vault-text); transition:background 0.2s;">
+                  style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--vwr-font-text); font-size:13px; color:var(--vwr-text); transition:background 0.2s;">
                   Upload SRT/VTT...</div>
                 <div class="subtitle-option-upload" id="opt-generate-subtitle"
-                  style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:12px; color:var(--vault-accent); font-weight:600; transition:background 0.2s; border-top:1px dashed var(--vault-border); display:inline-flex; align-items:center; gap:6px; width:100%; box-sizing:border-box;">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round" style="width:12px; height:12px; display:block; flex-shrink:0;">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                  </svg><span>AI Subtitles</span>
+                  style="padding:6px 12px; cursor:pointer; text-align:left; font-family:var(--vwr-font-text); font-size:13px; color:var(--vwr-violet); font-weight:600; transition:background 0.2s; border-top:1px dashed var(--vwr-line); display:inline-flex; align-items:center; gap:6px; width:100%; box-sizing:border-box;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" style="width:12px; height:12px; display:block; flex-shrink:0;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>AI Subtitles</span>
                 </div>
               </div>
             </div>
 
             <button id="btn-save-stream" class="ctrl-btn-sm" title="Save Stream Locally" aria-label="Save Stream Locally"
-              style="display:none; align-items:center; justify-content:center; gap:6px; padding:5px 10px; background:rgba(229,169,59,0.15); border:1px solid var(--vault-accent); color:var(--vault-accent); border-radius:4px; cursor:pointer;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" style="width:14px; height:14px; display:block; flex-shrink:0;">
-                <path d="M4 15 L4 20 L9.6 20 M14.4 20 L20 20 L20 15"/><path d="M12 3.5 L12 14.5"/><path d="M7.5 10 L12 14.5 L16.5 10"/>
-              </svg>
-              <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:0.04em;">SAVE</span>
+              style="display:none; align-items:center; justify-content:center; gap:6px; padding:5px 10px; background:var(--vwr-violet-soft); border:1px solid var(--vwr-violet); color:var(--vwr-violet); border-radius:var(--vwr-radius-control); cursor:pointer;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" style="width:14px; height:14px; display:block; flex-shrink:0;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span style="font-family:var(--vwr-font-text); font-size:12px; font-weight:600;">SAVE</span>
             </button>
             <button id="btn-upscale" class="ctrl-btn-sm" title="AI Upscale" aria-label="Toggle AI Upscale"
               style="display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:56px; white-space:nowrap; padding:5px 10px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                 stroke-linejoin="round" style="width:14px; height:14px; display:block; flex-shrink:0;">
                 <path d="M 12 20 V 14" />
                 <path d="M 12 10 V 4" />
                 <path d="M 7 9 L 12 4 L 17 9" />
                 <path d="M 18 14 L 19 16 L 21 17 L 19 18 L 18 20 L 17 18 L 15 17 L 17 16 Z" />
               </svg>
-              <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:0.04em;">AI</span>
+              <span style="font-family:var(--vwr-font-text); font-size:12px; font-weight:600;">AI</span>
             </button>
             <button id="btn-fullscreen" class="ctrl-btn" title="Fullscreen (F)" aria-label="Toggle Fullscreen">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" style="width:16px; height:16px; display:block;">
-                <path d="M 5 9 L 5 5 L 9 5" />
-                <path d="M 15 5 L 19 5 L 19 9" />
-                <path d="M 19 15 L 19 19 L 15 19" />
-                <path d="M 5 15 L 5 19" />
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" style="width:16px; height:16px; display:block;"><path d="M3.5 8.5 L3.5 3.5 L8.5 3.5"/><path d="M15.5 3.5 L20.5 3.5 L20.5 8.5"/><path d="M20.5 15.5 L20.5 20.5 L15.5 20.5"/><path d="M8.5 20.5 L3.5 20.5 L3.5 15.5"/></svg>
             </button>
           </div>
 
@@ -1590,7 +1495,7 @@
                 x.style.fontWeight = '';
               });
               item.classList.add('active');
-              item.style.color = 'var(--vault-accent)';
+              item.style.color = 'var(--vwr-violet)';
               item.style.fontWeight = '600';
 
               const val = item.getAttribute('data-field');
@@ -1617,7 +1522,7 @@
               });
 
               item.classList.add('active');
-              item.style.color = 'var(--vault-accent)';
+              item.style.color = 'var(--vwr-violet)';
               item.style.fontWeight = '600';
 
               if (requestedOrder !== currentOrder) {
@@ -1634,90 +1539,68 @@
   <!-- Photo Editor Modal -->
   <!-- top:32px keeps the editor below the app titlebar so its own header isn't clipped and the nav tabs stay visible -->
   <div id="photo-editor-modal"
-    style="display:none; position:fixed; inset:32px 0 0 0; background: var(--vault-console-bg); z-index: 10001; flex-direction: column; overflow: hidden;">
+    style="display:none; position:fixed; inset:32px 0 0 0; background: var(--vwr-bg); z-index: 10001; flex-direction: column; overflow: hidden;">
     <!-- Top bar -->
     <div
-      style="display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--vault-border); flex-shrink: 0;">
+      style="display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--vwr-line); flex-shrink: 0;">
       <h3
-        style="margin: 0; font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--vault-text); font-family: var(--font-mono); letter-spacing: 0.05em;">
+        style="margin: 0; font-size: 14px; font-weight: 600; color: var(--vwr-text); font-family: var(--vwr-font-text);">
         Photo Editor</h3>
       <div style="display: flex; gap: 8px; align-items: center;">
         <button id="photo-editor-save"
-          style="background: var(--vault-accent); color: var(--vt-primary); border: none; padding: 6px 14px; border-radius: 4px; font-weight: 700; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; cursor: pointer; transition: all 0.2s;">Save</button>
+          style="background: var(--ve-act); color: var(--vwr-on-violet); border: none; padding: 6px 14px; border-radius: var(--vwr-radius-control); font-weight: 600; font-family: var(--vwr-font-text); font-size: 12px; cursor: pointer; transition: all 0.2s;">Save</button>
         <button id="photo-editor-close" title="Close (Esc)"
-          style="background: transparent; border: none; color: var(--vault-slate); cursor: pointer; padding: 4px; display: inline-flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 L9.9 9.9 M14.1 14.1 L19 19"/><path d="M19 5 L5 19"/></svg></button>
+          style="background: transparent; border: none; color: var(--vwr-muted); cursor: pointer; padding: 4px; display: inline-flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
     <!-- Main workspace -->
     <div style="flex: 1; display: flex; overflow: hidden;">
       <!-- Left toolbar -->
       <div
-        style="flex: 0 0 56px; border-right: 1px solid var(--vault-border); display: flex; flex-direction: column; align-items: center; padding: 12px 0; gap: 8px; overflow-y: auto;">
+        style="flex: 0 0 56px; border-right: 1px solid var(--vwr-line); display: flex; flex-direction: column; align-items: center; padding: 12px 0; gap: 8px; overflow-y: auto;">
         <button class="photo-tool" data-tool="move" title="Move / Pan"
-          style="background: var(--vault-accent); color: var(--vt-primary); border: none; width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 9l4-4 4 4" />
-            <path d="M9 5v12" />
-            <path d="M15 15l-4 4-4-4" />
-            <path d="M9 19V7" />
-          </svg>
+          style="background: var(--ve-act); color: var(--vwr-on-violet); border: none; width: 36px; height: 36px; border-radius: var(--vwr-radius-control); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3.5 L19 11 L12.5 12.5 L10 19.5 Z"/></svg>
         </button>
         <button class="photo-tool" data-tool="fit-screen" title="Fit to Screen"
-          style="background: transparent; color: var(--vault-text); border: 1px solid var(--vault-border); width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
-          </svg>
+          style="background: transparent; color: var(--vwr-text); border: 1px solid var(--vwr-line); width: 36px; height: 36px; border-radius: var(--vwr-radius-control); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 8.5 L3.5 3.5 L8.5 3.5"/><path d="M15.5 3.5 L20.5 3.5 L20.5 8.5"/><path d="M20.5 15.5 L20.5 20.5 L15.5 20.5"/><path d="M8.5 20.5 L3.5 20.5 L3.5 15.5"/></svg>
         </button>
         <button class="photo-tool" data-tool="crop" title="Crop"
-          style="background: transparent; color: var(--vault-text); border: 1px solid var(--vault-border); width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2v16h16" />
-            <path d="M18 22V7" />
-            <path d="M14 6H6" />
-          </svg>
+          style="background: transparent; color: var(--vwr-text); border: 1px solid var(--vwr-line); width: 36px; height: 36px; border-radius: var(--vwr-radius-control); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2.5 L6 18 L21.5 18"/><path d="M2.5 6 L18 6 L18 21.5"/></svg>
         </button>
         <button class="photo-tool" data-tool="rotate" title="Rotate 90°"
-          style="background: transparent; color: var(--vault-text); border: 1px solid var(--vault-border); width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="23 4 23 10 17 10" />
-            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
-          </svg>
+          style="background: transparent; color: var(--vwr-text); border: 1px solid var(--vwr-line); width: 36px; height: 36px; border-radius: var(--vwr-radius-control); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 10 H12.5 A1.5 1.5 0 0 1 14 11.5 V19 A1.5 1.5 0 0 1 12.5 20.5 H5 A1.5 1.5 0 0 1 3.5 19 V11.5 A1.5 1.5 0 0 1 5 10 Z"/><path d="M10 4.5h3a6.5 6.5 0 0 1 6.5 6.5v1.5"/><path d="M16.5 10.5 L19.5 13.5 L22.5 10.5"/></svg>
         </button>
         <button class="photo-tool" data-tool="flip" title="Flip Horizontal"
-          style="background: transparent; color: var(--vault-text); border: 1px solid var(--vault-border); width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 7v14" />
-            <path d="M21 7H9" />
-            <path d="M9 7v14" />
-            <path d="M6 7v14" />
-            <path d="M3 7v14" />
-          </svg>
+          style="background: transparent; color: var(--vwr-text); border: 1px solid var(--vwr-line); width: 36px; height: 36px; border-radius: var(--vwr-radius-control); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2.5 L12 21.5"/><path d="M9 6 L9 18 L3 18 Z"/><path d="M15 6 L15 18 L21 18 Z"/></svg>
         </button>
         <button class="photo-tool" data-tool="filters" title="Filters & Sliders"
-          style="background: transparent; color: var(--vault-text); border: 1px solid var(--vault-border); width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-          </svg>
+          style="background: transparent; color: var(--vwr-text); border: 1px solid var(--vwr-line); width: 36px; height: 36px; border-radius: var(--vwr-radius-control); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7 L20 7"/><path d="M4 17 L20 17"/><path d="M6.8 7 A2.2 2.2 0 1 0 11.2 7 A2.2 2.2 0 1 0 6.8 7"/><path d="M12.8 17 A2.2 2.2 0 1 0 17.2 17 A2.2 2.2 0 1 0 12.8 17"/></svg>
         </button>
 
-        <div style="width: 28px; height: 1px; background: var(--vault-border); margin: 4px 0;"></div>
+        <div style="width: 28px; height: 1px; background: var(--vwr-line); margin: 4px 0;"></div>
 
         <!-- AI Core Actions (Click to Apply / Re-press to Revert) -->
         <button id="pe-btn-ai-upscale" class="photo-tool pe-ai-action-btn" data-tool="ai-upscale" title="AI Super-Res 4x (Click to Apply / Re-press to Revert)"
-          style="background: rgba(168, 85, 247, 0.15); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.3); width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative;">
-          <span style="font-size: 13px; font-weight: 800;">4x</span>
+          style="background: var(--vwr-violet-soft); color: var(--vwr-violet); border: 1px solid var(--vwr-violet); width: 36px; height: 36px; border-radius: var(--vwr-radius-control); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative;">
+          <span style="font-size: 14px; font-weight: 600;">4x</span>
         </button>
         <button id="pe-btn-ai-denoise" class="photo-tool pe-ai-action-btn" data-tool="ai-denoise" title="AI Denoise (Click to Apply / Re-press to Revert)"
-          style="background: rgba(168, 85, 247, 0.15); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.3); width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative;">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          style="background: var(--vwr-violet-soft); color: var(--vwr-violet); border: 1px solid var(--vwr-violet); width: 36px; height: 36px; border-radius: var(--vwr-radius-control); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative;">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="12" cy="12" r="9"/>
             <path d="M12 3v18"/>
             <path d="M3 12h18"/>
           </svg>
         </button>
         <button id="pe-btn-ai-edge" class="photo-tool pe-ai-action-btn" data-tool="ai-edge" title="Edge Detect (Click to Apply / Re-press to Revert)"
-          style="background: rgba(168, 85, 247, 0.15); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.3); width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative;">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          style="background: var(--vwr-violet-soft); color: var(--vwr-violet); border: 1px solid var(--vwr-violet); width: 36px; height: 36px; border-radius: var(--vwr-radius-control); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative;">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M4 4h16v16H4z"/>
             <path d="M4 20l16-16"/>
           </svg>
@@ -1726,91 +1609,70 @@
       <!-- Canvas area -->
       <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
         <div
-          style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; position: relative; background: var(--vault-console-surface);">
+          style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; position: relative; background: var(--vwr-surface);">
           <canvas id="photo-editor-canvas"
-            style="max-width: 100%; max-height: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.5);"></canvas>
+            style="max-width: 100%; max-height: 100%; box-shadow: var(--vwr-shadow);"></canvas>
         </div>
         <!-- Bottom toolbar -->
         <div
-          style="flex: 0 0 56px; border-top: 1px solid var(--vault-border); display: flex; align-items: center; padding: 0 16px; gap: 12px; overflow-x: auto;">
+          style="flex: 0 0 56px; border-top: 1px solid var(--vwr-line); display: flex; align-items: center; padding: 0 16px; gap: 12px; overflow-x: auto;">
           <button class="photo-tool-bottom" data-tool="draw" title="Draw"
-            style="background: transparent; color: var(--vault-text); border: 1px solid var(--vault-border); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; display: flex; align-items: center; gap: 6px;">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 19l7-7 3 3-7 7-3-3z" />
-              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-              <path d="M2 2l7.5 8.6" />
-            </svg>
+            style="background: transparent; color: var(--vwr-text); border: 1px solid var(--vwr-line); padding: 6px 12px; border-radius: var(--vwr-radius-control); cursor: pointer; font-family: var(--vwr-font-text); font-size: 12px; display: flex; align-items: center; gap: 6px;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.5 3.5 L11.5 12.5"/><path d="M8.5 13.5a3 3 0 0 0-3 3c0 1.6-.8 2.7-2 3.5 2.6 1 6.4.4 7.8-1a3 3 0 0 0-2.8-5.5z"/></svg>
             Draw
           </button>
           <button class="photo-tool-bottom" data-tool="text" title="Text"
-            style="background: transparent; color: var(--vault-text); border: 1px solid var(--vault-border); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; display: flex; align-items: center; gap: 6px;">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 7V5h16v2" />
-              <path d="M9 20h6" />
-              <path d="M12 5v15" />
-            </svg>
+            style="background: transparent; color: var(--vwr-text); border: 1px solid var(--vwr-line); padding: 6px 12px; border-radius: var(--vwr-radius-control); cursor: pointer; font-family: var(--vwr-font-text); font-size: 12px; display: flex; align-items: center; gap: 6px;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 7.5 L4.5 4 L19.5 4 L19.5 7.5"/><path d="M12 4 L12 20"/><path d="M8.5 20 L15.5 20"/></svg>
             Text
           </button>
           <button class="photo-tool-bottom" data-tool="adjust" title="Adjust"
-            style="background: transparent; color: var(--vault-text); border: 1px solid var(--vault-border); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; display: flex; align-items: center; gap: 6px;">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M12 2v4" />
-              <path d="M12 18v4" />
-              <path d="M4.93 4.93l2.83 2.83" />
-              <path d="M16.24 16.24l2.83 2.83" />
-              <path d="M2 12h4" />
-              <path d="M18 12h4" />
-              <path d="M4.93 19.07l2.83-2.83" />
-              <path d="M16.24 7.76l2.83-2.83" />
-            </svg>
+            style="background: transparent; color: var(--vwr-text); border: 1px solid var(--vwr-line); padding: 6px 12px; border-radius: var(--vwr-radius-control); cursor: pointer; font-family: var(--vwr-font-text); font-size: 12px; display: flex; align-items: center; gap: 6px;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 12 A4 4 0 1 0 16 12 A4 4 0 1 0 8 12"/><path d="M19 12 L21.2 12"/><path d="M16.95 16.95 L18.51 18.51"/><path d="M12 19 L12 21.2"/><path d="M7.05 16.95 L5.49 18.51"/><path d="M5 12 L2.8 12"/><path d="M7.05 7.05 L5.49 5.49"/><path d="M12 5 L12 2.8"/><path d="M16.95 7.05 L18.51 5.49"/></svg>
             Adjust
           </button>
           <button class="photo-tool-bottom" data-tool="markup" title="Markup"
-            style="background: transparent; color: var(--vault-text); border: 1px solid var(--vault-border); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; display: flex; align-items: center; gap: 6px;">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 20h9" />
-              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-            </svg>
+            style="background: transparent; color: var(--vwr-text); border: 1px solid var(--vwr-line); padding: 6px 12px; border-radius: var(--vwr-radius-control); cursor: pointer; font-family: var(--vwr-font-text); font-size: 12px; display: flex; align-items: center; gap: 6px;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 3.5 L20.5 7.5 L11 17 L7 17 L7 13 Z"/><path d="M14 6 L18 10"/><path d="M3.5 20.5 L20.5 20.5"/></svg>
             Markup
           </button>
           <div id="photo-editor-adjustments"
             style="display: none; align-items: center; gap: 12px; margin-left: auto; flex-wrap: wrap;">
             <label
-              style="font-size: 10px; color: var(--vault-slate); font-family: var(--font-mono); display: flex; align-items: center; gap: 6px;">
+              style="font-size: 12px; color: var(--vwr-muted); font-family: var(--vwr-font-text); display: flex; align-items: center; gap: 6px;">
               Bright <input id="pe-brightness" type="range" min="0.5" max="1.5" step="0.05" value="1"
-                style="width: 70px; accent-color: var(--vault-accent);">
+                style="width: 70px; accent-color: var(--vwr-violet);">
             </label>
             <label
-              style="font-size: 10px; color: var(--vault-slate); font-family: var(--font-mono); display: flex; align-items: center; gap: 6px;">
+              style="font-size: 12px; color: var(--vwr-muted); font-family: var(--vwr-font-text); display: flex; align-items: center; gap: 6px;">
               Contrast <input id="pe-contrast" type="range" min="0.5" max="1.5" step="0.05" value="1"
-                style="width: 70px; accent-color: var(--vault-accent);">
+                style="width: 70px; accent-color: var(--vwr-violet);">
             </label>
             <label
-              style="font-size: 10px; color: var(--vault-slate); font-family: var(--font-mono); display: flex; align-items: center; gap: 6px;">
+              style="font-size: 12px; color: var(--vwr-muted); font-family: var(--vwr-font-text); display: flex; align-items: center; gap: 6px;">
               Saturate <input id="pe-saturate" type="range" min="0" max="2" step="0.05" value="1"
-                style="width: 70px; accent-color: var(--vault-accent);">
+                style="width: 70px; accent-color: var(--vwr-violet);">
             </label>
             <button id="pe-grayscale" class="pe-filter-btn"
-              style="background: transparent; border: 1px solid var(--vault-border); color: var(--vault-text); padding: 4px 8px; border-radius: 4px; font-size: 10px; font-family: var(--font-mono); cursor: pointer;">Grayscale</button>
+              style="background: transparent; border: 1px solid var(--vwr-line); color: var(--vwr-text); padding: 4px 8px; border-radius: var(--vwr-radius-control); font-size: 12px; font-family: var(--vwr-font-text); cursor: pointer;">Grayscale</button>
             <button id="pe-sepia" class="pe-filter-btn"
-              style="background: transparent; border: 1px solid var(--vault-border); color: var(--vault-text); padding: 4px 8px; border-radius: 4px; font-size: 10px; font-family: var(--font-mono); cursor: pointer;">Sepia</button>
+              style="background: transparent; border: 1px solid var(--vwr-line); color: var(--vwr-text); padding: 4px 8px; border-radius: var(--vwr-radius-control); font-size: 12px; font-family: var(--vwr-font-text); cursor: pointer;">Sepia</button>
             <button id="pe-invert" class="pe-filter-btn"
-              style="background: transparent; border: 1px solid var(--vault-border); color: var(--vault-text); padding: 4px 8px; border-radius: 4px; font-size: 10px; font-family: var(--font-mono); cursor: pointer;">Invert</button>
+              style="background: transparent; border: 1px solid var(--vwr-line); color: var(--vwr-text); padding: 4px 8px; border-radius: var(--vwr-radius-control); font-size: 12px; font-family: var(--vwr-font-text); cursor: pointer;">Invert</button>
             <button id="pe-reset"
-              style="background: transparent; border: 1px solid var(--vault-border); color: var(--vault-slate); padding: 4px 8px; border-radius: 4px; font-size: 10px; font-family: var(--font-mono); cursor: pointer;">Reset</button>
+              style="background: transparent; border: 1px solid var(--vwr-line); color: var(--vwr-muted); padding: 4px 8px; border-radius: var(--vwr-radius-control); font-size: 12px; font-family: var(--vwr-font-text); cursor: pointer;">Reset</button>
           </div>
           <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
-            <span style="font-size: 10px; color: var(--vault-slate); font-family: var(--font-mono);">Zoom</span>
+            <span style="font-size: 12px; color: var(--vwr-muted); font-family: var(--vwr-font-text);">Zoom</span>
             <input id="photo-editor-zoom" type="range" min="0.5" max="3" step="0.1" value="1"
-              style="width: 100px; accent-color: var(--vault-accent); cursor: pointer;">
+              style="width: 100px; accent-color: var(--vwr-violet); cursor: pointer;">
             <span id="photo-editor-zoom-val"
-              style="font-size: 10px; color: var(--vault-slate); font-family: var(--font-mono); min-width: 28px;">100%</span>
+              style="font-size: 12px; color: var(--vwr-muted); font-family: var(--vwr-font-text); min-width: 28px;">100%</span>
           </div>
         </div>
         <!-- Filmstrip -->
         <div id="photo-editor-filmstrip"
-          style="flex: 0 0 80px; border-top: 1px solid var(--vault-border); background: var(--vault-console-bg); padding: 8px; display: flex; gap: 8px; overflow-x: auto; align-items: center;">
+          style="flex: 0 0 80px; border-top: 1px solid var(--vwr-line); background: var(--vwr-bg); padding: 8px; display: flex; gap: 8px; overflow-x: auto; align-items: center;">
           <!-- Thumbnails populated dynamically -->
         </div>
       </div>

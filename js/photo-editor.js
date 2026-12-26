@@ -123,7 +123,7 @@
         if (s) s.value = 1;
         document.querySelectorAll('.pe-filter-btn').forEach(btn => {
             btn.style.background = 'transparent';
-            btn.style.color = 'var(--vault-text)';
+            btn.style.color = 'var(--vwr-text)';
         });
     }
 
@@ -132,9 +132,9 @@
         document.querySelectorAll('.pe-ai-action-btn').forEach(btn => {
             btn.classList.remove('applied');
             btn.style.boxShadow = 'none';
-            btn.style.borderColor = 'rgba(168, 85, 247, 0.3)';
-            btn.style.background = 'rgba(168, 85, 247, 0.15)';
-            btn.style.color = '#d8b4fe';
+            btn.style.borderColor = 'var(--vwr-violet)';
+            btn.style.background = 'var(--vwr-violet-soft)';
+            btn.style.color = 'var(--vwr-violet)';
             const badge = btn.querySelector('.ai-applied-badge');
             if (badge) badge.remove();
         });
@@ -146,16 +146,16 @@
         const btn = el(buttonId);
         if (!btn) return;
         btn.classList.add('applied');
-        btn.style.boxShadow = '0 0 14px rgba(176, 124, 255, 0.8)';
-        btn.style.borderColor = 'var(--vault-accent, #B07CFF)';
-        btn.style.background = 'rgba(176, 124, 255, 0.35)';
-        btn.style.color = '#ffffff';
+        btn.style.boxShadow = 'none';
+        btn.style.borderColor = 'var(--vwr-violet)';
+        btn.style.background = 'var(--vwr-violet-soft)';
+        btn.style.color = 'var(--vwr-title)';
 
         if (!btn.querySelector('.ai-applied-badge')) {
             const badge = document.createElement('span');
             badge.className = 'ai-applied-badge';
             badge.textContent = '✓';
-            badge.style.cssText = 'position: absolute; top: -4px; right: -4px; background: var(--vault-signal-online, #6BE675); color: #0b0813; font-size: 9px; font-weight: 900; width: 14px; height: 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.6);';
+            badge.style.cssText = 'position: absolute; top: -4px; right: -4px; background: var(--vwr-success); color: var(--vwr-on-violet); font-size: 12px; font-weight: 600; width: 14px; height: 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.6);';
             btn.appendChild(badge);
         }
     }
@@ -236,7 +236,7 @@
         if (!host) {
             host = document.createElement('div');
             host.id = 'photo-editor-tool-options';
-            host.style.cssText = 'display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--vault-slate);';
+            host.style.cssText = 'display: flex; align-items: center; gap: 10px; font-family: var(--vwr-font-text); font-size: 12px; color: var(--vwr-muted);';
             const adjustments = el('photo-editor-adjustments');
             if (adjustments && adjustments.parentElement) {
                 adjustments.parentElement.insertBefore(host, adjustments);
@@ -272,7 +272,7 @@
         context.drawImage(img, -img.width / 2, -img.height / 2);
         context.restore();
         context.save();
-        context.strokeStyle = '#B07CFF';
+        context.strokeStyle = '#d9b8ff';
         context.setLineDash([6, 4]);
         context.lineWidth = Math.max(2, canvas.width / 400);
         context.strokeRect(x, y, w, h);
@@ -315,11 +315,11 @@
         hint.textContent = 'Drag on the image to select';
         const apply = document.createElement('button');
         apply.textContent = 'Apply Crop';
-        apply.style.cssText = 'background: var(--vault-accent); color: var(--vt-primary); border: none; padding: 4px 12px; border-radius: 4px; font-weight: 700; font-size: 10px; cursor: pointer; font-family: var(--font-mono); text-transform: uppercase;';
+        apply.style.cssText = 'background: var(--ve-act); color: var(--vwr-on-violet); border: none; padding: 4px 12px; border-radius: var(--vwr-radius-control); font-weight: 600; font-size: 12px; cursor: pointer; font-family: var(--vwr-font-text);';
         apply.addEventListener('click', applyCrop);
         const cancel = document.createElement('button');
         cancel.textContent = 'Cancel';
-        cancel.style.cssText = 'background: transparent; color: var(--vault-slate); border: 1px solid var(--vault-border); padding: 4px 10px; border-radius: 4px; font-size: 10px; cursor: pointer; font-family: var(--font-mono);';
+        cancel.style.cssText = 'background: transparent; color: var(--vwr-muted); border: 1px solid var(--vwr-line); padding: 4px 10px; border-radius: var(--vwr-radius-control); font-size: 12px; cursor: pointer; font-family: var(--vwr-font-text);';
         cancel.addEventListener('click', () => { dragStart = dragCur = null; renderCanvas(); setActiveTool('move'); });
         host.appendChild(hint); host.appendChild(apply); host.appendChild(cancel);
     }
@@ -338,7 +338,7 @@
         const size = document.createElement('input');
         size.type = 'range';
         size.min = 2; size.max = 40; size.value = brushSize;
-        size.style.cssText = 'width: 80px; accent-color: var(--vault-accent);';
+        size.style.cssText = 'width: 80px; accent-color: var(--vwr-violet);';
         size.addEventListener('input', (e) => { brushSize = parseInt(e.target.value, 10); });
         host.appendChild(hint); host.appendChild(color); host.appendChild(size);
     }
@@ -349,7 +349,7 @@
         const input = document.createElement('input');
         input.type = 'text';
         input.placeholder = 'Type text, then Enter';
-        input.style.cssText = `position: fixed; left: ${screenEv.clientX}px; top: ${screenEv.clientY}px; z-index: 10500; background: rgba(11,8,19,0.95); color: #fff; border: 1px solid var(--vault-accent); border-radius: 4px; padding: 6px 10px; font-size: 13px; font-family: var(--font-body); outline: none; min-width: 180px; box-shadow: 0 4px 16px rgba(0,0,0,0.7);`;
+        input.style.cssText = `position: fixed; left: ${screenEv.clientX}px; top: ${screenEv.clientY}px; z-index: 10500; background: var(--vwr-surface); color: var(--vwr-title); border: 1px solid var(--vwr-violet); border-radius: var(--vwr-radius-control); padding: 6px 10px; font-size: 14px; font-family: var(--vwr-font-text); outline: none; min-width: 180px; box-shadow: var(--vwr-shadow);`;
         document.body.appendChild(input);
         setTimeout(() => input.focus(), 0);
 
@@ -525,7 +525,7 @@
             const leftBtn = document.createElement('button');
             leftBtn.innerHTML = '‹';
             leftBtn.title = `Previous (${startIdx} more)`;
-            leftBtn.style.cssText = 'background: rgba(255,255,255,0.1); border: 1px solid var(--vault-border); color: #fff; width: 28px; height: 60px; border-radius: 4px; cursor: pointer; font-size: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;';
+            leftBtn.style.cssText = 'background: var(--vwr-raised); border: 1px solid var(--vwr-line); color: var(--vwr-title); width: 28px; height: 60px; border-radius: var(--vwr-radius-control); cursor: pointer; font-size: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;';
             leftBtn.addEventListener('click', () => {
                 currentPhotoIndex = Math.max(0, currentPhotoIndex - FILMSTRIP_WINDOW_SIZE);
                 loadPhoto(currentPhotos[currentPhotoIndex]);
@@ -539,9 +539,9 @@
             const thumb = document.createElement('img');
             thumb.src = p.thumbnail ? window.sanitizePath(p.thumbnail) : window.sanitizePath(p.path);
             thumb.loading = 'lazy';
-            thumb.style.cssText = 'width: 60px; height: 60px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 2px solid transparent; flex-shrink: 0; opacity: 0.65; transition: all 0.15s;';
+            thumb.style.cssText = 'width: 60px; height: 60px; object-fit: cover; border-radius: var(--vwr-radius-control); cursor: pointer; border: 2px solid transparent; flex-shrink: 0; opacity: 0.65; transition: all 0.15s;';
             if (idx === currentPhotoIndex) {
-                thumb.style.borderColor = 'var(--vault-accent)';
+                thumb.style.borderColor = 'var(--vwr-violet)';
                 thumb.style.opacity = '1';
                 thumb.style.transform = 'scale(1.05)';
             }
@@ -558,7 +558,7 @@
             const rightBtn = document.createElement('button');
             rightBtn.innerHTML = '›';
             rightBtn.title = `Next (${total - endIdx} more)`;
-            rightBtn.style.cssText = 'background: rgba(255,255,255,0.1); border: 1px solid var(--vault-border); color: #fff; width: 28px; height: 60px; border-radius: 4px; cursor: pointer; font-size: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;';
+            rightBtn.style.cssText = 'background: var(--vwr-raised); border: 1px solid var(--vwr-line); color: var(--vwr-title); width: 28px; height: 60px; border-radius: var(--vwr-radius-control); cursor: pointer; font-size: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;';
             rightBtn.addEventListener('click', () => {
                 currentPhotoIndex = Math.min(total - 1, currentPhotoIndex + FILMSTRIP_WINDOW_SIZE);
                 loadPhoto(currentPhotos[currentPhotoIndex]);
@@ -689,9 +689,9 @@
         dragStart = dragCur = null;
         document.querySelectorAll('.photo-tool:not(.pe-ai-action-btn), .photo-tool-bottom').forEach(btn => {
             const isActive = btn.dataset.tool === tool;
-            btn.style.background = isActive ? 'var(--vault-accent)' : 'transparent';
-            btn.style.color = isActive ? 'var(--vt-primary)' : 'var(--vault-text)';
-            btn.style.border = isActive ? 'none' : '1px solid var(--vault-border)';
+            btn.style.background = isActive ? 'var(--vwr-violet)' : 'transparent';
+            btn.style.color = isActive ? 'var(--vwr-on-violet)' : 'var(--vwr-text)';
+            btn.style.border = isActive ? 'none' : '1px solid var(--vwr-line)';
         });
 
         const panel = el('photo-editor-adjustments');
@@ -784,8 +784,8 @@
         function toggleFilter(btn, key) {
             pushHistory();
             state[key] = state[key] > 0 ? 0 : 1;
-            btn.style.background = state[key] > 0 ? 'var(--vault-accent)' : 'transparent';
-            btn.style.color = state[key] > 0 ? 'var(--vt-primary)' : 'var(--vault-text)';
+            btn.style.background = state[key] > 0 ? 'var(--vwr-violet)' : 'transparent';
+            btn.style.color = state[key] > 0 ? 'var(--vwr-on-violet)' : 'var(--vwr-text)';
             renderCanvas();
         }
 

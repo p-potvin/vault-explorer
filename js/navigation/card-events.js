@@ -19,16 +19,16 @@ function attachEnhancementOverlay(videoPath, initialLabel) {
 
     const spinner = document.createElement('div');
     spinner.className = 'spinner-small';
-    spinner.style.borderTopColor = '#e056fd';
+    spinner.style.borderTopColor = 'var(--vwr-violet)';
 
     const percent = document.createElement('div');
     percent.className = 'webm-percent';
-    percent.style.cssText = 'margin-top:4px; font-size:10px; color:#e056fd;';
+    percent.style.cssText = 'margin-top:4px; font-size:12px; color:var(--vwr-danger);';
     percent.textContent = '0%';
 
     const label = document.createElement('div');
     label.className = 'normalize-lbl';
-    label.style.cssText = 'font-size:8px; opacity:0.8; text-align:center; padding:0 4px; margin-top:2px;';
+    label.style.cssText = 'font-size:12px; opacity:0.8; text-align:center; padding:0 4px; margin-top:2px;';
     label.textContent = initialLabel;
 
     overlay.append(spinner, percent, label);
@@ -308,7 +308,7 @@ async function handleCardContextMenu(card, item, index) {
                 if (!overlay) {
                     overlay = document.createElement('div');
                     overlay.className = 'webm-loading-overlay';
-                    overlay.innerHTML = `<div class="spinner-small"></div><div class="webm-percent" style="margin-top:4px; font-size:10px;">Queue...</div>`;
+                    overlay.innerHTML = `<div class="spinner-small"></div><div class="webm-percent" style="margin-top:4px; font-size:12px;">Queue...</div>`;
                     const thumbCont = cardElement.querySelector('.thumbnail-container');
                     if (thumbCont) thumbCont.appendChild(overlay);
                 }

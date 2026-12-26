@@ -85,14 +85,14 @@ function initBenchmarkDashboard() {
     modeBtnNative.addEventListener('click', () => {
       forceSimulation = false;
       // High-contrast, very obvious active styles for Native GPU Strategy
-      modeBtnNative.style.background = 'var(--vault-console-elevated)';
-      modeBtnNative.style.color = 'var(--vault-gold)';
-      modeBtnNative.style.border = '1px solid var(--vault-gold)';
-      modeBtnNative.style.boxShadow = '0 0 10px rgba(245, 185, 41, 0.35)';
+      modeBtnNative.style.background = 'var(--vwr-hover)';
+      modeBtnNative.style.color = 'var(--vwr-violet)';
+      modeBtnNative.style.border = '1px solid var(--vwr-violet)';
+      modeBtnNative.style.boxShadow = 'none';
       modeBtnNative.style.fontWeight = 'bold';
       
       modeBtnSim.style.background = 'transparent';
-      modeBtnSim.style.color = 'var(--vault-console-text-secondary)';
+      modeBtnSim.style.color = 'var(--vwr-text)';
       modeBtnSim.style.border = '1px solid transparent';
       modeBtnSim.style.boxShadow = 'none';
       modeBtnSim.style.fontWeight = 'normal';
@@ -103,14 +103,14 @@ function initBenchmarkDashboard() {
     modeBtnSim.addEventListener('click', () => {
       forceSimulation = true;
       // High-contrast, very obvious active styles for Simulated Fallback Strategy
-      modeBtnSim.style.background = 'var(--vault-console-elevated)';
-      modeBtnSim.style.color = 'var(--vault-gold)';
-      modeBtnSim.style.border = '1px solid var(--vault-gold)';
-      modeBtnSim.style.boxShadow = '0 0 10px rgba(245, 185, 41, 0.35)';
+      modeBtnSim.style.background = 'var(--vwr-hover)';
+      modeBtnSim.style.color = 'var(--vwr-violet)';
+      modeBtnSim.style.border = '1px solid var(--vwr-violet)';
+      modeBtnSim.style.boxShadow = 'none';
       modeBtnSim.style.fontWeight = 'bold';
       
       modeBtnNative.style.background = 'transparent';
-      modeBtnNative.style.color = 'var(--vault-console-text-secondary)';
+      modeBtnNative.style.color = 'var(--vwr-text)';
       modeBtnNative.style.border = '1px solid transparent';
       modeBtnNative.style.boxShadow = 'none';
       modeBtnNative.style.fontWeight = 'normal';
@@ -130,7 +130,7 @@ function initBenchmarkDashboard() {
       
       // Reset Alerts indicators
       if (alertsLed) {
-        alertsLed.style.backgroundColor = 'rgba(255,255,255,0.15)';
+        alertsLed.style.backgroundColor = 'var(--vwr-hover)';
         alertsLed.style.boxShadow = 'none';
       }
       if (alertsVal) alertsVal.innerText = '0';
@@ -146,7 +146,7 @@ function initBenchmarkDashboard() {
       btnRunBenchmark.disabled = true;
       btnRunBenchmark.style.opacity = '0.6';
       statusInd.innerText = 'RUNNING';
-      statusInd.style.color = 'var(--vault-gold)';
+      statusInd.style.color = 'var(--vwr-violet)';
       
       consoleEl.innerHTML = '';
       
@@ -180,7 +180,7 @@ function initBenchmarkDashboard() {
         
         if (result.success) {
           statusInd.innerText = 'COMPLETED';
-          statusInd.style.color = '#10b981';
+          statusInd.style.color = 'var(--vwr-success)';
           
           consoleEl.innerHTML = '';
           const lines = result.output.split('\n');
@@ -210,8 +210,8 @@ function initBenchmarkDashboard() {
           // If native execution succeeded but was forced to simulate under-the-hood due to lack of CUDA, throw a soft warning alert!
           if (!forceSimulation && result.output.includes('SIMULATION FALLBACK')) {
             if (alertsLed) {
-              alertsLed.style.backgroundColor = 'var(--vault-signal-warning, #F0B94B)';
-              alertsLed.style.boxShadow = '0 0 6px var(--vault-signal-warning, #F0B94B)';
+              alertsLed.style.backgroundColor = 'var(--vwr-warning)';
+              alertsLed.style.boxShadow = '0 0 6px var(--vwr-warning)';
             }
             if (alertsVal) alertsVal.innerText = '1';
             if (ledWarning) ledWarning.style.opacity = '1';
@@ -220,10 +220,10 @@ function initBenchmarkDashboard() {
           showToast(window.currentLang === 'fr' ? 'Analyse comparative terminée' : 'Benchmark analysis completed', 'success');
         } else {
           statusInd.innerText = 'FAILED';
-          statusInd.style.color = '#ef4444';
+          statusInd.style.color = 'var(--vwr-danger)';
           const errDiv = document.createElement('div');
-          errDiv.style.color = '#ef4444';
-          errDiv.innerText = `❌ Error: ${result.error || 'ASR Subprocess failed'}`;
+          errDiv.style.color = 'var(--vwr-danger)';
+          errDiv.innerText = `Error: ${result.error || 'ASR Subprocess failed'}`;
           consoleEl.appendChild(errDiv);
           
           el('metric-init-time').innerText = 'ERR';
@@ -232,8 +232,8 @@ function initBenchmarkDashboard() {
           el('metric-vram').innerText = 'ERR';
           
           if (alertsLed) {
-            alertsLed.style.backgroundColor = 'var(--vault-signal-alert, #FF6B7A)';
-            alertsLed.style.boxShadow = '0 0 6px var(--vault-signal-alert, #FF6B7A)';
+            alertsLed.style.backgroundColor = 'var(--vwr-danger)';
+            alertsLed.style.boxShadow = '0 0 6px var(--vwr-danger)';
           }
           if (alertsVal) alertsVal.innerText = '1';
           if (ledDanger) ledDanger.style.opacity = '1';
@@ -243,11 +243,11 @@ function initBenchmarkDashboard() {
         btnRunBenchmark.disabled = false;
         btnRunBenchmark.style.opacity = '1.0';
         statusInd.innerText = 'FAILED';
-        statusInd.style.color = '#ef4444';
+        statusInd.style.color = 'var(--vwr-danger)';
         
         const errDiv = document.createElement('div');
-        errDiv.style.color = '#ef4444';
-        errDiv.innerText = `❌ Thread Panic: ${err.message}`;
+        errDiv.style.color = 'var(--vwr-danger)';
+        errDiv.innerText = `Thread Panic: ${err.message}`;
         consoleEl.appendChild(errDiv);
         
         el('metric-init-time').innerText = 'ERR';
@@ -256,8 +256,8 @@ function initBenchmarkDashboard() {
         el('metric-vram').innerText = 'ERR';
         
         if (alertsLed) {
-          alertsLed.style.backgroundColor = 'var(--vault-signal-alert, #FF6B7A)';
-          alertsLed.style.boxShadow = '0 0 6px var(--vault-signal-alert, #FF6B7A)';
+          alertsLed.style.backgroundColor = 'var(--vwr-danger)';
+          alertsLed.style.boxShadow = '0 0 6px var(--vwr-danger)';
         }
         if (alertsVal) alertsVal.innerText = '1';
         if (ledDanger) ledDanger.style.opacity = '1';

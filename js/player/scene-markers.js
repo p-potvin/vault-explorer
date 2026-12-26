@@ -226,14 +226,14 @@
             if (m.end != null && m.end > m.seconds) {
                 const band = document.createElement('div');
                 const w = Math.min(100 - pct, ((m.end - m.seconds) / dur) * 100);
-                band.style.cssText = `position:absolute; top:50%; height:6px; transform:translateY(-50%); left:${pct}%; width:${w}%; background:color-mix(in srgb, var(--vault-teal, #2dd4bf) 35%, transparent); border-radius:3px; pointer-events:none;`;
+                band.style.cssText = `position:absolute; top:50%; height:6px; transform:translateY(-50%); left:${pct}%; width:${w}%; background:color-mix(in srgb, var(--vwr-info) 35%, transparent); border-radius:var(--vwr-radius-control); pointer-events:none;`;
                 c.appendChild(band);
             }
             const tick = document.createElement('div');
             tick.className = 'scene-marker-tick';
             tick.dataset.id = m.id;
             tick.title = `${m.label || m.title || 'marker'} — ${fmtPrecise(m.seconds)}${m.frame != null ? ` (f ${m.frame})` : ''}\nClick: jump · Right-click: edit`;
-            tick.style.cssText = `position:absolute; top:50%; left:${pct}%; width:3px; height:14px; transform:translate(-50%,-50%); background:var(--vault-teal, #2dd4bf); border:1px solid rgba(0,0,0,0.55); border-radius:2px; cursor:pointer; pointer-events:auto; box-shadow:0 0 4px rgba(0,0,0,0.5);`;
+            tick.style.cssText = `position:absolute; top:50%; left:${pct}%; width:3px; height:14px; transform:translate(-50%,-50%); background:var(--vwr-info); border:1px solid var(--vwr-line-strong); border-radius:var(--vwr-radius-control); cursor:pointer; pointer-events:auto; box-shadow:0 0 4px rgba(0,0,0,0.5);`;
             tick.addEventListener('click', (e) => { e.stopPropagation(); goToMarker(m); });
             tick.addEventListener('dblclick', (e) => { e.stopPropagation(); openEditor(m.id); });
             tick.addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); openEditor(m.id); });
@@ -330,26 +330,26 @@
         st.id = 'scene-markers-style';
         st.textContent = `
 #marker-bar { position:absolute; left:50%; bottom:96px; transform:translateX(-50%); z-index:130; width:min(680px, 92vw);
-  background:var(--vault-card-bg); color:var(--vault-text); border:1px solid var(--vault-border); border-radius:10px;
-  box-shadow:0 14px 44px rgba(0,0,0,0.6); padding:10px 12px; font-family:var(--font-body); font-size:12px; }
+  background:var(--vwr-surface); color:var(--vwr-text); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-card);
+  box-shadow:var(--vwr-shadow); padding:10px 12px; font-family:var(--vwr-font-text); font-size:13px; }
 #marker-bar .mb-row { display:flex; gap:8px; align-items:center; }
-#marker-bar input { background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); border-radius:5px;
-  padding:7px 9px; font-size:13px; outline:none; }
-#marker-bar input:focus { border-color:var(--vault-accent); }
-#marker-bar #mb-time { width:118px; font-family:var(--font-mono); }
+#marker-bar input { background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control);
+  padding:7px 9px; font-size:14px; outline:none; }
+#marker-bar input:focus { border-color:var(--vwr-violet); }
+#marker-bar #mb-time { width:118px; font-family:var(--vwr-font-text); }
 #marker-bar #mb-label { flex:1; min-width:0; }
-#marker-bar .mb-frame { font-family:var(--font-mono); font-size:11px; color:var(--vault-slate); white-space:nowrap; min-width:118px; }
-#marker-bar .mb-frame.warn { color:#f59e0b; }
-#marker-bar button { padding:6px 12px; font-size:11px; }
-#marker-bar .mb-add { background:var(--vault-accent); color:var(--vt-primary); border-color:var(--vault-accent); }
-#marker-bar .mb-help { margin-top:6px; font-size:10.5px; color:var(--vault-slate); display:flex; justify-content:space-between; gap:10px; }
-#marker-bar .mb-flash { color:var(--vault-teal, #2dd4bf); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#marker-bar .mb-frame { font-family:var(--vwr-font-text); font-size:12px; color:var(--vwr-muted); white-space:nowrap; min-width:118px; }
+#marker-bar .mb-frame.warn { color:var(--vwr-violet); }
+#marker-bar button { padding:6px 12px; font-size:12px; }
+#marker-bar .mb-add { background:var(--ve-act); color:var(--vwr-on-violet); border-color:var(--vwr-violet); }
+#marker-bar .mb-help { margin-top:6px; font-size:12px; color:var(--vwr-muted); display:flex; justify-content:space-between; gap:10px; }
+#marker-bar .mb-flash { color:var(--vwr-info); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mb-suggest { position:absolute; bottom:calc(100% + 4px); left:0; right:0; max-height:260px; overflow-y:auto; display:none;
-  background:var(--vault-card-bg); border:1px solid var(--vault-border); border-radius:8px; box-shadow:0 12px 36px rgba(0,0,0,0.55); z-index:140; }
-.mb-sug { display:flex; justify-content:space-between; gap:10px; padding:6px 10px; cursor:pointer; color:var(--vault-text); font-size:12.5px; }
-.mb-sug.hi, .mb-sug:hover { background:color-mix(in srgb, var(--vault-accent) 22%, transparent); }
-.mb-sug-n { color:var(--vault-slate); font-size:11px; font-family:var(--font-mono); }
-.mb-create { color:var(--vault-accent); font-weight:600; border-top:1px solid var(--vault-border); }
+  background:var(--vwr-surface); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-card); box-shadow:var(--vwr-shadow); z-index:140; }
+.mb-sug { display:flex; justify-content:space-between; gap:10px; padding:6px 10px; cursor:pointer; color:var(--vwr-text); font-size:13px; }
+.mb-sug.hi, .mb-sug:hover { background:color-mix(in srgb, var(--vwr-violet) 22%, transparent); }
+.mb-sug-n { color:var(--vwr-muted); font-size:12px; font-family:var(--vwr-font-text); }
+.mb-create { color:var(--vwr-violet); font-weight:600; border-top:1px solid var(--vwr-line); }
 `;
         document.head.appendChild(st);
     }
@@ -372,7 +372,7 @@
                         <div class="mb-suggest" id="mb-suggest"></div>
                     </div>
                     <button class="mb-add" id="mb-add" title="Add marker (Enter)">Add</button>
-                    <button id="mb-close" title="Close (Esc)">✕</button>
+                    <button id="mb-close" title="Close (Esc)">×</button>
                 </div>
                 <div class="mb-help"><span class="mb-flash" id="mb-flash"></span>
                     <span>Enter add · Alt+←/→ frame · Alt+Shift+←/→ 1 s · Ctrl+Z undo · Esc close</span></div>`;
@@ -509,11 +509,11 @@
 
         const p = document.createElement('div');
         p.id = 'scene-marker-editor';
-        p.style.cssText = `position:absolute; bottom:28px; left:${pct}%; transform:translateX(-50%); z-index:120; width:280px; background:var(--vault-card-bg, #1a1a24); color:var(--vault-text); border:1px solid var(--vault-border); border-radius:8px; padding:12px; box-shadow:0 12px 40px rgba(0,0,0,0.6); font-family:var(--font-body); font-size:12px; display:flex; flex-direction:column; gap:8px; cursor:default;`;
-        const inputCss = 'width:100%; box-sizing:border-box; background:var(--vt-primary); color:var(--vault-text); border:1px solid var(--vault-border); border-radius:4px; padding:6px 8px; font-family:var(--font-body); font-size:12px; outline:none;';
-        const btnCss = 'padding:5px 10px; font-size:11px;';
+        p.style.cssText = `position:absolute; bottom:28px; left:${pct}%; transform:translateX(-50%); z-index:120; width:280px; background:var(--vwr-surface); color:var(--vwr-text); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-card); padding:12px; box-shadow:var(--vwr-shadow); font-family:var(--vwr-font-text); font-size:13px; display:flex; flex-direction:column; gap:8px; cursor:default;`;
+        const inputCss = 'width:100%; box-sizing:border-box; background:var(--vwr-bg); color:var(--vwr-text); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); padding:6px 8px; font-family:var(--vwr-font-text); font-size:13px; outline:none;';
+        const btnCss = 'padding:5px 10px; font-size:12px;';
         p.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; text-transform:uppercase; font-weight:700; color:var(--vault-slate);">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:600; color:var(--vwr-muted);">
                 <span>Marker · ${fmtPrecise(m.seconds)}${m.frame != null ? ` · f ${m.frame}` : ''}</span>
                 <span style="font-weight:400; text-transform:none;">${m.source && m.source !== 'vault-explorer' ? 'from ' + esc(m.source) : ''}</span>
             </div>
@@ -523,8 +523,8 @@
             <div style="display:flex; gap:6px; align-items:center;">
                 <button id="sme-here" style="${btnCss}" title="Move this marker to the frame on screen">Move here</button>
                 <span style="flex:1"></span>
-                <button id="sme-delete" style="${btnCss} color:#ef4444;">Delete</button>
-                <button id="sme-save" style="${btnCss} background:var(--vault-accent); color:var(--vt-primary); border-color:var(--vault-accent);">Save</button>
+                <button id="sme-delete" style="${btnCss} color:var(--vwr-danger);">Delete</button>
+                <button id="sme-save" style="${btnCss} background:var(--ve-act); color:var(--vwr-on-violet); border-color:var(--vwr-violet);">Save</button>
             </div>`;
         ['click', 'mousedown'].forEach(t => p.addEventListener(t, (e) => e.stopPropagation()));
         seek.appendChild(p);
