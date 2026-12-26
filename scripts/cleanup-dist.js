@@ -4,7 +4,6 @@ const { execFileSync } = require('child_process');
 
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
-const pkgPath = path.join(rootDir, 'package.json');
 
 function compareSemver(a, b) {
     const pa = String(a).split('.').map(Number);
@@ -27,9 +26,6 @@ function cleanupDist() {
         return { removedCount: 0, freedBytes: 0 };
     }
 
-    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-    const currentVersion = pkg.version;
-
     const files = fs.readdirSync(distDir);
     // Matches vault-explorer-setup-<version>.exe, .blockmap, .zip, etc.
     const versionRegex = /^vault-explorer(?:-setup)?-([0-9]+\.[0-9]+\.[0-9]+[a-zA-Z0-9.\-]*?)(?:\.exe)?\.(exe|blockmap|zip|7z|tar\.gz)$/i;
@@ -47,13 +43,8 @@ function cleanupDist() {
         }
     }
 
-    // Determine the version to keep: prefer package.json currentVersion if it has artifacts in dist/,
-    // otherwise fallback to the highest version found in dist/
-    let keepVersion = currentVersion;
-    if (!foundVersions.has(currentVersion) && foundVersions.size > 0) {
-        const sortedVersions = Array.from(foundVersions).sort(compareSemver);
-        keepVersion = sortedVersions[sortedVersions.length - 1];
-    }
+    // Keep the highest version: a build's third number can be past package.json's (build-installer.cjs)
+    const keepVersion = Array.from(foundVersions).sort(compareSemver).pop();
 
     console.log(`[cleanup-dist] Cleaning up previous versions in ${distDir} (keeping version: ${keepVersion})...`);
 

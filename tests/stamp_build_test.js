@@ -9,9 +9,10 @@ const infoPath = path.join(root, 'build-info.json');
 const pkg = fs.readFileSync(pkgPath, 'utf8');
 const had = fs.existsSync(infoPath) ? fs.readFileSync(infoPath, 'utf8') : null;
 try {
+    const version = require('../scripts/build-installer.cjs').buildVersion();
     const info = require('../scripts/stamp-build').stampBuild();
     assert.equal(fs.readFileSync(pkgPath, 'utf8'), pkg, 'package.json untouched');
-    assert.equal(info.version, JSON.parse(pkg).version);
+    assert.equal(info.version, version, 'the version the build gets');
     assert.deepEqual(JSON.parse(fs.readFileSync(infoPath, 'utf8')), info);
     assert.equal(JSON.parse(pkg).scripts.predist, 'node scripts/stamp-build.js');
     console.log('✓ [PASS] a build stamps build-info.json and leaves package.json alone');
