@@ -1,6 +1,6 @@
 # vault-explorer — state
 Owner: agents
-Last updated: Thu, 24 Dec 2026 18:15 (Claude Opus 5.6, laptop)
+Last updated: Sat, 26 Dec 2026 04:18 (Claude Opus 5.6: signed installer, 4.6.3)
 
 ## Mandate
 The Windows desktop file manager and video player for the local media vault. Music lives in vault-music,
@@ -8,9 +8,11 @@ streaming in vault-streaming, the photo library in vault-photos. michael, Sat 12
 dead code: that also includes the old music tab and what is now vault-streaming, if any of that code remains".
 
 ## Live now
-- Version 4.6.2 (the pause icon is closed, without the gap of the shared set). Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
+- Version 4.6.3 (signed installer). 4.6.2 (the pause icon is closed, without the gap of the shared set). Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
   `dist\win-unpacked\vault-explorer.exe`, so an update is live after `git pull` and `npm run dist` there, with the app
-  closed. The build stamps `build-info.json` and never edits `package.json`: versions change in pull requests.
+  closed. The build stamps `build-info.json` and never edits `package.json`: versions change in pull requests, and
+  building one again takes the next third number. The installer is signed as "VaultWares" and replaces the ones before it
+  (`scripts/build-installer.cjs`, the same file in every VaultWares Electron app).
 - Taste: two minutes after the start, then every 30 minutes when something was played or marked, the app builds two
   Taste Profiles from `vault-explorer-taste.db` and PUTs them to vault-raggae on loopback:
   `vault-explorer/default` (everything, private) and `vault-explorer/general` (certain films and episodes only, under

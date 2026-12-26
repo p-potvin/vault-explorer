@@ -39,7 +39,8 @@ const testSuites = [
     { name: 'Packaged PowerShell, Titlebar Zoom & PiP Icons Regression', script: 'tests/packaged_pwsh_titlebar_pip_test.js' },
     { name: 'Folder Scroll Memory (Session-Only) Regression', script: 'tests/folder_scroll_memory_test.js' },
     { name: 'Build Stamp Leaves package.json Alone', script: 'tests/stamp_build_test.js' },
-    { name: 'Dist Cleanup & Artifact Management', script: 'tests/cleanup_dist_test.js' }
+    { name: 'Dist Cleanup & Artifact Management', script: 'tests/cleanup_dist_test.js' },
+    { name: 'Installer Versions & Clean-up', script: 'tests/installer_test.js' }
 ];
 
 console.log('===============================================================');
