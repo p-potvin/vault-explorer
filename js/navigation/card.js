@@ -89,7 +89,7 @@ function createCardElement(item, index) {
         const noteIcon = window.icons ? window.icons.musicNote('audio-note-icon', 'width:52px;height:52px;stroke:var(--vwr-violet);stroke-width:1.2;') : '';
         thumbHtml = `${noteIcon}<div class="audio-waveform">${bars}</div>`;
     } else {
-        const thumbSrc = item.isStreaming ? item.thumbnail : (window.sanitizePath(item.thumbnail) || 'data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="%23110c1e"/><text x="50%" y="50%" fill="%238a7fa8" font-family="sans-serif" font-size="14" text-anchor="middle">No picture</text></svg>');
+        const thumbSrc = item.isStreaming ? item.thumbnail : (window.sanitizePath(item.thumbnail) || 'data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><text x="50%" y="50%" fill="%238a8a96" font-family="sans-serif" font-size="14" text-anchor="middle">No picture</text></svg>');
         const durationStr = (item.duration && item.duration > 0) ? window.formatDuration(item.duration) : '';
         thumbHtml = `<img class="thumbnail" loading="lazy" decoding="async" src='${thumbSrc}' alt="${window.escapeHtml(item.name)} thumbnail">
                   <div class="duration-badge" style="display: ${durationStr ? 'block' : 'none'};">${durationStr}</div>`;
@@ -105,7 +105,7 @@ function createCardElement(item, index) {
         const extLabel = item.isStreaming ? 'STREAM' : (item.ext ? item.ext.toUpperCase().substring(1) : 'FILE');
         const sizeStr = item.size ? window.formatBytes(item.size) : '';
         metaLineHtml = `<div style="font-size:12px; color:var(--vwr-muted); margin-top:2px; display:flex; gap:6px; align-items:center;">
-         <span style="font-weight:600; color:var(--vwr-violet);">${extLabel}</span>
+         <span style="font-weight:600; color:var(--vwr-text);">${extLabel}</span>
          ${sizeStr ? `<span>•</span><span>${sizeStr}</span>` : ''}
       </div>`;
     }

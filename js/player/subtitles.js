@@ -253,7 +253,7 @@ function showAsrContextMenu(anchorEl, defaultLangs) {
         `;
 
         const title = document.createElement('div');
-        title.style.cssText = 'font-size:12px; font-weight:600; color:var(--vwr-violet); padding-bottom:6px; border-bottom:1px solid var(--vwr-line); user-select:none;';
+        title.style.cssText = 'font-size:12px; font-weight:600; color:var(--vwr-title); padding-bottom:6px; border-bottom:1px solid var(--vwr-line); user-select:none;';
         title.textContent = t.asrGenerateSubtitles || 'Generate Subtitles';
         menu.appendChild(title);
 

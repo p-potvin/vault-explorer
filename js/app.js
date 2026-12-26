@@ -43,6 +43,7 @@ function setLanguage(lang) {
     if (sHeader) sHeader.innerText = window.translations[lang].settings;
     if (el('glob-exclusions-label')) el('glob-exclusions-label').innerText = window.translations[lang].globExclusionsLabel;
     if (el('settings-btn-save')) el('settings-btn-save').innerText = window.translations[lang].save;
+    if (el('label-look')) el('label-look').innerText = window.translations[lang].look;
     if (el('label-mute-previews')) el('label-mute-previews').innerText = window.translations[lang].mutePreviews;
     if (el('label-single-instance')) el('label-single-instance').innerText = window.translations[lang].singleInstance;
     if (el('label-playback-sort')) el('label-playback-sort').innerText = window.translations[lang].playbackSort;
@@ -246,8 +247,6 @@ async function initApp() {
             getSettings: async () => ({ folders: [], theme: 'golden-slate', lang: 'en' }),
             getLaunchIntent: async () => null,
             saveSettings: async (s) => console.log('Mock Save Settings:', s),
-            getTheme: async () => ({ success: true, theme: 'golden-slate' }),
-            setTheme: async (t) => ({ success: true }),
             findSubtitles: async (p) => [],
             onWebmProgress: (cb) => { },
             onNormalizeProgress: (cb) => { },
@@ -294,6 +293,8 @@ async function initApp() {
         window.scrollPositions = {};
         window.renderedCounts = {};
     }
+
+    window.applyLook(window.appSettings.look);
 
     const subSize = window.appSettings.subFontSize || '20px';
     document.documentElement.style.setProperty('--sub-font-size', subSize);

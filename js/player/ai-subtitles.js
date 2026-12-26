@@ -134,7 +134,7 @@
                 header.style.cssText = 'display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--vwr-line); padding-bottom:8px;';
 
                 const title = document.createElement('div');
-                title.style.cssText = 'font-size:13px; font-weight:600; color:var(--vwr-violet); display:flex; align-items:center; gap:6px;';
+                title.style.cssText = 'font-size:13px; font-weight:600; color:var(--vwr-title); display:flex; align-items:center; gap:6px;';
                 title.innerHTML = `
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px; flex-shrink:0;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     <span>${modalTitle}</span>

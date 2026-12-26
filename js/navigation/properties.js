@@ -12,7 +12,7 @@ async function showPropertiesDialog(item) {
         modal.style.cssText = 'display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:var(--vwr-scrim); z-index:10005; align-items:center; justify-content:center; font-family:var(--vwr-font-text); backdrop-filter:blur(4px);';
         modal.innerHTML = `
             <div style="background:var(--vwr-surface); border:1px solid var(--vwr-line); border-radius:var(--vwr-radius-control); width:420px; padding:24px; box-shadow:var(--vwr-shadow); color:var(--vwr-text);">
-                <h3 style="font-family:var(--vwr-font-text); font-size:13px; font-weight:600; color:var(--vwr-violet); margin:0 0 16px 0; border-bottom:1px solid var(--vwr-line); padding-bottom:8px;">File Properties</h3>
+                <h3 style="font-family:var(--vwr-font-text); font-size:13px; font-weight:600; color:var(--vwr-title); margin:0 0 16px 0; border-bottom:1px solid var(--vwr-line); padding-bottom:8px;">File Properties</h3>
                 <div id="properties-details" style="font-size:13px; display:flex; flex-direction:column; gap:8px; font-family:var(--vwr-font-text); max-height:70vh; overflow-y:auto; overflow-wrap:anywhere; padding-right:8px;"></div>
                 <div style="display:flex; justify-content:flex-end; margin-top:20px;">
                     <button id="close-properties" style="background:var(--vwr-raised); border:1px solid var(--vwr-line); color:var(--vwr-text); padding:6px 12px; border-radius:var(--vwr-radius-control); font-size:12px; font-weight:600; cursor:pointer;">Close</button>
@@ -43,7 +43,7 @@ async function showPropertiesDialog(item) {
     if (rg && (rg.vwId || rg.scene || (rg.identities && rg.identities.length))) {
         const esc = window.escapeHtml;
         rows += `<div style="height:1px; background:var(--vwr-line); margin:8px 0;"></div>
-            <div style="color:var(--vwr-violet); font-weight:600; margin-bottom:4px;">Media Index (vault-raggae)</div>`;
+            <div style="color:var(--vwr-title); font-weight:600; margin-bottom:4px;">Media Index (vault-raggae)</div>`;
         if (rg.vwId) rows += `<div><strong>ID:</strong> <span style="font-family:var(--vwr-font-text);">${esc(rg.vwId)}</span></div>`;
         for (const [type, value] of Object.entries(rg.fingerprints || {})) {
             rows += `<div><strong>${esc(type)}:</strong> <span style="font-family:var(--vwr-font-text);">${esc(String(value))}</span></div>`;
@@ -122,7 +122,7 @@ window.showLanguageModal = function (title, allowMultiple = true, selectedLangua
             margin: 0 0 16px 0;
             font-size: 15px;
             font-weight: 600;
-            color: var(--vwr-violet);
+            color: var(--vwr-title);
             border-bottom: 1px solid var(--vwr-line);
             padding-bottom: 10px;
         `;
@@ -258,7 +258,7 @@ window.showVideoEnhancementDialog = function (item) {
 
         const header = document.createElement('h3');
         header.style = `
-            margin: 0 0 16px 0; font-size: 15px; font-weight: 600; color: var(--vwr-violet);
+            margin: 0 0 16px 0; font-size: 15px; font-weight: 600; color: var(--vwr-title);
             display: flex; align-items: center; gap: 8px;
             border-bottom: 1px solid var(--vwr-line); padding-bottom: 10px;
         `;

@@ -34,6 +34,7 @@ window.translationsEn = {
   settings: "Settings",
   globExclusionsLabel: "Glob Exclusions (comma-separated):",
   save: "Save",
+  look: "Look:",
   mutePreviews: "Mute Hover Previews:",
   playbackSort: "Playback Folder Order:",
   playbackSortModifiedDesc: "Date Modified (Newest First)",

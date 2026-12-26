@@ -21,8 +21,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
   getSettings: () => ipcRenderer.invoke('get-settings'),
   getLaunchIntent: () => ipcRenderer.invoke('get-launch-intent'),
   saveSettings: (s) => ipcRenderer.invoke('save-settings', s),
-  getTheme: () => ipcRenderer.invoke('get-theme'),
-  setTheme: (t) => ipcRenderer.invoke('set-theme', t),
   setWindowFullScreen: (on) => ipcRenderer.invoke('set-window-fullscreen', !!on),
   scheduleIdlePreviews: (items, options = {}) => ipcRenderer.invoke('schedule-idle-previews', items, options),
   generateIdlePreviewBatch: (items) => ipcRenderer.invoke('generate-idle-preview-batch', items),

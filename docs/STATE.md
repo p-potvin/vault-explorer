@@ -1,6 +1,6 @@
 # vault-explorer — state
 Owner: agents
-Last updated: Sat, 26 Dec 2026 12:53 (Claude Opus 5.6: VaultWares Redesign, 4.7.0)
+Last updated: Sat, 26 Dec 2026 13:35 (Claude Opus 5.6: vaultnoir light look, 4.8.0)
 
 ## Mandate
 The Windows desktop file manager and video player for the local media vault. Music lives in vault-music,
@@ -8,7 +8,8 @@ streaming in vault-streaming, the photo library in vault-photos. michael, Sat 12
 dead code: that also includes the old music tab and what is now vault-streaming, if any of that code remains".
 
 ## Live now
-- Version 4.7.0: the look is the VaultWares Redesign, always dark; the 14 old themes and the hidden theme setting are
+- Version 4.8.0: Settings > Look adds vaultnoir's light theme next to the Redesign (dark, the default).
+  4.7.0: the look is the VaultWares Redesign; the 14 old themes and the hidden theme setting are
   gone (see `DESIGN.md`). 4.6.3 (signed installer). 4.6.2 (the pause icon is closed, without the gap of the shared set). Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens
   `dist\win-unpacked\vault-explorer.exe`, so an update is live after `git pull` and `npm run dist` there, with the app
   closed. The build stamps `build-info.json` and never edits `package.json`: versions change in pull requests, and

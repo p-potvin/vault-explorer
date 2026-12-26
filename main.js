@@ -43,6 +43,13 @@ function loadSettings() {
     return settings;
 }
 
+// The window's own buttons take the ground and the text of the look chosen in Settings.
+function windowButtons(look) {
+    return look === 'vaultnoir'
+        ? { color: '#f4f5f7', symbolColor: '#111318', height: 35 }
+        : { color: '#181227', symbolColor: '#ede6fb', height: 35 };
+}
+
 function readSettingsFile() {
     const settingsPath = getSettingsPath();
     try {
@@ -336,6 +343,7 @@ function createTray() {
 function createWindow() {
     // A test run is never shown: it neither covers the screen nor takes the focus from whoever is working there.
     const testRun = process.env.VAULT_EXPLORER_E2E === '1';
+    const look = loadSettings().look || 'redesign';
     mainWindow = new BrowserWindow({
         width: testRun ? 1600 : 1200, height: testRun ? 900 : 800,
         show: !testRun,
@@ -351,7 +359,7 @@ function createWindow() {
         title: buildLabel,
         autoHideMenuBar: true,
         titleBarStyle: 'hidden',
-        titleBarOverlay: { color: '#181227', symbolColor: '#ede6fb', height: 35 } // the Redesign's ground and text
+        titleBarOverlay: windowButtons(look)
     });
     if (!testRun) mainWindow.maximize();
 
@@ -424,7 +432,7 @@ function createWindow() {
         }
     );
 
-    mainWindow.loadFile('index.html');
+    mainWindow.loadFile('index.html', { query: { look } }); // js/look.js reads it before the first paint
 
     mainWindow.once('ready-to-show', () => {
         updateThumbarButtons(false);
@@ -810,7 +818,11 @@ const { registerSubtitlesIpc } = require('./src/ipc/subtitles.ipc');
 
 registerFilesIpc(ipcMain, mainWindow);
 registerFolderIpc(ipcMain, mainWindow);
-registerSystemIpc(ipcMain, getSettingsPath(), loadSettings, saveSettings);
+registerSystemIpc(ipcMain, getSettingsPath(), loadSettings, async (settings) => {
+    const saved = await saveSettings(settings);
+    if (saved && settings && mainWindow && !mainWindow.isDestroyed()) mainWindow.setTitleBarOverlay(windowButtons(settings.look));
+    return saved;
+});
 registerMediaIpc(ipcMain);
 registerCryptoIpc(ipcMain);
 registerSubtitlesIpc(ipcMain, loadSettings);
