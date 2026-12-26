@@ -242,14 +242,14 @@
             card.tabIndex = 0;
             card.style.cursor = 'pointer';
 
-            const countBadge = playlist.itemCount > 0 ? `${playlist.itemCount} STREAMS` : 'M3U PLAYLIST';
+            const countBadge = playlist.itemCount > 0 ? `${playlist.itemCount} streams` : 'M3U playlist';
 
             card.innerHTML = `
-                <div class="thumbnail-container" style="position:relative; width:100%; aspect-ratio:16/9; background:linear-gradient(135deg, var(--vwr-violet-soft), var(--vwr-violet-soft)); display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:var(--vwr-radius-control); border:1px solid var(--vwr-line); overflow:hidden;">
-                    <div style="width:48px; height:48px; border-radius:50%; background:var(--vwr-sunken); border:1px solid var(--vwr-violet); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(0,0,0,0.3); transition:all 0.2s ease;">
+                <div class="thumbnail-container" style="position:relative; width:100%; aspect-ratio:16/9; background:linear-gradient(160deg, var(--vwr-sunken), var(--vwr-raised)); display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:var(--vwr-radius-control); border:1px solid var(--vwr-line); overflow:hidden;">
+                    <div style="width:48px; height:48px; border-radius:50%; background:var(--vwr-sunken); border:1px solid var(--vwr-violet); display:flex; align-items:center; justify-content:center; transition:all 0.2s ease;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; color:var(--vwr-violet); margin-left:2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                     </div>
-                    <div class="duration-badge" style="display:block; position:absolute; bottom:8px; right:8px; background:var(--vwr-media-scrim); border:1px solid var(--vwr-line); color:var(--vwr-violet); font-family:var(--vwr-font-text); font-size:12px; font-weight:600; padding:2px 6px; border-radius:var(--vwr-radius-control);">
+                    <div class="duration-badge" style="display:block; position:absolute; bottom:8px; right:8px; background:var(--vwr-media-scrim); border:1px solid var(--vwr-line); color:var(--vwr-on-media); font-family:var(--vwr-font-text); font-size:12px; font-weight:600; padding:2px 6px; border-radius:var(--vwr-radius-control);">
                         ${window.escapeHtml(countBadge)}
                     </div>
                 </div>

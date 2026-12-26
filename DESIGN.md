@@ -61,7 +61,8 @@
 
 ## Design principles
 
-- **One dark ground:** the old themes and the Warm mode are gone (4.7.0).
+- **Two looks, one set of names:** Settings > Look switches between the VaultWares Redesign (dark, the default) and
+  vaultnoir's light theme (4.8.0). Both give values to the same `--vwr-*` names, so a screen never asks which one is on.
 - **Cards are the atomic unit:** File cards, streaming cards, and album art all share the same 8px radius, border and hover. Consistency here reduces cognitive load across tabs.
 - **Hover effects are tab-specific:** Files and Debrids each have their own hover affordance.
 - **Progressive disclosure for power:** Basic users see a clean grid. Power users discover keyboard shortcuts, context menus, clip export, and hardware AI workflows.
@@ -69,8 +70,10 @@
 
 ## Visual language
 
-The look is the **VaultWares Redesign**: `vaultwares-themes/vaultwares-redesign/` (its README has the rules). The app
-is always dark; the light "paper" ground of that system is for documents and is not offered here.
+The look is the **VaultWares Redesign**: `vaultwares-themes/vaultwares-redesign/` (its README has the rules). The other
+look is vaultnoir's light theme: `node scripts/gen-look.js` writes `css/look-vaultnoir.css` from its tokens, never edit
+it by hand. What lies over a video or a picture stays dark in both. The accent is for what can be clicked or is chosen,
+never for titles or labels: in vaultnoir it is red, and reads as an error there.
 
 - **Color:** only `--vwr-*` tokens, never a raw hex. Violet acts (buttons, the chosen tab, selection), gold signs
   (favorites, in the library). A filled button is `--ve-act`, orchid to blue, always with `--vwr-on-violet` text.

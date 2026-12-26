@@ -3,13 +3,14 @@ window.initSettingsListeners = function initSettingsListeners() {
 
     const grid = document.querySelector('.settings-panel-grid');
     const sectionForControl = {
-        general: ['pill-tag-input-glob', 'settings-default-folder', 'settings-default-lang', 'settings-minimize-to-tray', 'settings-single-instance', 'settings-dev-mode'],
+        general: ['pill-tag-input-glob', 'settings-default-folder', 'settings-look', 'settings-default-lang', 'settings-minimize-to-tray', 'settings-single-instance', 'settings-dev-mode'],
         playback: ['settings-default-sub-lang', 'settings-sub-font-size', 'settings-playback-sort', 'settings-remember-position', 'settings-mute-previews'],
         library: ['settings-default-home-tab', 'settings-default-folder-debrids'],
         ai: ['settings-vsr-quality', 'settings-vsr-scale', 'settings-vsr-bitrate', 'settings-vsr-chroma', 'settings-ai-separator'],
     };
     let activeSettingsSection = 'general';
     const closeSettings = () => {
+        window.applyLook(window.appSettings.look); // a look tried and not saved goes back
         el('settings-panel').style.display = 'none';
         const backdrop = el('settings-backdrop');
         if (backdrop) backdrop.style.display = 'none';
@@ -83,6 +84,7 @@ window.initSettingsListeners = function initSettingsListeners() {
                 showSettingsSection(activeSettingsSection);
                 pillTagLoad(window.appSettings.globExclusions || []);
                 el('settings-default-folder').value = window.appSettings.defaultFolder || '';
+                el('settings-look').value = window.appSettings.look || window.LOOKS[0];
                 el('settings-default-lang').value = window.appSettings.defaultLang || 'en';
                 el('settings-default-sub-lang').value = window.appSettings.defaultSubLang || 'original';
                 el('settings-sub-font-size').value = window.appSettings.subFontSize || '20px';
@@ -145,6 +147,8 @@ window.initSettingsListeners = function initSettingsListeners() {
     });
 
 
+    el('settings-look')?.addEventListener('change', (e) => window.applyLook(e.target.value));
+
     const btnSave = el('settings-btn-save');
     if (btnSave) {
         btnSave.addEventListener('click', async () => {
@@ -169,6 +173,7 @@ window.initSettingsListeners = function initSettingsListeners() {
             draft.defaultLang = chosenLang;
             draft.lang = chosenLang;
             if (typeof window.setLanguage === 'function') window.setLanguage(chosenLang);
+            draft.look = el('settings-look').value;
             draft.defaultSubLang = el('settings-default-sub-lang').value;
             draft.playbackSort = el('settings-playback-sort').value;
 

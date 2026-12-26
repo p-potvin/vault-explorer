@@ -1,6 +1,8 @@
 /* The look is the VaultWares Redesign (vaultwares-themes/vaultwares-redesign): fonts, colours, sizes, motion.
-   Colours come from its --vwr-* tokens only; what is the app's own is named --ve-* here. The app is always dark. */
+   Colours come from its --vwr-* tokens only; what is the app's own is named --ve-* here.
+   The other look, vaultnoir's light theme, gives the same names other values: css/look-vaultnoir.css. */
 @import url("vaultwares-themes/vaultwares-redesign/redesign.css");
+@import url("css/look-vaultnoir.css");
 
 :root {
   /* a filled button, the chosen part of a switch: orchid to blue, always with --vwr-on-violet text */
@@ -11,6 +13,8 @@
   --ve-wave-2: var(--vwr-violet);
   --ve-wave-3: var(--vwr-violet-to);
   --ve-wave-4: var(--vwr-info);
+  --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23160e26' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+  --ve-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c6bae8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   --titlebar-height: max(36px, env(titlebar-area-height, 36px));
 }
 
@@ -41,14 +45,14 @@ input[type="checkbox"]:not(.file-checkbox) {
   margin: 0;
   flex: none;
   border: 1px solid var(--vwr-line-strong);
-  border-radius: var(--vwr-radius-control);
+  border-radius: 4px;
   background: var(--vwr-sunken);
   cursor: pointer;
 }
 
 input[type="checkbox"]:not(.file-checkbox):checked {
   border-color: transparent;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23160e26' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E") center / 14px no-repeat, var(--ve-act);
+  background: var(--ve-check) center / 14px no-repeat, var(--ve-act);
 }
 
 input[type="range"] { accent-color: var(--vwr-violet); }
@@ -99,7 +103,6 @@ body {
   height: 100vh;
   overflow: hidden;
   user-select: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .titlebar {
@@ -147,7 +150,7 @@ select {
   appearance: none;
   -webkit-appearance: none;
   padding-right: 24px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c6bae8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: var(--ve-chevron);
   background-repeat: no-repeat;
   background-position: right 8px center;
   background-size: 12px;
@@ -1486,15 +1489,15 @@ body.titlebar-hovered #video-modal #player-topbar {
 }
 
 .pill-tag-container:focus-within {
-  border-color: var(--vwr-violet);
+  border-color: var(--vwr-line-strong);
 }
 
 .pill-tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: var(--vwr-warning-soft);
-  border: 1px solid var(--vwr-violet);
+  background: var(--vwr-raised);
+  border: 1px solid var(--vwr-line);
   color: var(--vwr-text);
   border-radius: 100px;
   padding: 2px 8px 2px 10px;

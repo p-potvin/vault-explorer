@@ -577,7 +577,7 @@ function showClipToolbar() {
     label.style.cssText = `
         font-size: 12px;
         font-weight: 600;
-        color: var(--vwr-violet);
+        color: var(--vwr-title);
         display: flex;
         align-items: center;
         gap: 6px;
@@ -780,7 +780,7 @@ function showClipEditingDialog(clipData) {
     headerTitle.style.cssText = `
         font-family: var(--vwr-font-text);
         font-size: 13px;
-        color: var(--vwr-violet);
+        color: var(--vwr-title);
         font-weight: bold;
         display: flex;
         align-items: center;
@@ -1228,7 +1228,7 @@ function showClipExportDialog(clipData) {
     headerTitle.style.cssText = `
         font-family: var(--vwr-font-text);
         font-size: 13px;
-        color: var(--vwr-violet);
+        color: var(--vwr-title);
         font-weight: bold;
         display: flex;
         align-items: center;
@@ -1616,7 +1616,7 @@ function showShareDialogUI(clipData, format, quality) {
     headerTitle.style.cssText = `
         font-family: var(--vwr-font-text);
         font-size: 13px;
-        color: var(--vwr-violet);
+        color: var(--vwr-title);
         font-weight: bold;
         display: flex;
         align-items: center;
@@ -1846,7 +1846,7 @@ function showPublishDialogUI(clipData, format, quality) {
     headerTitle.style.cssText = `
         font-family: var(--vwr-font-text);
         font-size: 13px;
-        color: var(--vwr-violet);
+        color: var(--vwr-title);
         font-weight: bold;
         display: flex;
         align-items: center;

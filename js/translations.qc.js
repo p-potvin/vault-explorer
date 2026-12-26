@@ -34,6 +34,7 @@ window.translationsQc = {
   settings: "Paramètres",
   globExclusionsLabel: "Exclusions Glob (séparées par des virgules) :",
   save: "Enregistrer",
+  look: "Apparence :",
   mutePreviews: "Couper le son des previews :",
   playbackSort: "Ordre du dossier de lecture :",
   playbackSortModifiedDesc: "Date de modification (plus récent d'abord)",
