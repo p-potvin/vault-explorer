@@ -11,6 +11,8 @@ import argparse
 import re
 import sys
 
+from vw_media.safe_write import replacing
+
 MAX_GROUP_CHARS = 3000
 SEP = "\n@@@\n"
 
@@ -189,7 +191,7 @@ def main():
         normalized_lang = 'fr' if lang.lower() in ('qc', 'ca-fr') else lang
         out = translate_srt(cues, normalized_lang, args.source, args.per_cue)
         dest = f"{base}.{lang}.srt"
-        with open(dest, "w", encoding="utf-8") as f:
+        with replacing(dest) as f:
             f.write(render_srt(out))
         print(f"    wrote {dest} ({len(out)} cues)")
     return 0

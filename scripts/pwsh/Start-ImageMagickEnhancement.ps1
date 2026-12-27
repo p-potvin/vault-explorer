@@ -34,7 +34,7 @@ $FilterScript = {
     $Extensions -contains $ext
 }
 
-$Files = Get-ChildItem -Path $Folder -Recurse -File | Where-Object $FilterScript | Sort-Object LastWriteTime -Descending
+$Files = Get-ChildItem -Path $Folder -Recurse -File -Force | Where-Object FullName -NotMatch '\\(\$RECYCLE\.BIN|System Volume Information)\\' | Where-Object $FilterScript | Sort-Object LastWriteTime -Descending
 Write-Host "Found $($Files.Count) image file(s) to process (newest first)." -ForegroundColor Gray
 
 $Processed = 0
@@ -44,6 +44,8 @@ foreach ($File in $Files) {
     $ThumbsDir = Join-Path $File.DirectoryName '.thumbs'
     $OpLabel = $Operation
     $OutputPath = Join-Path $ThumbsDir "$($File.BaseName)_$OpLabel$($File.Extension)"
+    # the output may exist and be hidden, which the tool cannot open: it writes here, then this replaces it
+    $TempPath = Join-Path $ThumbsDir "$($File.BaseName).tmp_$PID$($File.Extension)"
 
     if ($SkipExisting -and (Test-Path $OutputPath)) {
         Write-Host "[SKIP] $($File.FullName) -> output already exists" -ForegroundColor DarkGray
@@ -59,10 +61,10 @@ foreach ($File in $Files) {
     Write-Host "[$Processed/$($Files.Count)] $($File.FullName) -> $OutputPath" -ForegroundColor Cyan
 
     $ArgsList = if ($Operation -eq "denoise") {
-        @($File.FullName, "-median", "3", $OutputPath)
+        @($File.FullName, "-median", "3", $TempPath)
     }
     else {
-        @($File.FullName, "-edge", "1", $OutputPath)
+        @($File.FullName, "-edge", "1", $TempPath)
     }
 
     try {
@@ -70,6 +72,7 @@ foreach ($File in $Files) {
         if ($LASTEXITCODE -ne 0) {
             Write-Warning "magick exited with code $LASTEXITCODE for $($File.FullName)"
         }
+        if (Test-Path -LiteralPath $TempPath) { Move-Item -LiteralPath $TempPath -Destination $OutputPath -Force }
     }
     catch {
         Write-Error "Failed to process $($File.FullName): $_"

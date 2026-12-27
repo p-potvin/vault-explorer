@@ -7,6 +7,8 @@ directory from being copied into the other repos as-is.
 
 import os
 
+from .safe_write import replacing
+
 # `qc` is a user-facing label only. Every code written to a filename, a sidecar
 # or a backend request must be the ISO code.
 _FRENCH_ALIASES = {'qc', 'fr-ca', 'ca-fr'}
@@ -40,7 +42,7 @@ def format_timestamp(seconds):
 def write_srt(output_path, segments):
     """Write *segments* (dicts with start/end/text) as an SRT file."""
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
-    with open(output_path, 'w', encoding='utf-8') as fh:
+    with replacing(output_path) as fh:
         index = 0
         for seg in segments:
             text = str(seg.get('text', '')).strip()

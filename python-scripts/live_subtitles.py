@@ -81,6 +81,8 @@ class SrtWriter(threading.Thread):
 
     def run(self):
         try:
+            if os.path.exists(self.srt_path):          # a hidden file cannot be opened with "w"
+                os.remove(self.srt_path)
             self._fh = open(self.srt_path, "w", encoding="utf-8")
         except Exception as e:
             emit("LIVE_STATUS", {"status": "warn", "message": f"SRT open failed: {e}"})

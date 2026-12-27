@@ -16,6 +16,8 @@ import argparse
 import json
 import sys
 
+from vw_media.safe_write import replacing
+
 SR = 16000
 
 
@@ -92,7 +94,7 @@ def main():
         return 1
 
     cues = build(words, args.gap, args.max_chars, args.max_dur, args.width)
-    with open(args.out, "w", encoding="utf-8") as f:
+    with replacing(args.out) as f:
         for i, (start, end, text) in enumerate(cues, 1):
             f.write(f"{i}\n{ts(start)} --> {ts(end)}\n{text}\n\n")
     print(f"    {len(cues)} cues -> {args.out}")
