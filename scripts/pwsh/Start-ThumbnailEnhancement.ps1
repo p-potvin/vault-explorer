@@ -29,7 +29,7 @@ $FilterScript = {
     $Extensions -contains $ext
 }
 
-$Files = Get-ChildItem -Path $Folder -Recurse -File | Where-Object $FilterScript | Sort-Object LastWriteTime -Descending
+$Files = Get-ChildItem -Path $Folder -Recurse -File -Force | Where-Object FullName -NotMatch '\\(\$RECYCLE\.BIN|System Volume Information)\\' | Where-Object $FilterScript | Sort-Object LastWriteTime -Descending
 Write-Host "Found $($Files.Count) image file(s) to process (newest first)." -ForegroundColor Gray
 
 $Processed = 0
@@ -38,6 +38,8 @@ $Skipped = 0
 foreach ($File in $Files) {
     $ThumbsDir = Join-Path $File.DirectoryName '.thumbs'
     $OutputPath = Join-Path $ThumbsDir "$($File.BaseName)_enhanced.jpg"
+    # the output may exist and be hidden, which the tool cannot open: it writes here, then this replaces it
+    $TempPath = Join-Path $ThumbsDir "$($File.BaseName).tmp_$PID.jpg"
 
     if ($SkipExisting -and (Test-Path $OutputPath)) {
         Write-Host "[SKIP] $($File.FullName) -> output already exists" -ForegroundColor DarkGray
@@ -58,7 +60,7 @@ foreach ($File in $Files) {
         "-modulate", "100,120",
         "-sigmoidal-contrast", "3x50%",
         "-quality", "88",
-        $OutputPath
+        $TempPath
     )
 
     try {
@@ -66,6 +68,7 @@ foreach ($File in $Files) {
         if ($LASTEXITCODE -ne 0) {
             Write-Warning "magick exited with code $LASTEXITCODE for $($File.FullName)"
         }
+        if (Test-Path -LiteralPath $TempPath) { Move-Item -LiteralPath $TempPath -Destination $OutputPath -Force }
     }
     catch {
         Write-Error "Failed to process $($File.FullName): $_"

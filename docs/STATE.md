@@ -1,6 +1,6 @@
 # vault-explorer — state
 Owner: agents
-Last updated: Sat, 26 Dec 2026 13:21 (Claude Opus 5.6: vaultnoir light look, 4.8.0)
+Last updated: Sat, 26 Dec 2026 19:02 (Claude Opus 5.6: writers replace hidden files, 4.8.1)
 
 ## Mandate
 The Windows desktop file manager and video player for the local media vault. Music lives in vault-music,
@@ -8,6 +8,8 @@ streaming in vault-streaming, the photo library in vault-photos. michael, Sat 12
 dead code: that also includes the old music tab and what is now vault-streaming, if any of that code remains".
 
 ## Live now
+- 4.8.1: sidecars, thumbnails and subtitles are hidden in Windows (vault-raggae's hide.py), and Windows refuses a plain write
+  on a hidden file: every writer saves through a temp file and a rename (python-scripts/vw_media/safe_write.py).
 - Version 4.8.0: Settings > Look adds vaultnoir's light theme next to the Redesign (dark, the default).
   4.7.0: the look is the VaultWares Redesign; the 14 old themes and the hidden theme setting are
   gone (see `DESIGN.md`). 4.6.3 (signed installer). 4.6.2 (the pause icon is closed, without the gap of the shared set). Desktop app on Clopeux-Desktop, no server. michael's desktop shortcut opens

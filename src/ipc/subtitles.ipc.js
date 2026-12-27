@@ -115,7 +115,9 @@ function convertSrtToVtt(sourcePath) {
         fs.mkdirSync(subtitleDir, { recursive: true });
         const srtText = fs.readFileSync(sourcePath, 'utf8').replace(/^\uFEFF/, '');
         const vttText = `WEBVTT\n\n${srtText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2')}`;
-        fs.writeFileSync(vttPath, vttText, 'utf8');
+        const tmp = `${vttPath}.tmp_${process.pid}`;          // the .vtt may be hidden: Windows refuses a plain write
+        fs.writeFileSync(tmp, vttText, 'utf8');
+        fs.renameSync(tmp, vttPath);
         return vttPath;
     } catch (error) {
         console.warn('[subtitles] SRT conversion failed:', error.message);

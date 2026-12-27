@@ -32,6 +32,7 @@ import os
 import time
 
 from . import sidecar_names
+from .safe_write import replacing
 
 ACTIONS = ("audio", "video", "subtitles", "translation")
 
@@ -102,7 +103,7 @@ def load(video_path):
 def save(video_path, meta):
     path = sidecar_path(video_path)
     try:
-        with open(path, 'w', encoding='utf-8') as fh:
+        with replacing(path) as fh:
             json.dump(meta, fh, indent=2, ensure_ascii=False)
         return True
     except Exception as err:

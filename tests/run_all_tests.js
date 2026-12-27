@@ -17,6 +17,7 @@ const testSuites = [
     { name: 'Cloud Files Placeholder Safety', script: 'tests/cloud_files_regression_test.js' },
     { name: 'Local Subtitles Detection & Formats', script: 'tests/local_subtitles_test.js' },
     { name: 'Generate Subtitles vw Pipeline Routing', script: 'tests/generate_subtitles_vw_pipeline_test.js' },
+    { name: 'Writers Replace Hidden Files', script: 'tests/hidden_files_test.js' },
     { name: 'Preview Validity Regression', script: 'tests/preview_validity_regression_test.js' },
     { name: 'Preview Candidate Acceptance', script: 'tests/preview_candidate_acceptance_test.js' },
     { name: 'Preview Thumbnail Survives WebM Failure', script: 'tests/preview_thumbnail_survives_webm_failure_test.js' },
