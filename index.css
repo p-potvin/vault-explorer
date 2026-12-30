@@ -1064,7 +1064,7 @@ body.titlebar-hovered #video-modal #player-topbar {
   transform: translateY(20px);
   opacity: 0;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto;
+  pointer-events: auto; cursor: pointer;
   min-width: 180px;
 }
 

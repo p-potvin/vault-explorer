@@ -44,6 +44,8 @@ function setLanguage(lang) {
     if (el('glob-exclusions-label')) el('glob-exclusions-label').innerText = window.translations[lang].globExclusionsLabel;
     if (el('settings-btn-save')) el('settings-btn-save').innerText = window.translations[lang].save;
     if (el('label-look')) el('label-look').innerText = window.translations[lang].look;
+    if (el('label-accent')) el('label-accent').innerText = window.translations[lang].accent;
+    el('settings-accent')?.querySelectorAll('option').forEach((o) => { o.textContent = window.translations[lang][`accent_${o.value}`]; });
     if (el('label-mute-previews')) el('label-mute-previews').innerText = window.translations[lang].mutePreviews;
     if (el('label-single-instance')) el('label-single-instance').innerText = window.translations[lang].singleInstance;
     if (el('label-playback-sort')) el('label-playback-sort').innerText = window.translations[lang].playbackSort;
@@ -294,7 +296,7 @@ async function initApp() {
         window.renderedCounts = {};
     }
 
-    window.applyLook(window.appSettings.look);
+    window.applyLook(window.appSettings.look, window.appSettings.accent);
 
     const subSize = window.appSettings.subFontSize || '20px';
     document.documentElement.style.setProperty('--sub-font-size', subSize);

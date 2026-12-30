@@ -71,7 +71,7 @@ function createCardElement(item, index) {
         thumbHtml = window.icons
             ? (isFavorites
                 ? window.icons.star('', 'width:50px; height:50px; display:block; margin:auto;', 'var(--vwr-gold)', 'var(--vwr-gold)')
-                : window.icons.folder('', 'width:50px; height:50px; stroke:var(--vwr-title); stroke-width:2;'))
+                : window.icons.folder('', 'width:50px; height:50px; stroke:var(--ve-kind-folder, var(--vwr-title)); stroke-width:2;'))
             : '';
     } else if (item.type === 'encrypted') {
         thumbHtml = window.icons ? window.icons.lock('', 'width:50px; height:50px; stroke:var(--vwr-violet); stroke-width:2; margin: auto;') : '';
@@ -105,7 +105,7 @@ function createCardElement(item, index) {
         const extLabel = item.isStreaming ? 'STREAM' : (item.ext ? item.ext.toUpperCase().substring(1) : 'FILE');
         const sizeStr = item.size ? window.formatBytes(item.size) : '';
         metaLineHtml = `<div style="font-size:12px; color:var(--vwr-muted); margin-top:2px; display:flex; gap:6px; align-items:center;">
-         <span style="font-weight:600; color:var(--vwr-text);">${extLabel}</span>
+         <span style="font-weight:600; color:var(--ve-kind-${item.type}, var(--vwr-text));">${extLabel}</span>
          ${sizeStr ? `<span>•</span><span>${sizeStr}</span>` : ''}
       </div>`;
     }

@@ -23,11 +23,6 @@
   --vwr-title: #111318;
   --vwr-muted: #555b67;
   --vwr-faint: #555b67;
-  --vwr-violet: #bd0013;
-  --vwr-violet-from: #ea0013;
-  --vwr-violet-to: #ea0013;
-  --vwr-on-violet: #ffffff;
-  --vwr-violet-soft: rgba(255, 44, 63, 0.12);
   --vwr-focus: #2f6fe0;
   --vwr-gold: #b7730f;
   --vwr-success: #10683b;
@@ -43,14 +38,23 @@
   --vwr-media-scrim: rgba(10, 11, 14, 0.72);
   --vwr-scrim: rgba(244, 245, 247, 0.78);
   --vwr-shadow: 0 12px 32px rgba(17, 19, 24, 0.14);
-  --ve-act: #ea0013;
   --ve-line-on-media: color-mix(in srgb, var(--vwr-on-media) 24%, transparent);
+  --ve-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555b67' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --ve-kind-video: #0d6485;
+  --ve-kind-image: #6f44c1;
+  --ve-kind-audio: #b22067;
+  --ve-kind-folder: #85550f;
+  --vwr-violet: #bd0013;
+  --vwr-violet-from: #ea0013;
+  --vwr-violet-to: #ea0013;
+  --vwr-on-violet: #ffffff;
+  --vwr-violet-soft: rgba(255, 44, 63, 0.12);
+  --ve-act: #ea0013;
   --ve-wave-1: #ff808c;
   --ve-wave-2: #ff5665;
   --ve-wave-3: #ff2c3f;
   --ve-wave-4: #ff5665;
   --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
-  --ve-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555b67' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
 }
 
 :root[data-look="vaultnoir"] :is(h1, h2, h3, h4) { font-weight: 600; }
@@ -78,11 +82,6 @@
   --vwr-title: #e8eaef;
   --vwr-muted: #8d93a0;
   --vwr-faint: #8d93a0;
-  --vwr-violet: #ff596c;
-  --vwr-violet-from: #ea0013;
-  --vwr-violet-to: #ea0013;
-  --vwr-on-violet: #ffffff;
-  --vwr-violet-soft: rgba(255, 59, 78, 0.14);
   --vwr-focus: #8ab4ff;
   --vwr-gold: #f0a63a;
   --vwr-success: #3fd996;
@@ -98,14 +97,165 @@
   --vwr-media-scrim: rgba(10, 11, 14, 0.72);
   --vwr-scrim: rgba(10, 11, 14, 0.72);
   --vwr-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-  --ve-act: #ea0013;
   --ve-line-on-media: color-mix(in srgb, var(--vwr-on-media) 24%, transparent);
+  --ve-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d93a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --ve-kind-video: #27b6f2;
+  --ve-kind-image: #a58cd3;
+  --ve-kind-audio: #e66aaa;
+  --ve-kind-folder: #f0a63a;
+  --vwr-violet: #ff596c;
+  --vwr-violet-from: #ea0013;
+  --vwr-violet-to: #ea0013;
+  --vwr-on-violet: #ffffff;
+  --vwr-violet-soft: rgba(255, 59, 78, 0.14);
+  --ve-act: #ea0013;
   --ve-wave-1: #a02b38;
   --ve-wave-2: #cf3343;
   --ve-wave-3: #ff3b4e;
   --ve-wave-4: #cf3343;
   --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
-  --ve-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d93a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
 }
 
 :root[data-look="vaultnoir"] :is(#video-modal, #image-viewer-modal) { color: var(--vwr-text); }
+
+/* the icons of the places wear their colour, except in the chosen (filled) button */
+:root[data-look="vaultnoir"] :is(#tab-files, #subtab-files-favorites):not(.active) svg { color: var(--ve-kind-folder); }
+:root[data-look="vaultnoir"] #tab-debrids:not(.active) svg { color: var(--ve-kind-video); }
+:root[data-look="vaultnoir"] #subtab-files-clips:not(.active) svg { color: var(--ve-kind-audio); }
+
+/* the other accents: red, above, is vaultnoir's own */
+:root[data-look="vaultnoir"][data-accent="sky"] {
+  --vwr-violet: #0d6485;
+  --vwr-violet-from: #27b6f2;
+  --vwr-violet-to: #27b6f2;
+  --vwr-on-violet: #0a0b0e;
+  --vwr-violet-soft: rgba(13, 141, 193, 0.12);
+  --ve-act: #27b6f2;
+  --ve-wave-1: #6ebbda;
+  --ve-wave-2: #3da4cd;
+  --ve-wave-3: #0d8dc1;
+  --ve-wave-4: #3da4cd;
+  --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230a0b0e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+}
+
+:root[data-look="vaultnoir"][data-accent="sky"] #video-modal,
+:root[data-look="vaultnoir"][data-accent="sky"] #image-viewer-modal,
+:root[data-look="vaultnoir"][data-accent="sky"] :not(.fake-folder) > .thumbnail-container,
+:root[data-look="vaultnoir"][data-accent="sky"] .favorite-star-btn,
+:root[data-look="vaultnoir"][data-accent="sky"] .add-to-folder-btn,
+:root[data-look="vaultnoir"][data-accent="sky"] .duration-badge,
+:root[data-look="vaultnoir"][data-accent="sky"] .size-badge {
+  --vwr-violet: #27b6f2;
+  --vwr-violet-from: #27b6f2;
+  --vwr-violet-to: #27b6f2;
+  --vwr-on-violet: #0a0b0e;
+  --vwr-violet-soft: rgba(39, 182, 242, 0.14);
+  --ve-act: #27b6f2;
+  --ve-wave-1: #1e759b;
+  --ve-wave-2: #2395c6;
+  --ve-wave-3: #27b6f2;
+  --ve-wave-4: #2395c6;
+  --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230a0b0e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+}
+
+:root[data-look="vaultnoir"][data-accent="violet"] {
+  --vwr-violet: #6f44c1;
+  --vwr-violet-from: #8460c8;
+  --vwr-violet-to: #8460c8;
+  --vwr-on-violet: #ffffff;
+  --vwr-violet-soft: rgba(144, 112, 204, 0.12);
+  --ve-act: #8460c8;
+  --ve-wave-1: #bca9e0;
+  --ve-wave-2: #a68dd6;
+  --ve-wave-3: #9070cc;
+  --ve-wave-4: #a68dd6;
+  --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+}
+
+:root[data-look="vaultnoir"][data-accent="violet"] #video-modal,
+:root[data-look="vaultnoir"][data-accent="violet"] #image-viewer-modal,
+:root[data-look="vaultnoir"][data-accent="violet"] :not(.fake-folder) > .thumbnail-container,
+:root[data-look="vaultnoir"][data-accent="violet"] .favorite-star-btn,
+:root[data-look="vaultnoir"][data-accent="violet"] .add-to-folder-btn,
+:root[data-look="vaultnoir"][data-accent="violet"] .duration-badge,
+:root[data-look="vaultnoir"][data-accent="violet"] .size-badge {
+  --vwr-violet: #a58cd3;
+  --vwr-violet-from: #8460c8;
+  --vwr-violet-to: #8460c8;
+  --vwr-on-violet: #ffffff;
+  --vwr-violet-soft: rgba(144, 112, 204, 0.14);
+  --ve-act: #8460c8;
+  --ve-wave-1: #5d4b84;
+  --ve-wave-2: #775da8;
+  --ve-wave-3: #9070cc;
+  --ve-wave-4: #775da8;
+  --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+}
+
+:root[data-look="vaultnoir"][data-accent="pink"] {
+  --vwr-violet: #b22067;
+  --vwr-violet-from: #d72e80;
+  --vwr-violet-to: #d72e80;
+  --vwr-on-violet: #ffffff;
+  --vwr-violet-soft: rgba(223, 78, 152, 0.12);
+  --ve-act: #d72e80;
+  --ve-wave-1: #ec95c1;
+  --ve-wave-2: #e571ad;
+  --ve-wave-3: #df4e98;
+  --ve-wave-4: #e571ad;
+  --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+}
+
+:root[data-look="vaultnoir"][data-accent="pink"] #video-modal,
+:root[data-look="vaultnoir"][data-accent="pink"] #image-viewer-modal,
+:root[data-look="vaultnoir"][data-accent="pink"] :not(.fake-folder) > .thumbnail-container,
+:root[data-look="vaultnoir"][data-accent="pink"] .favorite-star-btn,
+:root[data-look="vaultnoir"][data-accent="pink"] .add-to-folder-btn,
+:root[data-look="vaultnoir"][data-accent="pink"] .duration-badge,
+:root[data-look="vaultnoir"][data-accent="pink"] .size-badge {
+  --vwr-violet: #e66aaa;
+  --vwr-violet-from: #d72e80;
+  --vwr-violet-to: #d72e80;
+  --vwr-on-violet: #ffffff;
+  --vwr-violet-soft: rgba(224, 82, 155, 0.14);
+  --ve-act: #d72e80;
+  --ve-wave-1: #8d3967;
+  --ve-wave-2: #b74581;
+  --ve-wave-3: #e0529b;
+  --ve-wave-4: #b74581;
+  --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+}
+
+:root[data-look="vaultnoir"][data-accent="amber"] {
+  --vwr-violet: #85550f;
+  --vwr-violet-from: #f0a63a;
+  --vwr-violet-to: #f0a63a;
+  --vwr-on-violet: #0a0b0e;
+  --vwr-violet-soft: rgba(183, 115, 15, 0.12);
+  --ve-act: #f0a63a;
+  --ve-wave-1: #d4ab6f;
+  --ve-wave-2: #c58f3f;
+  --ve-wave-3: #b7730f;
+  --ve-wave-4: #c58f3f;
+  --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230a0b0e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+}
+
+:root[data-look="vaultnoir"][data-accent="amber"] #video-modal,
+:root[data-look="vaultnoir"][data-accent="amber"] #image-viewer-modal,
+:root[data-look="vaultnoir"][data-accent="amber"] :not(.fake-folder) > .thumbnail-container,
+:root[data-look="vaultnoir"][data-accent="amber"] .favorite-star-btn,
+:root[data-look="vaultnoir"][data-accent="amber"] .add-to-folder-btn,
+:root[data-look="vaultnoir"][data-accent="amber"] .duration-badge,
+:root[data-look="vaultnoir"][data-accent="amber"] .size-badge {
+  --vwr-violet: #f0a63a;
+  --vwr-violet-from: #f0a63a;
+  --vwr-violet-to: #f0a63a;
+  --vwr-on-violet: #0a0b0e;
+  --vwr-violet-soft: rgba(240, 166, 58, 0.14);
+  --ve-act: #f0a63a;
+  --ve-wave-1: #976b2c;
+  --ve-wave-2: #c38933;
+  --ve-wave-3: #f0a63a;
+  --ve-wave-4: #c38933;
+  --ve-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230a0b0e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+}

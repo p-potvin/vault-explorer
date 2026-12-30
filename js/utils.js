@@ -170,12 +170,13 @@ function showToast(message, type = 'success') {
     toast.classList.add('show');
   });
 
-  setTimeout(() => {
+  // a click closes it at once; otherwise it leaves by itself
+  const leave = () => {
     toast.classList.remove('show');
-    setTimeout(() => {
-      toast.remove();
-    }, 300);
-  }, 3000);
+    setTimeout(() => toast.remove(), 300);
+  };
+  toast.addEventListener('click', leave);
+  setTimeout(leave, 3000);
 }
 
 // Console gating: route .log/.info/.debug through a check so they're silent
