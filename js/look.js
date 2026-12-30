@@ -3,9 +3,15 @@
 // Loaded in <head> without defer, and main.js passes the saved look in the address, so the first paint has it.
 
 window.LOOKS = ['redesign', 'vaultnoir'];
+window.ACCENTS = ['red', 'sky', 'violet', 'pink', 'amber']; // vaultnoir's; the Redesign has its own colour
 
-window.applyLook = function (look) {
-    document.documentElement.dataset.look = window.LOOKS.includes(look) ? look : window.LOOKS[0];
+window.applyLook = function (look, accent) {
+    const root = document.documentElement.dataset;
+    root.look = window.LOOKS.includes(look) ? look : window.LOOKS[0];
+    root.accent = window.ACCENTS.includes(accent) ? accent : window.ACCENTS[0];
 };
 
-window.applyLook(new URLSearchParams(window.location.search).get('look'));
+{
+    const saved = new URLSearchParams(window.location.search);
+    window.applyLook(saved.get('look'), saved.get('accent'));
+}

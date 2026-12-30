@@ -1,6 +1,6 @@
 # vault-explorer — state
 Owner: agents
-Last updated: Sat, 26 Dec 2026 19:02 (Claude Opus 5.6: writers replace hidden files, 4.8.1)
+Last updated: Wed, 30 Dec 2026 (Claude Opus 5.6: accent colors for the vaultnoir look, 4.9.0)
 
 ## Mandate
 The Windows desktop file manager and video player for the local media vault. Music lives in vault-music,
@@ -8,6 +8,9 @@ streaming in vault-streaming, the photo library in vault-photos. michael, Sat 12
 dead code: that also includes the old music tab and what is now vault-streaming, if any of that code remains".
 
 ## Live now
+- 4.9.0: the vaultnoir look has accent colors (Settings > Look > Accent: red, sky, violet, pink, amber) and one color per kind of
+  file; the player's seek bar shows in both looks; a click closes any toast. `css/look-vaultnoir.css` is generated: change
+  `scripts/gen-look.js`, not the CSS.
 - 4.8.1: sidecars, thumbnails and subtitles are hidden in Windows (vault-raggae's hide.py), and Windows refuses a plain write
   on a hidden file: every writer saves through a temp file and a rename (python-scripts/vw_media/safe_write.py).
 - Version 4.8.0: Settings > Look adds vaultnoir's light theme next to the Redesign (dark, the default).

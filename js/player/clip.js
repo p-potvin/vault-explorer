@@ -152,7 +152,7 @@ function createClipUIElements() {
     clipRegionEl.style.cssText = `
         position: absolute;
         height: 6px;
-        background: var(--vwr-violet-soft);
+        background: color-mix(in srgb, var(--vwr-violet) 60%, transparent);
         border-radius: var(--vwr-radius-control);
         top: 8px;
         left: 0;

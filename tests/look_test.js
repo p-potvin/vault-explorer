@@ -24,6 +24,9 @@ const state = (win) => win.evaluate(() => ({
     page: getComputedStyle(document.body).backgroundColor,
     player: getComputedStyle(document.getElementById('video-modal')).getPropertyValue('--vwr-text').trim(),
     address: new URLSearchParams(location.search).get('look'),
+    accent: document.documentElement.dataset.accent,
+    act: getComputedStyle(document.documentElement).getPropertyValue('--ve-act').trim(),
+    seek: [getComputedStyle(document.getElementById('seek-bg')).backgroundColor, getComputedStyle(document.getElementById('seek-fill')).backgroundColor],
 }));
 const pick = async (win, look) => {
     await win.evaluate(() => document.getElementById('settings-trigger').click());
@@ -47,10 +50,15 @@ async function run() {
         assert.equal(tried.look, 'vaultnoir');
         assert.equal(tried.page, 'rgb(244, 245, 247)');
         assert.equal(tried.player, '#e8eaef', 'the player stays dark');
+        assert.equal(tried.seek[1], 'rgb(234, 0, 19)', 'the played part of the seek bar wears the accent');
+        assert.notEqual(tried.seek[0], tried.seek[1]);
+        await win.selectOption('#settings-accent', 'sky');
+        assert.equal((await state(win)).act, '#27b6f2', 'another accent shows at once');
         await win.evaluate(() => document.getElementById('settings-close').click());
         assert.equal((await state(win)).look, 'redesign', 'a look that was not saved goes back');
 
         await pick(win, 'vaultnoir');
+        await win.selectOption('#settings-accent', 'violet');
         await win.evaluate(() => document.getElementById('settings-btn-save').click());
         await win.waitForFunction(() => window.appSettings.look === 'vaultnoir' && getComputedStyle(document.getElementById('settings-panel')).display === 'none');
         await app.close();
@@ -59,6 +67,14 @@ async function run() {
         const next = await state(win);
         assert.equal(next.look, 'vaultnoir', 'the saved look is kept');
         assert.equal(next.address, 'vaultnoir', 'the page gets it before the first paint');
+        assert.equal(next.accent, 'violet', 'so is the accent');
+        assert.equal(next.act, '#8460c8');
+
+        // a message leaves on a click, and by itself
+        await win.evaluate(() => { window.showToast('one', 'success'); window.showToast('two', 'success'); });
+        await win.click('.toast');
+        await win.waitForFunction(() => document.querySelectorAll('.toast').length === 1, null, { timeout: 1500 });
+        await win.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 5000 });
         console.log('look E2E: OK');
     } finally {
         await app.close().catch(() => { });

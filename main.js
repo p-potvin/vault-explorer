@@ -343,7 +343,7 @@ function createTray() {
 function createWindow() {
     // A test run is never shown: it neither covers the screen nor takes the focus from whoever is working there.
     const testRun = process.env.VAULT_EXPLORER_E2E === '1';
-    const look = loadSettings().look || 'redesign';
+    const { look = 'redesign', accent = 'red' } = loadSettings();
     mainWindow = new BrowserWindow({
         width: testRun ? 1600 : 1200, height: testRun ? 900 : 800,
         show: !testRun,
@@ -432,7 +432,7 @@ function createWindow() {
         }
     );
 
-    mainWindow.loadFile('index.html', { query: { look } }); // js/look.js reads it before the first paint
+    mainWindow.loadFile('index.html', { query: { look, accent } }); // js/look.js reads it before the first paint
 
     mainWindow.once('ready-to-show', () => {
         updateThumbarButtons(false);
